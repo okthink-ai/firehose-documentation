@@ -7,6 +7,8 @@ evidence: ["install", "tailscale-setup", "layout"]
 
 Install Firehose on the computer where your repositories live. When you finish, Firehose is running on that computer and its dashboard is open in your browser, ready to [activate](/getting-started/activate/).
 
+To connect from a native app, visit [Firehose client downloads](https://okthink.ai/firehose/downloads/).
+
 This page describes Firehose 1.2.0.
 
 ## Before you begin
