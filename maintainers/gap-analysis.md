@@ -147,6 +147,23 @@ annotations to the agent, and downloading a file to your device.
 This is on the backlog. Team Chat gained email-code sign-in in 1.3.0. This page
 depends on the backlog decision about sharing one machine with other people.
 
+**2.14 Watch an iOS Simulator** (`tools/simulator.md`)
+The **Simulator** tab mirrors an iOS Simulator running on the Firehose machine, so
+you can check an app's screen from any device. It is a user feature, not
+developer-only. Document turning it on in **Settings > Beta features**, the
+requirements (a macOS server with the supported Xcode and iOS runtime), why the tab
+is hidden on other servers, and what to do when the version check fails. Source:
+`docs/ios-simulator-mirror.md`, `components/SimulatorMirror`.
+
+**2.15 Let agents and scripts operate Firehose** (`guides/automate-firehose.md`)
+The Firehose API and the opt-in Firehose Agent skill are user features: you do not
+need to be a Firehose developer to use them. In **Settings > Agents**, you can install
+the skill separately for Claude Code and for Codex, which lets those sessions operate
+Firehose through its HTTP API. Document installing and updating the skill, what an
+agent can then do, and the Workflows v1 API for starting runs from scripts, with
+safe examples and placeholder tokens. Source: `docs/firehose-agent.md`,
+`docs/workflows-api.md`.
+
 ### Low priority or scope decision first
 
 | Topic | Decision needed before writing |
@@ -156,8 +173,7 @@ depends on the backlog decision about sharing one machine with other people.
 | Host monitoring footer (CPU, memory, disk %) | One section in troubleshooting: "the machine is out of disk" |
 | Recurring prompts | Confirm the feature is user-facing, then decide on a page |
 | iOS app and Android app | Product owner: is either generally available? If so, write `getting-started/apps.md`; if not, keep them out |
-| Simulator tab, Claude Code and Codex CLI tabs | Explain the raw provider tabs in the Terminal guide; the Simulator tab is macOS-developer-only, so probably link to the developer docs |
-| Firehose Agent skill and Workflows v1 API | Developer audience; link to developer docs from a short "Automate Firehose" note |
+| Claude Code and Codex CLI tabs | Explain the raw provider tabs in the Terminal guide |
 
 ## 3. Structural gaps
 
