@@ -28,6 +28,10 @@ maintainer can assign people when scheduling the work.
 | Deferred | Confirm public repository visibility and contribution URLs | Project owner | Explicit publication request is received and destinations are verified |
 | Later | Add redirects for moved URLs and decide on a custom domain | Project owner | Firebase redirects cover moved pages; any custom domain is connected and `site` is updated |
 
+## Close the 1.5.0 coverage gaps
+
+The [gap analysis](gap-analysis.md) compares the guides with Firehose 1.5.0. It lists the published pages that need fixes and the new pages to write, in priority order.
+
 ## Follow up on the critique
 
 The [project workflow implementation](workflow-implementation.md) covers the latest critique and defines the remaining tool, persistence, account, and reader checks.
