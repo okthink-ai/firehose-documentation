@@ -1,13 +1,13 @@
 ---
 title: "Connect to Firehose"
 description: "Open Firehose on your computer or from your other devices, and check that your agent is ready."
-verified: "2026-09-29"
-evidence: ["hosted-connection", "tailnet-access", "tailscale-setup", "connection", "settings", "launch", "layout"]
+verified: "2026-12-09"
+evidence: ["hosted-connection", "tailnet-access", "tailscale-setup", "connection", "settings", "launch", "layout", "fix-settings-connection", "rv-connect-https-switch"]
 ---
 
 Open Firehose on the computer where you installed it, or from your phone or another computer. Then check that your agent can start a session.
 
-This page describes Firehose 1.0.1.
+This page describes Firehose 1.5.0.
 
 ## Before you begin
 
@@ -56,7 +56,7 @@ With Tailscale running on the Firehose computer, use one of these:
 
 - **During installation:** answer `y` when the installer asks to open Firehose from your other devices, or install with `--tailnet`.
 - **In the terminal:** run `firehose tailnet on`.
-- **In the dashboard:** open **Settings** (the gear icon at the bottom of the icon rail on the far left). Under **Open from your other devices**, turn on **Allow my other devices**. If Settings says **Restart Firehose to apply this.**, select **Restart now**.
+- **In the dashboard:** open **Settings** (the gear icon at the bottom of the icon rail on the far left) and go to the **Connection** section. Under **Open from your other devices**, turn on **Allow my other devices**. If Settings says **Restart Firehose to apply this.**, select **Restart now**.
 
 When it is on, Firehose shows the address to use. It looks like `https://your-computer.your-tailnet.ts.net:4801`, where `your-computer.your-tailnet.ts.net` is a placeholder for your computer's full Tailscale name. Under **Open from your other devices** in **Settings**, select **Copy** to copy it.
 
@@ -101,12 +101,12 @@ If a check fails, note the project name, provider, selected model, exact error, 
 
 In the hosted app, each browser tab chooses its own server. Reloading a tab keeps its selected address. You can connect another tab to a different server.
 
-To switch servers, open **Settings** (the gear icon at the bottom of the icon rail on the far left). Under **Server connection**, enter the other server's address and select **Save and connect**. Switching preserves the previous server’s stored workspace for when you return.
+To switch servers, open **Settings** (the gear icon at the bottom of the icon rail on the far left) and go to the **Connection** section. Under **Server connection**, enter the other server's address and select **Save and connect**. In the hosted web app, switching keeps the previous server’s stored workspace for when you return. The mobile apps hold one workspace per device, so they ask **Clear workspace and connect?** first; select **Clear and connect** to replace it, or **Cancel**.
 
-**Forget this server** clears that server’s stored workspace, including drafts, annotations, open files, and project ordering. Use switching when you intend to return; read the confirmation before forgetting a server.
+**Forget this server** clears that server’s stored workspace, including drafts, annotations, open files, and project ordering. In the hosted web app, use switching when you intend to return; read the confirmation before forgetting a server.
 
 ## If you can’t connect
 
-On the Firehose computer, run `firehose status` to check that Firehose is running. From another device, check that the Firehose computer is awake and that both devices are signed in to the same Tailscale account. Follow [connection troubleshooting](/troubleshooting/common-problems/#i-cant-connect-to-my-server) for the next checks.
+On the Firehose computer, open `http://localhost:4801` (or your port) to check that Firehose is running. If it doesn't load, try `https://localhost:4801` (or your port); Firehose answers only over HTTPS after you set up HTTPS in Settings. From another device, check that the Firehose computer is awake and that both devices are signed in to the same Tailscale account. Follow [connection troubleshooting](/troubleshooting/common-problems/#i-cant-connect-to-my-server) for the next checks.
 
 Once connected, [start your first session](/getting-started/first-session/).

@@ -1,8 +1,8 @@
 ---
 title: "Make and review a change"
 description: "Give an agent a small task, verify its checks, and inspect the resulting code changes."
-verified: "2026-09-29"
-evidence: ["launch", "chat", "diff", "example", "diff-comparisons", "layout"]
+verified: "2026-12-08"
+evidence: ["launch", "chat", "diff", "example", "diff-comparisons", "layout", "fix-commit-hook"]
 ---
 
 Improve the greeting example, check the result, and review the files before deciding what to do next.
@@ -77,3 +77,5 @@ Add that case and rerun node --test. Keep the change scoped to this task.
 ## 4. Decide whether it is ready
 
 You’re done with this walkthrough when the expected outputs are covered, the checks pass, and you understand the diff. Follow [Finish and close a task](/guides/finish-a-task/) to hand off the result and choose what to keep. [Smart Review](/tools/smart-review/) is optional: it starts from committed branch changes and needs a usable review base. The standalone practice repository has no remote by default, so Diff and the test checks are sufficient for this walkthrough.
+
+If you later commit with the **commit** button on the prompt bar, a failing pre-commit hook no longer stops the commit. In Claude Code, Codex, and Antigravity sessions, the agent fixes the reported problem, tries again, and lists the files it edited for the hook. Check those edits as described in [Commit with the commit button](/guides/finish-a-task/#commit-with-the-commit-button).

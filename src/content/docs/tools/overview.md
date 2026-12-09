@@ -1,8 +1,8 @@
 ---
 title: "Find the right tool"
 description: "Choose a Firehose control by the result you want, from starting a session to reviewing changes."
-verified: "2026-09-29"
-evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout"]
+verified: "2026-12-09"
+evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-team-chat-panel", "auto-agent-skill-settings", "rv-tools-wf-beta"]
 ---
 
 Find the control you need for your next step. Firehose’s controls organize the work; the commands your agent can run also depend on its provider and permissions.
@@ -49,4 +49,28 @@ Start one from **tools → Smart review** on the prompt bar, and read it in the 
 
 The prompt bar's **commit** button, shown when the branch has uncommitted changes, opens a list grouped as **Staged**, **Unstaged**, and **Untracked**. Selecting **Commit** requests agent work; the list is not a per-file selection interface. For mixed edits, give explicit scope in Chat and verify the resulting commit. Follow [the local commit walkthrough](/guides/project-workflow/#4-request-and-inspect-a-local-commit).
 
-Team Chat, X-Ray, Timeline, voice, and issue workflows still need complete verified walkthroughs. Their presence in an installation does not mean this guide covers their prerequisites or outcomes.
+## Preview: check your app in Firehose
+
+**You provide:** the address of a dev server running on the Firehose computer. **You get:** the running app in the **Preview** tab, from any device. [Preview your app](/tools/preview/). To watch an iOS app instead, use the beta [Simulator](/tools/simulator/) tab on a Mac server.
+
+## X-Ray, Timeline, and Context: understand the session
+
+- **[X-Ray](/tools/xray/)** maps the branch's changed files and suggests a reading order.
+- **[Timeline](/tools/timeline/)** lists each message you sent, so you can jump back to it.
+- **[Context](/tools/context/)** shows what fills a Claude Code session's context window.
+
+## Files and voice: read, annotate, and talk
+
+[Open and annotate files](/tools/files/) to point an agent at exact sentences. [Use your voice](/tools/voice/) to dictate, hear replies, or call an agent. [Quick Open and keyboard shortcuts](/reference/keyboard-and-navigation/) help you move around faster.
+
+## GitHub Issues: start from a reported problem
+
+**You provide:** a GitHub issue, or a plain description of a problem. **You get:** a refined issue, a session working on it, or a full **Fix my problem** run that files an issue and hands it to an agent. [Work from GitHub issues](/guides/github-issues/).
+
+## Workflows: repeat a sequence of steps
+
+**You provide:** a workflow, which you can [generate from your repository](/guides/generate-a-workflow/) with an agent, and a session, worktree, or issue to run it on. **You get:** a run that Firehose drives step by step, pausing when it needs you. Workflows is a beta feature; turn it on under **Settings** > **Beta features** > **Show Workflows**. [Automate work with Workflows](/guides/workflows/).
+
+## Team Chat and automation
+
+[Team Chat](/tools/team-chat/) is a shared conversation with your team. To let agents or scripts operate Firehose for you, [install the Firehose Agent skill or use the API](/guides/automate-firehose/).

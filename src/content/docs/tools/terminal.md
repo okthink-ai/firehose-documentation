@@ -1,8 +1,8 @@
 ---
 title: "Run a check in the terminal"
 description: "Open a server shell in the intended workspace and distinguish it from an agent's live terminal."
-verified: "2026-09-29"
-evidence: ["terminal", "file-access", "example", "layout"]
+verified: "2026-12-09"
+evidence: ["terminal", "file-access", "example", "layout", "fix-terminal-limits", "rv-terminal-https"]
 ---
 
 Run a project command yourself and inspect its output in Firehose's **Terminal** tab or terminal drawer.
@@ -15,7 +15,7 @@ Know the session's full server workspace path and the command you intend to run.
 
 1. Select the session whose folder you want, then select the **Terminal** tab at the top of the session.
 2. The first time, **Live shell access** explains what the shell can do. Select **I understand** only when you intend to use that computer's shell.
-3. The shell opens in the session's own folder. Run `pwd` and `git branch --show-current` to check the directory and branch before other commands.
+3. The shell opens in the session's own folder, including a project folder reached through a symbolic link (symlink). Run `pwd` and `git branch --show-current` to check the directory and branch before other commands.
 
 ### Open more shells in the terminal drawer
 
@@ -45,4 +45,16 @@ Expect four passing cases. A missing file usually means you need to check the wo
 
 Disconnected terminals can be cleaned up by the server, so use the project's normal process management for work that must survive your departure. See [Leave and return](/guides/return-to-work/) before relying on a terminal command to keep running.
 
-If **Terminal needs authorization** appears, read the error and select **Retry** after checking your connection. If it still fails, check that Firehose is running with `firehose status`. Use the manual **Authorize** field only with a terminal key from a source you trust; keep that key out of Chat and public reports.
+If **Terminal needs authorization** appears, read the error and select **Retry** after checking your connection. If it still fails, check that Firehose is running by opening `http://localhost:4801` (or your port) on the Firehose computer. If it doesn't load, try `https://localhost:4801` (or your port); Firehose answers only over HTTPS after you set up HTTPS in Settings. Use the manual **Authorize** field only with a terminal key from a source you trust; keep that key out of Chat and public reports.
+
+## If a terminal fails to open
+
+A terminal that fails shows a red message above it that says why and how to get it back. Follow the message, then open the terminal again.
+
+Firehose keeps up to 24 terminals open at once, counting every browser tab and device connected to it. When you open another, it first closes disconnected terminals to make room. If all 24 are still in use, you see:
+
+```text
+Too many terminals are open (24). Close terminals in other tabs or on other devices, then retry.
+```
+
+Close terminals you no longer need, including ones in other browser tabs or on other devices, then open the terminal again.

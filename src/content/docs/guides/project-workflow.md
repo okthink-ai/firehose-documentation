@@ -1,8 +1,8 @@
 ---
 title: "Complete a browser task"
 description: "Reproduce a visible bug, request a focused fix, check it in a browser, and review a local commit."
-verified: "2026-09-29"
-evidence: ["launch", "chat", "diff", "commit-action", "browser-example", "layout"]
+verified: "2026-12-08"
+evidence: ["launch", "chat", "diff", "commit-action", "browser-example", "layout", "pv-preview-tab"]
 ---
 
 Fix a small greeting form and finish with a local commit you have inspected. This example adds a visible browser check to the earlier function exercise.
@@ -49,6 +49,8 @@ If the agent cannot run a browser, have it say so. A code inspection alone does 
 ## 3. Check the visible result
 
 Reload the changed workspace file. If you copied it to another computer, copy it again first; refreshing an old copy cannot show the new implementation.
+
+**Tip:** for your own app with a dev server on the Firehose computer, you can check it in the session’s **Preview** tab from any device. See [Preview your app](/tools/preview/).
 
 | Name entered | Result after submitting |
 | --- | --- |

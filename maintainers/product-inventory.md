@@ -21,12 +21,16 @@ walkthrough or a declaration of general availability in every release.
 | Hosted connection | Full Tailscale hostname, HTTPS, tab scope, switching and forgetting | Connection and mobile guides |
 | Mobile web | Scrollable workspace tabs and header interrupt | Mobile guide; product device walkthrough pending |
 | Provider options | Launch defaults, Claude bypass flag, Codex sandbox/approval mapping, Antigravity controls | Permission reference includes source-checked approval cards; installation/authentication and live approvals pending |
-| Agent Team Chat, X-Ray, Timeline | Tab entry points found in current UI | Full workflows pending verification |
+| Agent Team Chat, X-Ray, Timeline, Context | Panels, tabs, visibility rules, sign-in (1.5.0 source) | Team Chat, X-Ray, Timeline, and Context guides; live walkthrough pending |
+| Workflows (beta) | Beta toggle, Runs and Definitions, generation wizard and workspace, editor and step catalog, run dialog, run controls, API triggers (1.5.0 source) | Workflows and Generate a workflow guides; triggers in the automation guide; live walkthrough pending |
+| GitHub issues and repositories | Issues panel, refinement, Fix my problem, Investigate, repository cloning in Pick a project (1.5.0 source) | GitHub issues guide and first-session section; live walkthrough pending |
+| Preview and Simulator | Preview tab, streamed preview browser, iOS Simulator tab and requirements (1.5.0 source) | Preview and Simulator guides; live walkthrough pending |
+| Files, navigation, CLI, updates | File viewer, annotations, Quick Open, shortcuts, every CLI subcommand, update notices and restart (1.5.0 source) | Files, keyboard and navigation, CLI, and update guides |
 | Terminal | Shell/kind/cwd controls, warnings, drawer versus tab close, detached cleanup | Terminal guide; live command and reconnect walkthrough pending |
 | Attachments | Picker, staging, upload/removal, ignore action and delivery retention | Attachment and data guides; live upload/delivery pending |
 | Usage and context | Provider footer window indicators and context menu | Provider guide; actual billing and spending controls unverified |
 | Session persistence | Managed restore and browser-state storage paths | Return-to-work guide; live provider restart matrix pending |
-| Voice and issue workflows | Internal documents or components exist | Full workflows pending verification |
+| Voice | Dictation via local Whisper, read aloud, sounds, GPT-Live (beta), API keys (1.5.0 source) | Voice guide; live walkthrough pending |
 | Installation and upgrades | Source README still includes private package prerequisites | Public installation route pending verification |
 
 Do not carry historical limitations from `docs/worktrees.md` in the source repo

@@ -1,8 +1,8 @@
 ---
 title: "Install Firehose"
 description: "Install Firehose on your Mac or Linux computer with the one-line installer and open the dashboard."
-verified: "2026-10-04"
-evidence: ["install", "tailscale-setup", "layout"]
+verified: "2026-12-08"
+evidence: ["install", "tailscale-setup", "layout", "ops-cli"]
 ---
 
 Install Firehose on the computer where your repositories live. When you finish, Firehose is running on that computer and its dashboard is open in your browser, ready to [activate](/getting-started/activate/).
@@ -113,13 +113,15 @@ The installer adds a `firehose` command. Open a new terminal window if the comma
 
 | Command | What it does |
 | --- | --- |
-| `firehose status` | Show a quick status in the terminal |
+| `firehose status` | List the Claude Code sessions running on this computer. Works even when the server is stopped |
 | `firehose update` | Upgrade to the latest release |
 | `firehose tailnet on` | Open Firehose from your other devices on Tailscale |
 | `firehose service uninstall` | Stop starting Firehose at login |
 | `firehose uninstall` | Remove Firehose from this computer |
 
 Running the installer again also upgrades Firehose. It keeps the port you chose before.
+
+For every command and option, including `firehose restart`, `firehose update --check`, and `firehose uninstall --keep-data`, see the [command-line reference](/reference/cli/).
 
 ## If the installation stops
 
@@ -132,4 +134,4 @@ The installer prints `ERROR:` followed by the reason. Common ones:
 | `the license agreement must be accepted to install` | Run the command again and type `y`, or add `--accept-eula` after reading the agreement. |
 | `no terminal to confirm the license agreement` | The installer could not ask you. Read the agreement at the path shown, then run it with `--accept-eula`. |
 | `conflicting command(s) already on PATH` | Another program named `firehose` exists. Check what it is before re-running with `--force`. |
-| `Firehose did not answer on port 4801` | Check the logs in `~/.firehose/logs`, then run `firehose status`. |
+| `Firehose did not answer on port 4801` | Check the logs in `~/.firehose/logs` for the reason. |

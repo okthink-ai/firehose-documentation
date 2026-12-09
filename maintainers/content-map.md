@@ -39,3 +39,18 @@ Website URLs follow the source path without `.md`; `index.md` is the home page.
 | [Run a check in the terminal](../src/content/docs/tools/terminal.md) | Open a server shell in the intended workspace and distinguish it from an agent's live terminal. |
 | [Get unstuck](../src/content/docs/troubleshooting/common-problems.md) | Follow concrete checks for connection, project creation, startup, message delivery, and missing changes. |
 | [What you can do](../src/content/docs/what-you-can-do.md) | Choose a practical Firehose workflow for understanding code, making changes, or reviewing work. |
+| [Let agents and scripts operate Firehose](../src/content/docs/guides/automate-firehose.md) | Install the Firehose Agent skill for Claude Code or Codex, ask an agent to operate Firehose, understand API access, and start and check workflow runs with curl. |
+| [Team Chat](../src/content/docs/tools/team-chat.md) | Open Team Chat, sign in with an email code, send messages, and understand who can read them and the feature's limits. |
+| [Work from GitHub issues](../src/content/docs/guides/github-issues.md) | Browse, filter, close, and reopen issues in the Issues panel; refine an issue with an agent; start a fix session; report a problem with Fix my problem or Investigate; GitHub CLI prerequisites. |
+| [Map a branch's changes with X-Ray](../src/content/docs/tools/xray.md) | Read the X-Ray branch board: comparisons, markers, inspector, review path, and deciding follow-up work. |
+| [Look back through a conversation with Timeline](../src/content/docs/tools/timeline.md) | Scan sent messages with reply previews and jump back to them in Chat. |
+| [Check how full the agent's context is](../src/content/docs/tools/context.md) | Read the Context tab for Claude sessions and decide whether to compact or clear; relates to the NN% context button. |
+| [Firehose command-line reference](../src/content/docs/reference/cli.md) | Every firehose subcommand with options, an example, and its effects; tailnet vs public access. |
+| [Move around quickly](../src/content/docs/reference/keyboard-and-navigation.md) | Quick Open, slash-command list, mobile session switcher, and a keyboard shortcut table. |
+| [Keep Firehose up to date](../src/content/docs/guides/update.md) | Update notices, Changelog, firehose update, dashboard server restart, version checks, and Android app updates. |
+| [Preview your app](../src/content/docs/tools/preview.md) | Open a dev server on the Firehose computer in the Preview tab from any device, use the Preview browser beta for sites that refuse framing, and recover from load and browser-start failures. |
+| [Watch an iOS Simulator](../src/content/docs/tools/simulator.md) | Turn on the Simulator tab beta, meet the macOS/Xcode requirements, interact with and run an app in the mirrored simulator, share evidence with the agent, and recover from version and connection failures. |
+| [Use your voice](../src/content/docs/tools/voice.md) | Dictation, read aloud, voice vocabulary, notification sounds, provider API keys, and the beta GPT-Live/ElevenLabs voice companion. |
+| [Read and annotate files](../src/content/docs/tools/files.md) | Open files in the File viewer, annotate text (including beta sentence annotation mode), send annotations to the agent, and save files that cannot be previewed. |
+| [Automate work with Workflows](../src/content/docs/guides/workflows.md) | Chain agent steps into one run, create or edit workflows, start runs, and follow or control them. |
+| [Generate a workflow for your project](../src/content/docs/guides/generate-a-workflow.md) | Have an agent draft a workflow from your repository, then review, revise, and share it. |

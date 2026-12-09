@@ -1,15 +1,15 @@
 ---
 title: "Choose agent permissions"
-description: "Understand the launch controls for Claude, Codex, and Antigravity before starting a session."
-verified: "2026-09-29"
-evidence: ["permissions", "launch", "approval-flow", "layout"]
+description: "Understand the permission controls for Claude, Codex, Antigravity, Grok, Kiro, OpenCode, and Pi before starting a session."
+verified: "2026-12-09"
+evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default"]
 ---
 
 Decide what a new agent session may do before you start it. Permissions affect file changes and commands; they are separate from which model you choose. See [data and access](/reference/data-and-access/) for where task material is used and what cleanup actions affect.
 
 ## Before you begin
 
-Select **New session** (the **+** at the top of the **Sessions** sidebar), pick a project and workspace, and at **Choose an agent**, select your provider and model. The wizard initializes autonomy as enabled. Check its current value each time you launch.
+Select **New session** (the **+** at the top of the **Sessions** sidebar), pick a project and workspace, and at **Choose an agent**, select your provider and model. For every provider that offers an unrestricted mode, the setting starts turned on when Firehose loads. After that, the wizard usually keeps your last choice until you reload the page, and starting a session from an existing worktree turns it back on. Check its current value each time you launch.
 
 Your provider must already be usable on the server. Seeing its name in Firehose does not install it, authenticate your account, or grant model access.
 
@@ -40,18 +40,44 @@ These controls change the provider’s permissions, not the operating system per
 
 ## Antigravity
 
-Antigravity separates editing mode from tool approval:
+Antigravity has one control, **Full Auto**.
 
-- **Default** uses the provider’s default mode.
-- **Accept edits** applies file changes automatically, while **Full Auto** separately controls tool approvals.
-- **Plan only** prevents edits.
-- **Sandbox terminal commands** adds terminal restrictions; it does not grant automatic approval.
+| Full Auto | What Firehose requests |
+| --- | --- |
+| Enabled | Firehose starts Antigravity with its permission-bypass option, so tools run without asking. |
+| Disabled | Antigravity follows its own configured permission policy. Firehose can’t show Antigravity’s approval prompts, so a tool that would need your interactive approval is refused by Antigravity instead. |
 
-Review both the mode and **Full Auto**. Choosing an editing mode is not a substitute for checking command permissions.
+If a task stalls because Antigravity refused a tool, read its message in Chat. Then decide whether to restart the session with **Full Auto** on, or change the task so it doesn’t need that tool.
 
-## Other providers
+## Grok
 
-Grok, Kimi, and Pi display **Full Auto**. Their provider-specific approval behavior is not covered by this guide yet. Ask the person configuring that provider to confirm its behavior before using it for a task that depends on approval boundaries.
+Grok (listed as **Grok Build**) shows **Full Auto**.
+
+| Full Auto | What Firehose requests |
+| --- | --- |
+| Enabled | Firehose starts Grok with its always-approve option. If Grok still asks, Firehose answers with Grok’s own "allow" option. |
+| Disabled | Each permission request appears as an approval card showing every option Grok offers. |
+
+## Kiro
+
+Kiro (listed as **Kiro CLI**) calls its control **Trust all tools**. Kiro’s launch controls appear above its model list, so you can see this checkbox before selecting **Start session**.
+
+| Trust all tools | What Firehose requests |
+| --- | --- |
+| Enabled | Firehose starts Kiro with its trust-all-tools option for this session only. It doesn’t change Kiro’s saved trust settings. |
+| Disabled | Kiro asks before tool actions. Approval cards offer Kiro’s one-time choices; Firehose hides choices that would grant lasting consent. |
+
+**Trust all tools** and Kiro’s **Reasoning effort** apply when the session starts. You can’t change them from Chat later.
+
+## OpenCode
+
+OpenCode has no unrestricted mode in Firehose. Instead of a checkbox, the launch panel says **OpenCode asks before tool actions.** Every permission request appears as an approval card showing the options OpenCode offers. Firehose never approves an OpenCode request for you.
+
+If you stop an OpenCode turn while an approval card is waiting, Firehose declines the waiting requests.
+
+## Pi
+
+Pi (listed as **Pi Agent**) shows **Full Auto**. In Firehose 1.5.0, Pi starts the same way whether **Full Auto** is on or off, so don’t rely on this checkbox to limit what Pi can do. Pi’s own configuration on the server decides which actions it asks about. Ask the person who set up Pi how it’s configured before using it for a task that depends on approval boundaries.
 
 ## Respond to an approval request
 
