@@ -1,8 +1,8 @@
 ---
 title: "Firehose command-line reference"
 description: "Look up every firehose command, its options, and what it changes on the computer that runs Firehose."
-verified: "2026-12-08"
-evidence: ["ops-cli", "ops-cli-access", "ops-cli-lifecycle"]
+verified: "2026-12-09"
+evidence: ["ops-cli", "ops-cli-access", "ops-cli-lifecycle", "rv-cli-restart-update-uninstall"]
 ---
 
 Use this page to look up a `firehose` command before you run it: what it does, which options it takes, and what it changes on your computer. For the few commands most people need, see [Manage Firehose from the terminal](/getting-started/install/#manage-firehose-from-the-terminal).
@@ -57,14 +57,16 @@ Most installs don't need this: the installer registers a [login service](#fireho
 
 ### firehose restart
 
-Restarts the Firehose server. It is the same restart the dashboard's **Restart server** control uses.
+Restarts the Firehose server.
 
 ```sh
 firehose restart
 ```
 
-- If the [login service](#firehose-service) runs Firehose, the command asks launchd (macOS) or systemd (Linux) to restart it.
-- Otherwise, it starts a fresh server and replaces the running one.
+- If the [login service](#firehose-service) runs Firehose, the command asks launchd (macOS) or systemd (Linux) to restart it and waits for the server to answer. It does not check the new server first and does not switch back if it fails. If the server doesn't answer in time, it stops with an error such as `systemd restarted Firehose, but it did not answer on port 4801`.
+- Otherwise, it checks that a fresh server can start, replaces the running one, and goes back to the previous server if the new one fails.
+
+The dashboard's **Restart server** control always checks the new server before it restarts. See [Restart the server from the dashboard](/guides/update/#restart-the-server-from-the-dashboard).
 
 Your agent sessions keep running. They run in tmux and in the agent daemon, separately from the server. The dashboard loses its connection briefly and then reconnects.
 
@@ -199,6 +201,8 @@ If `public on` stops, read its message. Common reasons:
 
 Downloads the newest Firehose release, checks its checksum, and switches to it. If Firehose is running, it starts the new version and keeps the old one ready, so a new version that fails to start does not leave you without a working server.
 
+If no server is running and no login service is set up, `update` only makes the new release the current one. It still prints `Now running` and the new version, but nothing starts. Start it with `firehose serve` or [`firehose service install`](#firehose-service).
+
 ```sh
 firehose update --check
 ```
@@ -234,7 +238,7 @@ In order, `uninstall`:
 5. Deletes the `firehose` command and the PATH lines the installer added to your shell profile.
 6. Deletes the install folder (`~/.firehose` by default). With `--keep-data`, it deletes only the app and leaves your data there.
 
-Without `--keep-data`, the question reads `This removes Firehose and everything in ~/.firehose, including your sessions history and settings. Continue? [y/N]`. Type `y` to continue. Any other answer prints `Nothing was removed.`
+Without `--keep-data`, the question names your install folder: `This removes Firehose and everything in` followed by the folder's full path, `including your sessions history and settings. Continue? [y/N]`. With `--keep-data`, it reads `This removes Firehose (your data will be kept). Continue? [y/N]`. Type `y` or `yes` to continue. Any other answer prints `Nothing was removed.`
 
 Your repositories and agent tools are not part of the install folder, and `uninstall` does not touch them. If a step cannot finish, for example because the computer is offline, `uninstall` prints a `WARNING:` line and continues. A record of each run is saved as `firehose-uninstall.log` in your system's temporary folder.
 
@@ -246,7 +250,7 @@ Your repositories and agent tools are not part of the install folder, and `unins
 firehose switch ~/.firehose/releases/1.5.0
 ```
 
-It takes the folder of an unpacked release. If Firehose is running, it starts the new release and switches back if the new one does not start. Add `--no-start` to switch without starting a server when none is running.
+It takes the folder of an unpacked release. If Firehose is running, it starts the new release and switches back if the new one does not start. If no server is running and no login service is set up, it only makes the release current and never starts a server; it prints `Current release:` with the folder and suggests `firehose serve` or `firehose service install`. The `--no-start` option is accepted but makes no practical difference.
 
 ### firehose migrate
 

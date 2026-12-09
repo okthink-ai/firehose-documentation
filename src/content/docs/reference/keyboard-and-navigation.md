@@ -1,8 +1,8 @@
 ---
 title: "Move around quickly"
 description: "Jump to sessions, projects, and files with Quick Open, pick slash commands, switch sessions on a phone, and use Firehose's keyboard shortcuts."
-verified: "2026-12-08"
-evidence: ["ops-quick-open", "ops-command-palette", "ops-mobile-switcher", "ops-shortcuts"]
+verified: "2026-12-09"
+evidence: ["ops-quick-open", "ops-command-palette", "ops-mobile-switcher", "ops-shortcuts", "rv-keys-quickopen-review"]
 ---
 
 Find a session, project, or file without scrolling the sidebar, insert a slash command without typing its full name, and switch sessions on a phone in two taps. This page also lists Firehose's keyboard shortcuts in one table.
@@ -24,13 +24,13 @@ Quick Open is a search box for sessions, projects, and files.
 3. Type part of a name, such as `checkout`. Results can include:
    - **Sessions** that are running. Selecting one opens it.
    - **Idle sessions**, marked `(idle)` after the project name. Selecting one restores the session.
-   - **Projects**, with a count of their sessions. Selecting one opens the project's first session.
+   - **Projects**, with a count of their sessions. Selecting one opens the project's first running session. A project with only idle sessions shows a count such as `2 idle sessions`; selecting it doesn't open anything, so choose one of its idle sessions instead.
    - **Files** in the selected session's workspace. Selecting one opens it in the file viewer.
 4. Use the Up and Down arrow keys to move, then press Enter to open the highlighted result. You can also select a result with the mouse.
 
 **Expected result:** Quick Open closes and Firehose shows the session or file you chose. Press Escape, or Control+P again, to close Quick Open without choosing.
 
-If you see `No active agent sessions`, nothing is running yet; start one with **New session**. `No results for` followed by your text means nothing matched. Try fewer letters.
+If you see `No active agent sessions`, nothing is running yet; start one with **New session**. `No recent sessions. Type to search all sessions.` means you have sessions but none were used recently; type part of a name to find one. `No results for` followed by your text means nothing matched. Try fewer letters.
 
 Files come from the session that is selected when you open Quick Open. To find a file in another workspace, open one of its sessions first.
 
@@ -92,7 +92,7 @@ Queueing works only while **Queue after current turn** is available beside the s
 
 ### In Smart Review
 
-These keys work on a computer when the review list has focus and you are not typing in a field. They choose an action for the selected finding, the same as the buttons described in [Smart Review](/tools/smart-review/). Pressing the same key again clears the choice.
+These keys work on a computer when the review list has focus and you are not typing in a field. F, X, E, R, and I choose an action for the selected finding, the same as the buttons described in [Smart Review](/tools/smart-review/), and then move to the next finding. Pressing the same key again clears the choice and stays on that finding. While the selected finding is queued or being worked on, none of these keys do anything.
 
 | Action | Key |
 | --- | --- |

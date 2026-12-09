@@ -1,8 +1,8 @@
 ---
 title: "Work from GitHub issues"
 description: "Browse, refine, close, and fix a project's GitHub issues, or turn a problem report into an issue and a fix."
-verified: "2026-12-08"
-evidence: ["gh-github-access", "gh-issues-panel", "gh-issue-refinement", "gh-issue-sessions", "gh-fix-my-problem", "gh-investigate"]
+verified: "2026-12-09"
+evidence: ["gh-github-access", "gh-issues-panel", "gh-issue-refinement", "gh-issue-sessions", "gh-fix-my-problem", "gh-investigate", "rv-ghissues-filing"]
 ---
 
 Read a project's GitHub issues inside Firehose, ask an agent to sharpen one, and start work on it. You can also describe a problem in plain words and let Firehose investigate it, file an issue, and hand the fix to an agent.
@@ -79,7 +79,7 @@ If you turned on **Show Workflows** in **Settings** > **Beta features**, an issu
 **Fix my problem** takes a problem description and carries it through one durable run. A *durable run* is saved on the server, so you can close the dialog and follow it later. The run goes through these steps:
 
 1. An *investigator* agent tries to reproduce and understand the problem.
-2. If it confirms the problem, Firehose files a GitHub issue with its evidence.
+2. If it confirms the problem, Firehose files a GitHub issue with its evidence. It posts the investigator's title and description as a new issue with `gh issue create`, under the account the GitHub CLI is signed in to. Firehose does not ask you to review the issue first, and it adds no labels.
 3. An *implementer* agent starts from that issue in a new worktree.
 4. Optionally, a workflow follows the implementer's work.
 
@@ -97,12 +97,14 @@ Nothing merges automatically.
 
 3. Optionally, select **Add screenshots**, or paste an image into the description.
 4. Check **Project baseline**. By default, the investigator works from `origin/main` (or your project's default branch). Select **Use another checkout** only when the problem exists on one branch. **Use origin/main** returns to the default.
-5. Under **Investigate the issue with**, choose a provider and model. The investigator cannot be Claude Code; choose another provider, such as Codex.
+5. Under **Investigate the issue with**, choose a provider and model. The list doesn't include Claude Code; choose another provider, such as Codex.
 6. Under **Hand off the fix to**, choose the implementer's provider, model, and permission setting.
 7. Under **Workflow (optional)**, choose **No workflow · implementation agent starts from the issue**, or a workflow. A workflow marked **· recommended** is suggested. The list only shows workflows committed on the base branch; if there are none, **Create workflow** opens the workflow editor.
 8. Select **Start investigation**. If it is unavailable, hover over it to see why, for example **Describe the problem before starting.**
 
 **Expected result:** the dialog shows each step's progress, and the run appears at the top of the **Issues** panel with its status, such as **Investigating**. You can close the dialog; the run continues.
+
+If a saved report's investigator never started, the run shows **Start investigator**. Select it to begin.
 
 ### Follow the run
 
@@ -133,12 +135,12 @@ You need Codex available on the server, and a session in a Git repository.
 
 ## Check the result
 
-- For a filed issue, select **Open #** followed by the issue number, and confirm the issue on GitHub describes the problem you reported.
+- For a filed issue, select **Open #** followed by the issue number, and confirm the issue on GitHub describes the problem you reported. Firehose posted it without asking you first, so edit or close it on GitHub if it is wrong.
 - For a fix, open the implementer's session or the pull request and review the changes with [Diff](/tools/diff/) or [Smart Review](/tools/smart-review/). Run the project's checks before you merge.
 
 ## If something goes wrong
 
-- **Unable to load open issues.** followed by an error: check that `gh auth status` succeeds on the server and that the project's `origin` remote is on GitHub. A message like `Could not parse owner/repo from remote URL` means the remote is not a GitHub repository.
+- **Unable to load open issues.**, **Unable to load closed issues.**, or **Unable to load issues across all states.**, depending on the filter, followed by an error: check that `gh auth status` succeeds on the server and that the project's `origin` remote is on GitHub. A message like `Could not parse owner/repo from remote URL` means the remote is not a GitHub repository.
 - **Sign in to GitHub CLI on the Firehose server and try again.**: run `gh auth login` on the server machine.
 - **GitHub denied permission to access or update this issue.**: the signed-in GitHub account cannot change issues in that repository. Ask the repository owner for access.
 - **No projects found — start a Claude or Codex session first**: start a session in the project, then reopen the panel.

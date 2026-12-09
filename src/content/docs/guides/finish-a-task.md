@@ -1,8 +1,8 @@
 ---
 title: "Finish and close a task"
 description: "Verify the result, hand off changes, and choose whether to retain or delete a session’s worktree."
-verified: "2026-12-08"
-evidence: ["closing", "chat", "diff", "review-actions", "example", "file-access", "layout", "fix-commit-hook"]
+verified: "2026-12-09"
+evidence: ["closing", "chat", "diff", "review-actions", "example", "file-access", "layout", "fix-commit-hook", "rv-finish-commit-scope"]
 ---
 
 Check the result, hand off the changes, and close the session with a deliberate choice about its files.
@@ -43,7 +43,7 @@ When your project's process allows a local commit, you can use the **commit** bu
 1. Select **commit**. A list shows the **Staged**, **Unstaged**, and **Untracked** files.
 2. Check that every listed file belongs in the commit, then select **Commit**.
 
-The agent makes one local commit of all current changes, including untracked files. It does not push.
+In Claude Code, Codex, and Antigravity sessions, the agent makes one local commit of all current changes, including untracked files. Other providers get shorter instructions: Grok and Pi Agent are asked to stage only the files relevant to the work, and Kiro and OpenCode receive just the word `commit`. With those providers, run `git status` afterward to see what was left out. The agent is not asked to push.
 
 A *pre-commit hook* is a check that Git runs before each commit, such as a linter or formatter. In Claude Code, Codex, and Antigravity sessions, if the hook fails, the agent does not skip it. It fixes the reported problem, reruns the check, and tries the commit again. Its final message lists every file it edited to satisfy the hook. If it cannot fix the problem safely, it reports what blocked the commit and stops, leaving your changes uncommitted.
 

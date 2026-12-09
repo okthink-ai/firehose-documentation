@@ -1,8 +1,8 @@
 ---
 title: "Let agents and scripts operate Firehose"
 description: "Install the Firehose Agent skill so agents can start and steer sessions, and start workflow runs from scripts."
-verified: "2026-12-08"
-evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers"]
+verified: "2026-12-09"
+evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers", "rv-automate-skill", "rv-automate-api"]
 ---
 
 Ask an agent to start another session, send it a follow-up, or run a Smart Review for you. Or start a workflow run from a script. Both use the same local API, or HTTP interface, that the Firehose dashboard uses. You don't need to know how Firehose is built to use either one.
@@ -50,6 +50,7 @@ The status tells you what Firehose found on disk:
 | **Not installed** | Nothing is there. Select **Install**. |
 | **Installed · up to date** | This Firehose installed it and updates it each time Firehose starts. Nothing to do. |
 | **Installed · out of date** | The copy is older than this Firehose's version. Select **Update**. |
+| **Installed by an earlier Firehose version · up to date** or **· out of date** | An older version of Firehose installed it. Select **Update** so this Firehose keeps it current from now on. |
 | **Installed by another Firehose** | A different Firehose installation put it there and won't let this one change it on its own. If it's out of date, **Update** makes this Firehose responsible for it. |
 | **Installed, but edited since Firehose installed it** | Someone changed the files. Firehose no longer updates or removes them. Edit or delete the folder yourself. |
 | **A skill Firehose didn't install is already at this path** | Firehose leaves it alone. Move it if you want Firehose's version. |
@@ -67,7 +68,7 @@ With the skill installed, an agent can:
 
 Ask in plain words and name the exact project, branch, and task. In Codex, you can also type `$firehose-agent` to call the skill by name.
 
-The skill tells the agent to use `https://localhost:4801/api` unless you give it another address. If you open Firehose at a different address, include it in your request.
+The skill tells the agent to use `https://localhost:4801/api` unless you give it another address. A standard install serves plain `http://localhost:4801`, so always include the exact address you open Firehose at in your request.
 
 **Example request** (the project and branch are fictional):
 
@@ -101,7 +102,7 @@ curl -s --get "$API/workflows" --data-urlencode "cwd=$CWD" \
   | jq '.workflows[] | {id, name, runnable}'
 ```
 
-**Expected result:** one entry for each workflow saved in the project, such as `{"id": "wf-k3j9x2", "name": "Ship it", "runnable": true}`. Use the `id` of a workflow whose `runnable` is `true`.
+**Expected result:** one entry for each workflow saved in the project, such as `{"id": "wf-k3j9x2", "name": "Ship it", "runnable": true}`. Use the `id` of a workflow whose `runnable` is `true`. `runnable` only tells you that the workflow has no step this Firehose can't run, such as **Integrate**. A run can still fail to start with `409 agent_unavailable` if a step names an agent or model this computer can't start.
 
 ### 2. Start a run
 
@@ -188,7 +189,7 @@ Other GitHub events you can use in `"event"`:
 | `pr-checks-failed` | A pull request's checks fail. |
 | `comment-command` | Someone who can push to the repository comments `/firehose run <workflow name or ID>` as the first line. |
 
-For a schedule, use `"kind": "schedule"` with a `config` such as `{ "schedule": { "kind": "weekdays", "time": "09:00" }, "timezone": "Europe/Warsaw" }`. Intervals must be at least 15 minutes. To turn a trigger off, send the same request to `.../disable` instead of `.../enable`.
+For a schedule, use `"kind": "schedule"` with a `config` such as `{ "schedule": { "kind": "weekdays", "time": "09:00" }, "timezone": "Europe/Warsaw" }`. To run every 15 minutes, use `{ "schedule": { "kind": "interval", "everyMinutes": 15 }, "timezone": "Europe/Warsaw" }`; intervals must be at least 15 minutes. A `daily` schedule takes a `time` like `weekdays` does, for example `{ "kind": "daily", "time": "18:30" }`. To turn a trigger off, send the same request to `.../disable` instead of `.../enable`.
 
 ## If something goes wrong
 

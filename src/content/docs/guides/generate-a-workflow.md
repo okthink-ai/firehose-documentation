@@ -1,8 +1,8 @@
 ---
 title: "Generate a workflow for your project"
 description: "Have an agent inspect your repository and draft a workflow that uses your project's own tools and checks, then review, revise, and share it."
-verified: "2026-12-08"
-evidence: ["wf-generate", "wf-generate-rules", "wf-panel"]
+verified: "2026-12-09"
+evidence: ["wf-generate", "wf-generate-rules", "wf-panel", "rv-genwf-revise", "rv-genwf-validate"]
 ---
 
 Ask an agent to read your project and write a workflow for it. The agent looks at your repository's instructions, scripts, CI configuration, and contribution conventions, then writes one workflow definition: an ordered list of steps such as Smart Review, fixing what the review found, running checks, and committing. When it finishes, you review the steps, change anything you disagree with, and run it.
@@ -51,9 +51,12 @@ For example, for a small web app whose checks are `npm test` and `npm run lint`,
 ```text
 Create a workflow for finishing a feature branch in this project.
 Start with Smart Review focused on correctness, then have the agent fix
-the valid findings. Run the project's own checks: npm test and npm run lint.
+the valid findings. Add an Agent prompt step that runs the project's own
+checks, npm test and npm run lint, and fixes any failures.
 Ask me to confirm before committing. Then commit and push the branch.
 ```
+
+Asking for an **Agent prompt** step matters here. The **Validate** step runs only fixed `pnpm` commands, so it can't run `npm test` (see [How Firehose keeps generation safe](#how-firehose-keeps-generation-safe)).
 
 The agent also inspects the checkout and follows Firehose's rules for workflow files, so you don't need to describe the file format.
 
@@ -70,9 +73,9 @@ Firehose opens a workspace with two parts:
 - **Details**: the **Destination**, the **Method** (agent, model, and effort), and the **Activity**, such as **Agent is working** or **Agent is ready for input**. The title reads **Creating a workflow** while the agent works.
 - **Workflow agent**: the agent's conversation. Read its progress here and answer if it asks you something. On a phone, switch between the two with **Open agent conversation** and the back button.
 
-While the agent works, a preview of its draft appears in the editor. It is read-only and says that editing unlocks after publication.
+Once the agent has written a draft, a preview of that draft takes the place of **Details**. While the agent works, the preview is read-only and says that editing unlocks after publication.
 
-When the agent finishes, Firehose checks the result and saves it. The **Activity** shows **Publishing the workflow definition…**, and the title changes to **Workflow created**.
+When the agent finishes, Firehose checks the result and saves it. You may briefly see **Publishing the workflow definition…** under **Activity**, and the title changes to **Workflow created**. After the workflow is published, the preview becomes the workflow editor, so you can change the steps right there.
 
 ## Check the result
 
@@ -86,10 +89,10 @@ A generated workflow is a draft. Read it before you run it, especially any steps
 
 You can change a generated workflow in two ways:
 
-- **Ask the agent.** Open the workflow and select **Revise with agent**. This reopens the same conversation with the generation agent. Describe the change, for example "Ask me to confirm before pushing." The agent edits the workflow file in place, and the editor picks up the new version.
+- **Ask the agent.** Open the workflow and select **Revise with agent**. This reopens the same conversation with the generation agent. Describe the change, for example "Ask me to confirm before pushing." The agent edits the workflow file in place in your project checkout, and the editor picks up the new version.
 - **Edit it yourself.** Change steps in the editor and save. See [Create or edit a workflow by hand](/guides/workflows/#create-or-edit-a-workflow-by-hand).
 
-**Revise with agent** appears only for workflows that a generation agent created. If the agent's session is gone, you can still edit the workflow by hand.
+**Revise with agent** is available only for the most recent workflow generated in that checkout, while its agent session is still there. Firehose keeps one generation per checkout, so starting another generation there removes the button from the earlier workflow. You can always edit a workflow by hand.
 
 ## Share it with your team
 
@@ -99,10 +102,14 @@ If Firehose shows "Git ignores .firehose/workflows here, so these workflows stay
 
 ## How Firehose keeps generation safe
 
+These protections cover the first generation:
+
 - **Your working files are not touched.** The agent works in a temporary copy of your last commit. Your uncommitted edits stay where they are.
 - **Only one file is written.** If the agent changes any other file, makes a commit, or produces more than one file, the generation fails and nothing is added to your checkout.
-- **Checks must exist in your project.** The **Validate** step runs a fixed set of checks, each with an exact command shown in the editor. If your project lacks a script or tool that a selected check needs, generation fails instead of saving a workflow that can't run. The agent is told to leave such checks out, or to run your project's own commands in an **Agent prompt** step instead.
+- **Checks must exist in your project.** The **Validate** step runs a fixed set of `pnpm` commands, such as `pnpm exec tsgo --noEmit`, `pnpm exec vitest run`, and `pnpm run lint`. They suit projects that use pnpm and Vitest. If your project lacks a script or tool that a selected check needs, generation fails instead of saving a workflow that can't run. The agent is told to leave such checks out, or to run your project's own commands in an **Agent prompt** step instead.
 - **The checkout must stay put.** If the destination checkout changes while the agent works (for example, you switch branches), Firehose does not save over it.
+
+**Revise with agent** works differently. The agent edits the workflow file directly in your real project checkout, not in a temporary copy. It is told to change only that file, but the snapshot and one-file checks above don't apply. Review the change, for example with `git status`, before you run or commit it.
 
 ## If something goes wrong
 
@@ -111,7 +118,7 @@ If Firehose shows "Git ignores .firehose/workflows here, so these workflows stay
 | **Workflow creation failed** with a short reason | Read the reason. Select **Retry generation** to try again with the same brief and agent. Open the agent conversation to see what the agent did. |
 | **The agent changed files outside the workflow definition in its snapshot.** | The agent did more than write the workflow. Retry, and add "Only write the workflow file" to the brief. |
 | **The agent finished without creating a workflow definition.** | Read the agent conversation for the reason, then retry with a clearer brief. |
-| **The generated workflow definition is invalid.** | Retry. If it keeps failing, create the workflow manually or ask the agent to fix the named problem with **Revise with agent**. |
+| **The generated workflow definition is invalid.** | A failed generation saves nothing, so there is no workflow to revise yet. Select **Retry generation**. To discuss the problem with the agent, go back to **Set up generation**, select **Show previous attempt**, then **Open agent**. If it keeps failing, create the workflow manually. |
 | **The project checkout changed during generation.** or **The destination changed during generation.** | Keep the checkout on the same branch and commit while generating. Retry. The message may say where the generated file was kept, so you can copy it yourself. |
 | **The previous generation is still being cleaned up. Try again shortly.** | Wait a moment, then start again. |
 | **Workflow agent unavailable** | The agent's session is missing. Select **Check for session**. The generated result and destination stay available. |

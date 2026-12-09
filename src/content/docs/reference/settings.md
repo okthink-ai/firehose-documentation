@@ -1,8 +1,8 @@
 ---
 title: "Projects, agents, and settings"
 description: "Find each Settings section, from project directories and server connection to API keys, beta features, and debugging tools."
-verified: "2026-12-08"
-evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch"]
+verified: "2026-12-09"
+evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch", "rv-settings-connection-voice"]
 ---
 
 Use this page to find a setting, see what it changes, and decide whether you need it. Most everyday work doesn’t require changing anything here.
@@ -68,9 +68,14 @@ Which server this app talks to and how other devices reach it.
 
 ### Server connection
 
-This group appears in the mobile apps and the hosted web app. Enter the address of your Firehose server and select **Save and connect**. Switching servers lets you return later to a previous server’s stored workspace.
+This group appears in the mobile apps and the hosted web app. Enter the address of your Firehose server and select **Save and connect**.
 
-**Forget this server** deletes that server’s stored workspace on this device. Firehose asks you to confirm with **Forget and clear**. If the address is managed by your app deployment, Settings says it can’t be changed or forgotten here.
+What happens to your workspace when you switch servers depends on the app:
+
+- **Hosted web app:** each server keeps its own stored workspace, so you can switch back later and find it as you left it.
+- **Mobile apps:** the device holds one workspace. Connecting to a different address asks **Clear workspace and connect?** Select **Clear and connect** to replace the current workspace, including unsent drafts, session annotations, open files, and project ordering, or **Cancel** to stay connected where you are.
+
+**Forget this server** deletes that server’s workspace data on this device: unsent drafts, session annotations, open files, and project ordering. It also clears the saved address. It keeps pinned checkouts stored on the server, other servers’ workspaces, and your device preferences. Firehose asks you to confirm with **Forget and clear**. If the address is managed by your app deployment, Settings says it can’t be changed or forgotten here.
 
 See [Connect to Firehose](/getting-started/connect/) for address requirements.
 
@@ -158,7 +163,9 @@ Features that are still being built. They may change or go away. Every switch he
 | **iOS Simulator** | **Show Simulator tab** | Shows the **Simulator** tab in worktree conversations on the web. See [Simulator](/tools/simulator/). |
 | **Preview browser** | **Show any site in Preview** | Web app only. Opens sites that refuse to load inside another page in a browser on the Firehose computer and streams its screen to you. See [Preview](/tools/preview/). |
 
-With **Voice companion** on, you can also choose the voice **Provider**: **GPT-Live 1**, which uses the server’s OpenAI key, or **ElevenLabs**, which connects to an ElevenLabs agent. For GPT-Live, choose a **Voice** and a **Handoff model**. For ElevenLabs, enter the **ElevenLabs agent ID** and choose **Agent access**: **Public agent** or **Private agent**. A private agent uses the ElevenLabs key saved under [API keys](#api-keys). During a call, requests you direct at the coding agent are sent to it without a confirmation step.
+Below the switch, you can choose the voice **Provider**: **GPT-Live 1**, which uses the server’s OpenAI key, or **ElevenLabs**, which connects to an ElevenLabs agent. For GPT-Live, choose a **Voice** and a **Handoff model**. For ElevenLabs, enter the **ElevenLabs agent ID** and choose **Agent access**: **Public agent** or **Private agent**. A private agent uses the ElevenLabs key saved under [API keys](#api-keys). During a call, requests you direct at the coding agent are sent to it without a confirmation step.
+
+On devices other than Android and the web app, the **Voice companion** switch is turned off and can’t be changed, and Settings says `Voice calls are available on Android and in the web app.`
 
 The preview browser is resource intensive: every open preview runs a browser page on the Firehose computer and streams it as video. Close a preview when you’re done with it.
 

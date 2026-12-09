@@ -1,8 +1,8 @@
 ---
 title: "Find the right tool"
 description: "Choose a Firehose control by the result you want, from starting a session to reviewing changes."
-verified: "2026-12-08"
-evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-team-chat-panel", "auto-agent-skill-settings"]
+verified: "2026-12-09"
+evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-team-chat-panel", "auto-agent-skill-settings", "rv-tools-wf-beta"]
 ---
 
 Find the control you need for your next step. Firehose’s controls organize the work; the commands your agent can run also depend on its provider and permissions.
@@ -69,7 +69,7 @@ The prompt bar's **commit** button, shown when the branch has uncommitted change
 
 ## Workflows: repeat a sequence of steps
 
-**You provide:** a workflow, which you can [generate from your repository](/guides/generate-a-workflow/) with an agent, and a session, worktree, or issue to run it on. **You get:** a run that Firehose drives step by step, pausing when it needs you. Workflows is a beta feature. [Automate work with Workflows](/guides/workflows/).
+**You provide:** a workflow, which you can [generate from your repository](/guides/generate-a-workflow/) with an agent, and a session, worktree, or issue to run it on. **You get:** a run that Firehose drives step by step, pausing when it needs you. Workflows is a beta feature; turn it on under **Settings** > **Beta features** > **Show Workflows**. [Automate work with Workflows](/guides/workflows/).
 
 ## Team Chat and automation
 

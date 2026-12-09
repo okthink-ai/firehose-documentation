@@ -1,8 +1,8 @@
 ---
 title: "Look back through a conversation with Timeline"
 description: "Scan every message you sent in a session, see how the agent began each reply, and jump back to that point in Chat."
-verified: "2026-12-08"
-evidence: ["ins-timeline-tab", "ins-tab-visibility"]
+verified: "2026-12-09"
+evidence: ["ins-timeline-tab", "ins-tab-visibility", "rv-timeline-preview"]
 ---
 
 Find an earlier request in a long session without scrolling through every agent reply. The **Timeline** tab lists each message you sent, with the start of the agent's answer, so you can jump back to the moment you gave an instruction.
@@ -27,10 +27,10 @@ Timeline only lists messages; it does not show the agent's tool use, file change
 Each entry represents one message you sent:
 
 - **First line:** your message, shortened to two lines.
-- **Second line:** the beginning of the agent's first text reply after it, up to about 120 characters. It shows `...` when there is no text reply yet, for example while the agent is still working or when it only used tools before you sent your next message.
+- **Second line:** text from the agent's first message after yours, up to about 120 characters. It shows `...` when that message has no text, for example when the agent started by using a tool, or when there is no reply yet.
 - **Right side:** the time you sent the message, when Firehose recorded one.
 
-A new entry appears each time you send a message.
+A new entry appears each time you send a message. The list refreshes only when you send a message, so to see the start of a newer reply, switch to another tab and back to **Timeline**.
 
 ## Jump to a message
 

@@ -1,8 +1,8 @@
 ---
 title: "What you can do"
 description: "Choose a practical Firehose workflow for understanding code, making changes, or reviewing work."
-verified: "2026-12-08"
-evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab"]
+verified: "2026-12-09"
+evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab", "rv-wycd-wf-beta"]
 ---
 
 Choose a workflow that matches the result you want, then use the linked guide to complete it.
@@ -41,7 +41,7 @@ Open the **GitHub Issues** panel to read, refine, or close issues, or start a se
 
 ## Repeat the same steps on every change
 
-Turn a routine such as "review, fix findings, run checks, commit" into a workflow that Firehose runs for you. The fastest start is to [generate a workflow from your repository](/guides/generate-a-workflow/), then [run it and follow its progress](/guides/workflows/). Workflows is a beta feature.
+Turn a routine such as "review, fix findings, run checks, commit" into a workflow that Firehose runs for you. The fastest start is to [generate a workflow from your repository](/guides/generate-a-workflow/), then [run it and follow its progress](/guides/workflows/). Workflows is a beta feature; to turn it on, go to **Settings** > **Beta features** and turn on **Show Workflows**.
 
 ## Check in from another device
 

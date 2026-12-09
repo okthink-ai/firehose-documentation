@@ -1,8 +1,8 @@
 ---
 title: "Use your voice"
 description: "Dictate messages, hear agent replies read aloud, choose notification sounds, and talk to your agents with the beta voice companion."
-verified: "2026-12-08"
-evidence: ["vf-voice-settings", "vf-api-keys", "vf-dictation", "vf-read-aloud", "vf-notification-sounds", "vf-live-voice"]
+verified: "2026-12-09"
+evidence: ["vf-voice-settings", "vf-api-keys", "vf-dictation", "vf-read-aloud", "vf-notification-sounds", "vf-live-voice", "rv-voice-stt-check"]
 ---
 
 Use Firehose hands-free or eyes-free. You can dictate a message instead of typing it, have agent replies read aloud, pick a sound for each agent so you know who finished, and, as a beta feature, call a voice companion that reports on a session and passes requests to its agent.
@@ -54,6 +54,8 @@ If Whisper is installed on the server, start it from the footer:
 1. Select the power icon in the footer, labeled **Local services**.
 2. Expand **Whisper (STT)** and choose **Start Whisper (STT)**.
 3. Wait for the row to read **Whisper (STT) · ready**.
+
+Firehose checks for a speech server when the message box loads and remembers the answer for about 30 seconds. If the microphone doesn't appear, wait a moment, then switch sessions or reload the page.
 
 If the row says **not installed**, Whisper is not set up on that computer. Whoever runs your Firehose server can install it or point the server at another Whisper-compatible server by setting `LOCAL_STT_URL` in the server’s environment file.
 
@@ -183,7 +185,7 @@ With **ElevenLabs** as the provider, Firehose connects to a voice agent you crea
 
 ## If something goes wrong
 
-- **No microphone button:** the server has no working speech server, or you are in the Android app. Check **Local services** > **Whisper (STT)** in the footer.
+- **No microphone button:** the server has no working speech server, or you are in the Android app. Check **Local services** > **Whisper (STT)** in the footer. If you just started Whisper, wait a moment, then switch sessions or reload the page.
 - **A message under the box says “Whisper server is stopped. Start it from the footer power menu before dictating.”:** the speech server stopped after the page loaded. Start **Whisper (STT)** from **Local services**, then record again.
 - **The browser never asks for the microphone, or recording fails:** allow microphone access for the Firehose page in your browser’s site settings, then try again.
 - **No voices under Read aloud:** follow the setup steps shown in the group, or add an ElevenLabs key. If you started Kokoro by hand, close and reopen **Settings** so Firehose checks again.

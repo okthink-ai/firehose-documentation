@@ -1479,6 +1479,267 @@
         "server/routes/workflows.ts",
         "docs/workflows-api.md"
       ]
+    },
+    "rv-update-restart-https": {
+      "scope": "Dashboard Restart server preflights before restarting; firehose restart under launchd/systemd asks the manager to restart and waits, with no preflight or rollback; firehose update with no running server and no service only repoints the release; with Tailscale HTTPS certificates the server answers only HTTPS on its port. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "server/routes/system.ts",
+        "server/daemon/restart-servers.ts",
+        "server/lib/service-restart.ts",
+        "server/cli/switch.ts",
+        "server/cli/update.ts",
+        "server/index.ts",
+        "server/lib/tailscale-https.ts",
+        "install.sh"
+      ]
+    },
+    "rv-cli-restart-update-uninstall": {
+      "scope": "firehose restart behavior with and without a login service, update and switch behavior when no server runs (--no-start has no practical effect), and the uninstall confirmation prompts. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "server/daemon/restart-servers.ts",
+        "server/lib/service-restart.ts",
+        "server/routes/system.ts",
+        "server/cli/switch.ts",
+        "server/cli/update.ts",
+        "server/cli/uninstall.ts"
+      ]
+    },
+    "rv-settings-connection-voice": {
+      "scope": "Server switching keeps per-server workspaces only on hosted web; native apps confirm Clear workspace and connect?; Forget this server prompt lists deleted and kept data; voice Provider row always shows and the switch is disabled outside Android and web. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/serverConnection/serverConnectionPolicy.ts",
+        "apps/expo/src/serverConnection/confirmServerConnectionChange.native.ts",
+        "apps/expo/src/components/ServerConnectionScreen/serverConnectionFormRules.ts",
+        "apps/expo/src/components/ServerConnectionScreen/ServerConnectionForm.tsx",
+        "apps/expo/src/components/SettingsPanel/LiveVoiceSettingsSection.tsx"
+      ]
+    },
+    "rv-ghissues-filing": {
+      "scope": "Fix my problem files the investigator's title and body with gh issue create under the signed-in gh account without a review step or labels; draft runs offer Start investigator; Issues panel load errors name the filter scope; investigator list excludes Claude Code. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "server/lib/fix-problem-github.ts",
+        "server/lib/fix-problem-service.ts",
+        "apps/expo/src/components/FixProblem/runPresentation.ts",
+        "apps/expo/src/components/FixProblem/FixProblemIntakeForm.tsx",
+        "apps/expo/src/components/IssuesPanel/index.tsx",
+        "lib/types/providers.ts"
+      ]
+    },
+    "rv-keys-quickopen-review": {
+      "scope": "Quick Open idle-only project rows and the recent-sessions empty state; Smart Review triage keys advance to the next finding and are ignored while the selected finding is queued or working. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/lib/palette/build.ts",
+        "apps/expo/src/hooks/useQuickOpen.ts",
+        "apps/expo/src/lib/session-jump/empty-state.ts",
+        "apps/expo/src/components/ReviewPanel/useReviewKeyboardShortcuts.ts"
+      ]
+    },
+    "rv-problems-https-folder": {
+      "scope": "HTTPS-only serving after Set up HTTPS; the Agent working directory messages come from the agent daemon launch path used for providers other than Claude Code. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "server/index.ts",
+        "server/lib/tailscale-https.ts",
+        "apps/expo/src/components/SettingsPanel/TailscaleHttpsSection.tsx",
+        "server/daemon/agent-daemon.ts"
+      ]
+    },
+    "rv-connect-https-switch": {
+      "scope": "HTTPS-only serving after Set up HTTPS; server switching clears the device workspace on native apps after confirmation and keeps per-server workspaces on hosted web. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "server/index.ts",
+        "server/lib/tailscale-https.ts",
+        "apps/expo/src/serverConnection/serverConnectionPolicy.ts",
+        "apps/expo/src/serverConnection/confirmServerConnectionChange.native.ts"
+      ]
+    },
+    "rv-terminal-https": {
+      "scope": "HTTPS-only serving after Set up HTTPS on the same port. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "server/index.ts",
+        "server/lib/tailscale-https.ts"
+      ]
+    },
+    "rv-voice-stt-check": {
+      "scope": "Dictation availability is checked when the composer loads or the server connection changes, and cached for 30 seconds. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/components/ChatInput/hooks/useVoiceRecorder.ts",
+        "apps/expo/src/lib/cachedRequest.ts"
+      ]
+    },
+    "rv-simulator-visibility": {
+      "scope": "Simulator tab hidden for paused sessions and over the public address; narrow Run/Starting labels; Share with agent disabled until a frame appears. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/components/ChatView/ChatTabs.tsx",
+        "apps/expo/src/components/ChatView/useActiveChatTab.ts",
+        "apps/expo/src/components/SimulatorMirror/SimulatorToolbar.tsx"
+      ]
+    },
+    "rv-preview-public": {
+      "scope": "Preview tab hidden over the server's public address while Add URL remains. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/components/ChatView/ChatTabs.tsx",
+        "apps/expo/src/components/ChatView/useActiveChatTab.ts"
+      ]
+    },
+    "rv-timeline-preview": {
+      "scope": "Timeline reply preview comes from the first agent message after yours (120 chars, '...' without text); list rebuilds when the user message count changes. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/components/TimelinePanel/index.tsx"
+      ]
+    },
+    "rv-xray-base-branch": {
+      "scope": "X-Ray base branch detection order, empty board without a base, and empty-state text. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "lib/xray-git.ts",
+        "lib/xray.ts",
+        "apps/expo/src/components/Xray/XrayView.tsx"
+      ]
+    },
+    "rv-chat-load-earlier": {
+      "scope": "Load earlier messages button labels with counts (reveal count 50). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/components/Message/MessageList.tsx",
+        "apps/expo/src/components/Message/messageHistoryWindow.ts"
+      ]
+    },
+    "rv-finish-commit-scope": {
+      "scope": "Commit button instructions per provider: commit skill for Claude Code, Codex, Antigravity; relevant-files instructions for Grok and Pi; bare 'commit' for Kimi, Kiro, OpenCode. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        ".agents/skills/commit/SKILL.md",
+        "server/lib/provider-actions.ts",
+        "server/lib/provider-action-descriptors/grok.ts",
+        "server/lib/provider-action-descriptors/pi.ts",
+        "server/lib/provider-action-descriptors/default.ts"
+      ]
+    },
+    "rv-providers-pi-error": {
+      "scope": "Pi launch failure message and pi binary resolution; API key status labels Saved / Saved · ends in. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "server/daemon/agent-daemon.ts",
+        "server/daemon/pi-rpc-proxy.ts",
+        "apps/expo/src/components/SettingsPanel/ApiKeysSettingsSection.tsx"
+      ]
+    },
+    "rv-permissions-default": {
+      "scope": "New-session unrestricted-permissions setting starts on, persists in memory until reload, and resets to on when opening for a worktree. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/store/newSessionSlice.ts"
+      ]
+    },
+    "rv-genwf-revise": {
+      "scope": "Revise with agent appears only for the checkout's single, completed generation record and has the agent edit the definition in place in the real checkout; after a draft exists the editor preview replaces Details and becomes editable after publication; a failed generation offers Retry generation and, in the wizard, Show previous attempt > Open agent. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/features/workflows/WorkflowEditor/index.tsx",
+        "apps/expo/src/store/workflowsSlice.ts",
+        "server/lib/workflows/generation-store.ts",
+        "apps/expo/src/features/workflows/workflowRevisionPrompt.ts",
+        "apps/expo/src/features/workflows/WorkflowGenerationWorkspace.tsx",
+        "apps/expo/src/features/workflows/WorkflowCreationWizard.parts.tsx"
+      ]
+    },
+    "rv-genwf-validate": {
+      "scope": "Validate checks are a fixed catalog of pnpm commands (tsgo, vitest, pnpm run lint, and others). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "lib/types/workflows.ts",
+        "server/lib/workflows/validation.ts"
+      ]
+    },
+    "rv-workflows-editor": {
+      "scope": "Editor labels Workflow name (placeholder Name this workflow), Run this step, the Name the workflow save error; Add a step lists only supported kinds so Integrate is never offered and an enabled Integrate step makes a workflow unrunnable; Validate runs fixed pnpm commands plus a native-module smoke test and git diff --check. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/features/workflows/WorkflowEditor/index.tsx",
+        "apps/expo/src/features/workflows/WorkflowEditor/StepCard.tsx",
+        "apps/expo/src/features/workflows/workflowDraft.ts",
+        "lib/workflows.ts",
+        "lib/types/workflows.ts",
+        "server/lib/workflows/validation.ts"
+      ]
+    },
+    "rv-workflows-run": {
+      "scope": "Run workflow dialog shows New workflow only when no runnable workflow exists, offers In this session / In a new worktree only when started from a session, otherwise uses a new worktree or no session when no step needs one; Needs you runs from an earlier runner show Hand over to server; run-to-stage applies to paused or blocked runs. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/features/workflows/RunWorkflowModal.tsx",
+        "apps/expo/src/features/workflows/WorkflowRunView/runViewModel.ts",
+        "lib/types/workflows.ts",
+        "docs/workflows-api.md"
+      ]
+    },
+    "rv-automate-skill": {
+      "scope": "Agent skill status text for installs by an earlier Firehose version; the skill defaults to https://localhost:4801/api. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/FirehoseAgentSkillSettingsSection.tsx",
+        ".agents/skills/firehose-agent/SKILL.md"
+      ]
+    },
+    "rv-automate-api": {
+      "scope": "Schedule kinds interval (everyMinutes, at least 15), daily and weekdays (HH:MM time), each with a valid timezone; runnable reflects only unsupported steps, while agent problems return 409 agent_unavailable at start. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "lib/workflow-schedule.ts",
+        "server/lib/workflows/definition-store.ts",
+        "server/lib/workflows/service.ts"
+      ]
+    },
+    "rv-wycd-wf-beta": {
+      "scope": "Workflows is turned on with Show Workflows under Settings > Beta features. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/WorkflowsSettingsSection.tsx"
+      ]
+    },
+    "rv-tools-wf-beta": {
+      "scope": "Workflows is turned on with Show Workflows under Settings > Beta features. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-09",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/WorkflowsSettingsSection.tsx"
+      ]
     }
   },
   "runtimeObservations": [

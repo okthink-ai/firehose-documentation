@@ -1,8 +1,8 @@
 ---
 title: "Map a branch's changes with X-Ray"
 description: "See which files an agent changed, how they depend on each other, and a suggested order for reviewing them."
-verified: "2026-12-08"
-evidence: ["ins-xray-tab", "ins-tab-visibility"]
+verified: "2026-12-09"
+evidence: ["ins-xray-tab", "ins-tab-visibility", "rv-xray-base-branch"]
 ---
 
 Get an overview of everything an agent changed on its branch before you read individual files. The **X-Ray** tab draws the changed files as cards grouped by folder, connects files that import each other, flags files that may need attention, and suggests a reading order.
@@ -12,7 +12,7 @@ X-Ray shows the result of the agent's work on the branch. It does not show what 
 ## Before you begin
 
 - Use Firehose in a web browser. Other clients open the tab but show **X-Ray is available on the web client**.
-- Select a session whose workspace is a Git repository with changes. X-Ray compares the branch with `origin/main`, then tries `origin/master`, `main`, and `master`, using the first one it finds.
+- Select a session whose workspace is a Git repository with changes. X-Ray compares the branch with `origin/main`, then tries `origin/master`, `main`, and `master`, using the first one it finds. If the repository has none of these branches, the board stays empty.
 - The session must be running. When a session is paused, only **Chat** and its terminal tabs are offered.
 
 X-Ray reads your files and summarizes them; it does not run your code or tests, and it does not change anything in the repository.
@@ -109,7 +109,7 @@ After the agent finishes, select **Refresh X-Ray**. The **untested** marker shou
 ## If something goes wrong
 
 - **X-Ray is available on the web client.** Open Firehose in a web browser.
-- **No changes detected on this branch.** Check the comparison. Uncommitted work appears under **Working**, not **Committed**. Check that you selected the intended session and branch.
+- **No changes detected on this branch.** The message also says **X-Ray shows files changed since main/master**. Check the comparison. Uncommitted work appears under **Working**, not **Committed**. Check that you selected the intended session and branch. X-Ray needs a branch named `origin/main`, `origin/master`, `main`, or `master` to compare against; if the repository uses another name, such as `develop`, the board stays empty. Use [Diff](/tools/diff/) instead.
 - **An error message instead of the board.** Read the message, then select **Refresh X-Ray**. You can also switch between **Working** and **Committed**.
 - **A banner says some files are not shown.** Very large branches are trimmed to the first 500 changed files, keeping source files first. The banner lists the folders that were left out; review those in [Diff](/tools/diff/).
 - **The X-Ray tab is missing.** The session may be paused. Reconnect it from its terminal tab or start it again.

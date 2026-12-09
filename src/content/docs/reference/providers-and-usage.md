@@ -1,8 +1,8 @@
 ---
 title: "Choose a provider and check usage"
 description: "Get a provider ready on the server, understand each provider’s launch controls, and distinguish usage indicators from billing."
-verified: "2026-12-08"
-evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout"]
+verified: "2026-12-09"
+evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout", "rv-providers-pi-error"]
 ---
 
 Choose an agent provider that can do your task, get it ready on the server, and find where to check availability and usage.
@@ -29,7 +29,7 @@ Firehose 1.5.0 can start sessions with these providers. The names match the prov
 | **OpenCode** | OpenCode 1.x, installed from `https://opencode.ai/docs`, with your model provider configured and authenticated in OpenCode, for example with `opencode auth login`. Firehose uses OpenCode’s own configuration and never changes it. |
 | **Pi Agent** | The `pi` command. By default, Pi runs a local model through Ollama, so Ollama and the selected model (**Gemma 4 E2B** or **Gemma 4B**) must also be installed. |
 
-When a provider is missing or not signed in, starting a session shows an error that names the command to run. If Firehose still can’t find a command you just installed, restart Firehose so it picks up the new command.
+When a provider is missing or not signed in, starting a session shows an error. For most providers, the error names the command to run. For Pi Agent, the error may only say **Pi runtime did not provide a pid**; check that `pi` runs in a terminal on the Firehose computer and that Ollama is running with the selected model. If Firehose still can’t find a command you just installed, restart Firehose so it picks up the new command.
 
 ### Use an API key for Grok
 
@@ -37,7 +37,7 @@ If you’d rather not sign in to Grok, save an xAI API key in Settings instead:
 
 1. Open **Settings** and go to **Voice & sounds → API keys**.
 2. Paste your key, shown here as `<your-xai-api-key>`, into the **xAI** field and select **Save**.
-3. Check that the status reads **Saved · ends in** followed by the key’s last four characters.
+3. Check that the status reads **Saved**, usually followed by **· ends in** and the key’s last four characters.
 
 The saved key applies to the next Grok session. If the key’s status reads **Set in the server environment (locked)**, the `XAI_API_KEY` value in the server’s environment is used instead; see [API keys](/reference/settings/#api-keys).
 

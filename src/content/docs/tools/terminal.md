@@ -1,8 +1,8 @@
 ---
 title: "Run a check in the terminal"
 description: "Open a server shell in the intended workspace and distinguish it from an agent's live terminal."
-verified: "2026-12-08"
-evidence: ["terminal", "file-access", "example", "layout", "fix-terminal-limits"]
+verified: "2026-12-09"
+evidence: ["terminal", "file-access", "example", "layout", "fix-terminal-limits", "rv-terminal-https"]
 ---
 
 Run a project command yourself and inspect its output in Firehose's **Terminal** tab or terminal drawer.
@@ -45,7 +45,7 @@ Expect four passing cases. A missing file usually means you need to check the wo
 
 Disconnected terminals can be cleaned up by the server, so use the project's normal process management for work that must survive your departure. See [Leave and return](/guides/return-to-work/) before relying on a terminal command to keep running.
 
-If **Terminal needs authorization** appears, read the error and select **Retry** after checking your connection. If it still fails, check that Firehose is running by opening `http://localhost:4801` on the Firehose computer. Use the manual **Authorize** field only with a terminal key from a source you trust; keep that key out of Chat and public reports.
+If **Terminal needs authorization** appears, read the error and select **Retry** after checking your connection. If it still fails, check that Firehose is running by opening `http://localhost:4801` (or your port) on the Firehose computer. If it doesn't load, try `https://localhost:4801` (or your port); Firehose answers only over HTTPS after you set up HTTPS in Settings. Use the manual **Authorize** field only with a terminal key from a source you trust; keep that key out of Chat and public reports.
 
 ## If a terminal fails to open
 

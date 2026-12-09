@@ -1,8 +1,8 @@
 ---
 title: "Keep Firehose up to date"
 description: "Notice when a new Firehose release is out, read what changed, install it from the terminal, and confirm the version you are running."
-verified: "2026-12-08"
-evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates"]
+verified: "2026-12-09"
+evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https"]
 ---
 
 Install a new Firehose release when one comes out, and check which version your computer runs. You will see where Firehose tells you about an update, read what changed, run the update, and confirm the result.
@@ -67,6 +67,8 @@ The Changelog comes with the version you run, so it shows a new release only aft
 
 If Firehose was running, the update starts the new version and keeps the previous one ready. If the new version does not start, Firehose switches back to the previous one so you are not left without a working server.
 
+If Firehose was not running and no login service is set up, the update only makes the new release the current one. It still ends with `Now running` and the new version, but no server starts. Start it with `firehose serve` or `firehose service install`. See the [command-line reference](/reference/cli/#firehose-service).
+
 Running the installer again, `curl -fsSL https://okthink.ai/install.sh | bash`, also upgrades Firehose and keeps the port you chose before.
 
 ## Confirm the version you are running
@@ -85,6 +87,12 @@ Expect a line such as `firehose 1.5.1 (release, stable, build 0123456789ab)`. Th
 curl -s http://localhost:4801/api/status
 ```
 
+If you set up HTTPS in **Settings** with **Set up HTTPS**, Firehose answers only over HTTPS on the same port, and the command above prints nothing. Use this instead:
+
+```sh
+curl -sk https://localhost:4801/api/status
+```
+
 The reply is one long line of JSON. Look for `"serverVersion":"1.5.1"`. If you installed with `--port`, use that port instead of 4801. If an update is still available, the reply also has an `"update"` entry naming the newer version; otherwise that entry is `null`.
 
 ## Restart the server from the dashboard
@@ -95,11 +103,11 @@ You don't need this after `firehose update`, which restarts Firehose for you. Us
 2. Select **Restart server**.
 3. The **Restart server?** dialog shows the folder the server runs from. Select **Restart server** to continue, or **Cancel**.
 
-**Expected result:** the button shows **Restarting server…**, the dialog closes, and the dashboard reconnects. Firehose checks that it can start before it replaces the running server, so a restart that fails leaves the current server running and shows the error in the dialog.
+**Expected result:** the button shows **Restarting server…**, the dialog closes, and the dashboard reconnects. Firehose checks that it can start before it replaces the running server, so a restart that fails that check leaves the current server running and shows the error in the dialog.
 
 An agent can also post a **Restart server** card in the conversation. Selecting it opens the same confirmation dialog.
 
-From the terminal, `firehose restart` does the same thing. See the [command-line reference](/reference/cli/#firehose-restart).
+You can also restart from the terminal with `firehose restart`. When a login service runs Firehose, which is the usual setup, the command skips that check: it asks launchd or systemd to restart Firehose and waits for the server to answer. If the server doesn't come back, it reports that the service restarted Firehose but it did not answer on the port, and nothing switches back. See the [command-line reference](/reference/cli/#firehose-restart).
 
 ## Update the Android app
 

@@ -1,8 +1,8 @@
 ---
 title: "Automate work with Workflows"
 description: "Chain agent steps such as review, fix, check, and commit into one run that Firehose drives for you, and follow or control each run."
-verified: "2026-12-08"
-evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers"]
+verified: "2026-12-09"
+evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run"]
 ---
 
 Use a workflow when you repeat the same sequence of agent work on every change. Examples: "review the branch, fix the findings, run the tests, commit", or "investigate this issue, implement a fix, open a pull request". A workflow is an ordered list of steps. When you run it, Firehose sends each step to an agent, waits for that step to finish, and moves on. You follow the run and step in only when it needs you.
@@ -42,10 +42,10 @@ You have two choices. In **Definitions**, select **Create a new workflow**, then
 ## Create or edit a workflow by hand
 
 1. In **Definitions**, open the workflow's menu and select **Edit**, or choose **Create manually** when creating one.
-2. Enter a name in **Name this workflow**.
+2. Enter a name in **Workflow name**.
 3. Select **Add a step** and choose a step type. Use **Move step up** and **Move step down** to reorder steps, and **Delete step** to remove one.
 4. Fill in each step's fields, for example the **Prompt** for an **Agent prompt** step.
-5. Save. Firehose refuses to save until the workflow has a name and every enabled step is complete, and it names the step that needs attention, such as "Step 2: Choose a skill". Turn a step off to save it unfinished.
+5. Save. Firehose refuses to save until the workflow has a name ("Name the workflow") and every enabled step is complete, and it names the step that needs attention, such as "Step 2: Choose a skill". To save a step unfinished, turn off **Run this step** on it.
 
 For steps that do agent work, **Agent** chooses who does it:
 
@@ -65,7 +65,7 @@ If someone else (or the generation agent) saves the same workflow while you're e
 | **Smart Review** | Starts a [Smart Review](/tools/smart-review/) with a saved focus preset and waits for findings. |
 | **Review more** | Runs another review pass on the branch's latest review, with fresh context. |
 | **Simplification prompt** | Runs `/create-simplification-prompt`, then has the agent carry it out. |
-| **Validate** | Runs the checks you select under **Checks, run one at a time**. Each check shows its exact command. Use it only if your project has those scripts. Otherwise, ask an agent to run your own checks in an **Agent prompt** step. Validate needs a clean worktree and a `main` or `master` base. |
+| **Validate** | Runs the checks you select under **Checks, run one at a time**. These are fixed `pnpm` commands, such as `pnpm exec tsgo --noEmit`, `pnpm exec vitest run`, and `pnpm run lint`, so they suit projects that use pnpm and Vitest. Each Validate step also runs a native-module smoke test and `git diff --check` first. For other projects, ask an agent to run your own checks in an **Agent prompt** step. Validate needs a clean worktree and a `main` or `master` base. |
 | **Wait for idle** | Waits until the agent is no longer working. |
 | **Confirm** | Pauses the run and shows your **Message** until you choose **Continue**. |
 | **Rebase** | Runs the agent's rebase action onto the base branch. |
@@ -78,7 +78,7 @@ If someone else (or the generation agent) saves the same workflow while you're e
 
 The **Simplification prompt** and **PR description prompt** steps use slash commands that must be installed for the agent.
 
-The **Integrate** step also appears, but it needs an add-on that Firehose does not include, so it can't run. A workflow with **Integrate** turned on can't be started.
+**Add a step** doesn't offer an **Integrate** step, but you may see one in a workflow file that came from elsewhere. Firehose can't run it, because it needs an add-on that Firehose does not include. A workflow with **Integrate** turned on can't be started.
 
 ## Run a workflow
 
@@ -91,10 +91,12 @@ You can start a run from several places:
 
 The **Run workflow** dialog asks:
 
-1. **Workflow**: which workflow to run. **New workflow** creates one if none fits.
-2. **Where it runs**:
+1. **Workflow**: which workflow to run. If the project has no workflow that can run, the dialog shows **New workflow** instead, which opens the editor.
+2. **Where it runs**: when you start from a session, choose one:
    - **In this session**: the run uses the session you started it from, in that session's checkout and branch.
    - **In a new worktree**: Firehose creates a new worktree and starts an agent in it. The agent is the one named by the first agent step, or Claude Code if no step names one.
+
+   When you start from anywhere else, such as **Definitions** or the editor, the run always goes to a new worktree. If no step needs a session, Firehose starts none.
 3. **GitHub issue (optional)**: an issue number, such as `123`. Firehose reads the issue and passes it to the first prompt step.
 4. **What should it work on? (optional)**: extra instructions. The first prompt step receives them along with the issue.
 5. When you run from an issue, you can also select **Fix *project* issues with "*workflow*"** to make it that project's default workflow for fixing issues.
@@ -118,7 +120,7 @@ Open a run from **Runs** to see each stage, its status, and timing such as **Ela
 | **Running** or **Waiting** | Firehose is working through the stages. | **Pause**, **Cancel run** |
 | **Paused** at a **Confirm** step | The run is waiting for your go-ahead. | **Continue**, **Skip step**, **Cancel run** |
 | **Paused** | You paused it. | **Resume**, **Skip step**, **Cancel run** |
-| **Needs you** | A stage failed or stalled. The run says why. | **Retry**, **Skip step**, **Cancel run** |
+| **Needs you** | A stage failed or stalled. The run says why. | **Retry** (or **Hand over to server** for a run started by an earlier Firehose version), **Skip step**, **Cancel run** |
 | **Completed** or **Cancelled** | The run has ended. | None |
 
 A stage shows **Not started**, **Running**, **Waiting**, **Done**, **Skipped**, or **Needs you**.
@@ -127,7 +129,7 @@ A step that shows no relevant activity for 10 minutes stops with **Needs you**. 
 
 ### Run to or rerun a stage
 
-In **Runs**, you can select a stage of a paused or stopped run to continue the run up to that stage and then pause. Selecting an earlier stage reruns from there: Firehose asks you to confirm, lists the stages it will reset to **Not started**, and asks again before repeating a stage that already published something, such as a push.
+In **Runs**, you can select a stage of a run that is **Paused** or **Needs you** to continue the run up to that stage and then pause. Selecting an earlier stage reruns from there: Firehose asks you to confirm, lists the stages it will reset to **Not started**, and asks again before repeating a stage that already published something, such as a push.
 
 ### Cancel a run
 

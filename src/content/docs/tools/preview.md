@@ -1,8 +1,8 @@
 ---
 title: "Preview your app"
 description: "Open a dev server running on the Firehose computer in the Preview tab, from any device, and recover when a page will not load."
-verified: "2026-12-08"
-evidence: ["pv-preview-tab", "pv-preview-proxy", "pv-preview-browser"]
+verified: "2026-12-09"
+evidence: ["pv-preview-tab", "pv-preview-proxy", "pv-preview-browser", "rv-preview-public"]
 ---
 
 See the app an agent is building without leaving Firehose. The **Preview** tab shows a web page beside the session. It is most useful for a dev server running on the Firehose computer, such as `localhost:3000`, and it works from your phone or another computer as well.
@@ -12,6 +12,8 @@ See the app an agent is building without leaving Firehose. The **Preview** tab s
 Start the dev server on the computer running Firehose, or ask the agent to start it and report its address. Note the port, such as `3000` in `http://localhost:3000`.
 
 When you use Firehose from another device, `localhost` still means the Firehose computer. Firehose forwards the page to you, so you do not need to open extra ports. This forwarding works on the Firehose computer itself, or from your own devices over its tailnet (see [Connect to Firehose](/getting-started/connect/#open-firehose-from-your-other-devices)).
+
+The **Preview** tab isn't available when you reach Firehose through the server's public address. **Add URL** still appears there, but the tab doesn't. Connect over your tailnet instead.
 
 ## Open a page in the Preview tab
 
@@ -63,6 +65,8 @@ With the beta off, a site that refuses framing shows a message instead: **This s
 - It keeps its sign-ins between restarts. It runs on the Firehose computer, so a page in it can reach services on that computer. Do not open sites you do not trust in it.
 
 ## If something goes wrong
+
+**The Preview tab doesn't appear after you select Open.** You may be connected through the server's public address, which hides the tab. Connect on the Firehose computer or over your tailnet.
 
 **Nothing is listening on port 3000 of the machine running Firehose.** The dev server is not running, or it uses another port. Start it on the Firehose computer, check its port, then select **Reload preview**.
 

@@ -1,15 +1,15 @@
 ---
 title: "Choose agent permissions"
 description: "Understand the permission controls for Claude, Codex, Antigravity, Grok, Kiro, OpenCode, and Pi before starting a session."
-verified: "2026-12-08"
-evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout"]
+verified: "2026-12-09"
+evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default"]
 ---
 
 Decide what a new agent session may do before you start it. Permissions affect file changes and commands; they are separate from which model you choose. See [data and access](/reference/data-and-access/) for where task material is used and what cleanup actions affect.
 
 ## Before you begin
 
-Select **New session** (the **+** at the top of the **Sessions** sidebar), pick a project and workspace, and at **Choose an agent**, select your provider and model. For every provider that offers an unrestricted mode, the wizard starts with it turned on. Check its current value each time you launch.
+Select **New session** (the **+** at the top of the **Sessions** sidebar), pick a project and workspace, and at **Choose an agent**, select your provider and model. For every provider that offers an unrestricted mode, the setting starts turned on when Firehose loads. After that, the wizard usually keeps your last choice until you reload the page, and starting a session from an existing worktree turns it back on. Check its current value each time you launch.
 
 Your provider must already be usable on the server. Seeing its name in Firehose does not install it, authenticate your account, or grant model access.
 

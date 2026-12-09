@@ -1,8 +1,8 @@
 ---
 title: "Get unstuck"
 description: "Follow concrete checks for activation, connection, project creation, startup, message delivery, disk space, and missing changes."
-verified: "2026-12-08"
-evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout"]
+verified: "2026-12-09"
+evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder"]
 ---
 
 Find the symptom you recognize and work through its checks in order. Keep the exact error text so you can report what failed.
@@ -24,8 +24,8 @@ A new installation shows **Activate Firehose** until you activate it with a subs
 
 On the Firehose computer:
 
-1. Open `http://localhost:4801`, or the port you chose with `--port`. If the dashboard loads, Firehose is running.
-2. If it does not load, check the logs in `~/.firehose/logs`.
+1. Open `http://localhost:4801`, or the port you chose with `--port`. If the dashboard loads, Firehose is running. If it doesn't load, try `https://localhost:4801` (or your port); Firehose answers only over HTTPS after you set up HTTPS in Settings.
+2. If neither loads, check the logs in `~/.firehose/logs`.
 
 From your phone or another computer:
 
@@ -82,17 +82,16 @@ After **Start session**, read the launch error. If it concerns installation, aut
 
 ### The session folder no longer exists
 
-Since Firehose 1.3.0, a session whose folder was deleted or replaced by a file says so, instead of showing a misleading install error. You may see one of these, followed by the folder's path:
+Since Firehose 1.3.0, a session whose folder was deleted or replaced by a file says so, instead of showing a misleading install error. You may see one of these:
 
-- `Agent working directory no longer exists:`
-- `Agent working directory is not a directory:`
-- **Can't wake: the folder this session ran in no longer exists.** when you [return to a paused session](/guides/return-to-work/#return-to-a-paused-session)
+- `Agent working directory no longer exists:` or `Agent working directory is not a directory:`, followed by the folder's path, when Firehose starts a session with a provider other than Claude Code, such as Codex
+- **Can't wake: the folder this session ran in no longer exists.** when you [return to a paused session](/guides/return-to-work/#return-to-a-paused-session), with any provider
 
 Reinstalling the provider does not help. Check whether the path still exists on the server. If you kept the work elsewhere, [find the retained work](/guides/finish-a-task/#find-retained-work-later) and start a new session there. Otherwise, start a new session in the project's current checkout or a new worktree. A new folder with the same name does not bring back the old files.
 
 ### Claude process was not discovered after startup
 
-In Firehose 1.3.1 and earlier, reconnecting to a Claude Code session after the computer restarted or crashed could fail with `Claude process was not discovered after startup`. Firehose 1.3.2 fixed this. Check your server version as described in [I need to report a problem](#i-need-to-report-a-problem), and run `firehose update` on the Firehose computer if it is older than 1.3.2.
+In Firehose 1.3.1 and earlier, reconnecting to a Claude Code session after the computer restarted or crashed could fail with `Claude process was not discovered after startup`. Firehose 1.3.2 fixed this. [Check your server version](/guides/update/#confirm-the-version-you-are-running), and run `firehose update` on the Firehose computer if it is older than 1.3.2.
 
 If you see the message on 1.3.2 or later, Firehose started Claude Code but could not find it running afterward. Open a terminal on the Firehose computer and check that `claude` starts and is signed in, then select **Start session** again. If it still fails, report the provider, model, and the exact message.
 
