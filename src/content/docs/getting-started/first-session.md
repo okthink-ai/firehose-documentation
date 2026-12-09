@@ -1,8 +1,8 @@
 ---
 title: "Start your first session"
 description: "Choose an existing project or a tiny practice project, start an agent, and check its answer."
-verified: "2026-09-29"
-evidence: ["launch", "settings", "chat", "diff", "example", "permissions", "project-creation", "layout"]
+verified: "2026-12-08"
+evidence: ["launch", "settings", "chat", "diff", "example", "permissions", "project-creation", "layout", "gh-github-access", "gh-repo-clone"]
 ---
 
 Start an agent and ask it to explain a small piece of code. You’ll finish with an answer you can check against the file.
@@ -47,6 +47,20 @@ If the name already exists, choose that project or use another name. If creation
   <img src="/images/ui/new-session-agent.png" width="704" height="584" loading="lazy" alt="The Choose an agent step of the New agent session dialog for hello-firehose. It shows the workspace path, provider choices Claude Code (selected), Codex, Antigravity, Grok Build, Pi Agent, and OpenCode, a Model row with Default (recommended) selected, a checked --dangerously-skip-permissions box, and the Start session button.">
   <figcaption><strong>Choose an agent</strong>. Model choices depend on your provider and account. Sample project.</figcaption>
 </figure>
+
+### Start from a GitHub repository
+
+Since Firehose 1.2.0, **Pick a project** also lists GitHub repositories you can access but have not cloned to the server yet. Firehose finds them through the GitHub CLI, `gh`, signed in on the server machine. If `gh` is missing or signed out, the list shows **GitHub repos unavailable** followed by the reason; run `gh auth login` on the server and reopen the dialog.
+
+1. At **Pick a project**, look under **Recently updated on GitHub · not cloned yet**, or type part of the repository or owner name to search (the heading then reads **From GitHub · not cloned yet**).
+2. Check **Clones into**. It shows the project directory the clone will go to. With several project directories, choose one.
+3. Select the repository. The row shows **Cloning…**.
+
+**Expected result:** Firehose clones the repository into a new folder named after it, then selects it. Continue with **Next: Choose a workspace**.
+
+If no project directory is set, the picker first asks **Where do you keep your code?** Enter the folder on the server that holds your repositories, such as `~/dev`, and select **Save**. You can change it later in **Settings** under **Project directories**.
+
+If a repository is missing, it may already be cloned (it then appears among your local projects), or the signed-in `gh` account may not have access. A note such as **Some GitHub repos may be missing** means GitHub only returned part of the list. If cloning reports that the folder already exists in the project directory, choose that local project instead, or pick another directory under **Clones into**.
 
 ### Check what the agent can do
 

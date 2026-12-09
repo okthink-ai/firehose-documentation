@@ -1,13 +1,13 @@
 ---
 title: "Activate Firehose"
 description: "Activate a new Firehose installation with a code emailed to you, and subscribe if you need to, so you can start sessions."
-verified: "2026-10-04"
-evidence: ["activation", "layout"]
+verified: "2026-12-08"
+evidence: ["activation", "layout", "fix-promo-codes"]
 ---
 
 Activate Firehose on your computer so it can start agent sessions. Until you do, the dashboard shows an activation screen and nothing else works.
 
-This page describes Firehose 1.2.0. Activation by emailed code started in Firehose 1.1.0; if your dashboard shows **Activate this server** instead of an email field, [update Firehose](/getting-started/install/#manage-firehose-from-the-terminal) with `firehose update`.
+This page describes Firehose 1.5.0. Activation by emailed code started in Firehose 1.1.0; if your dashboard shows **Activate this server** instead of an email field, [update Firehose](/getting-started/install/#manage-firehose-from-the-terminal) with `firehose update`.
 
 ## Before you begin
 
@@ -66,6 +66,8 @@ The dashboard says your address **is verified** and that activating Firehose nee
 </figure>
 
 A checkout page opens in a new browser tab. The dashboard says **Waiting for payment…**. Pay on the checkout page; you have up to an hour.
+
+If you have a promotion code, enter it in the checkout page's promotion code field before you pay. A code can lower the price, even to nothing for the period it covers, but checkout still asks for a card.
 
 <figure class="product-capture">
   <img src="/images/ui/activation-payment.png" width="540" height="385" loading="lazy" alt="The Activate Firehose screen reading: Checkout is open in your browser for you@example.com. Waiting for payment. Finish paying there; Firehose unlocks as soon as it goes through. Below are the Open checkout again and Choose a different plan links.">

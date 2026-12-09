@@ -8,6 +8,10 @@ December 8, 2026.
 This analysis comes from reading the source, including `CHANGELOG.json`, the workspace tab list, Settings sections, the provider catalog, and the CLI usage text. It is not a live walkthrough. Every proposed page still needs the
 verification described in [product-inventory.md](product-inventory.md) before it is published.
 
+## Status
+
+On December 8, 2026, every published-page fix and every new page in sections 1 and 2 was drafted from source inspection, except where a writer found the proposed content misleading (the public route and iOS sign-in in Connect). The [backlog](backlog.md) tracks live walkthroughs and the product decisions that remain.
+
 ## Summary
 
 The guides were written against Firehose 1.0.1 and partly updated for 1.2.0.

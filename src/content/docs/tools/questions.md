@@ -1,8 +1,8 @@
 ---
 title: "Ask clarifying questions"
 description: "Choose an interview depth, answer decisions, and send the answers to the session that should continue."
-verified: "2026-09-29"
-evidence: ["questions", "question-details", "example", "layout"]
+verified: "2026-12-08"
+evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model"]
 ---
 
 Use a questionnaire when a task needs decisions before implementation. Your answers become a message that tells the selected agent to continue the requested work.
@@ -15,9 +15,11 @@ Open the intended session and confirm its project and branch. Use a session wher
 
 ## 1. Request a questionnaire
 
-1. On the prompt bar above the message box, select **tools**, then **Ask me questions**.
+1. On the prompt bar above the message box, select **tools**, then **Ask me questions**. Or select the **Ask me** tab at the top of the session; before any questionnaire exists, it explains the feature and offers **Ask clarifying questions**.
 2. In **Ask me clarifying questions**, enter the topic below.
-3. Choose an **Interview depth**, then select **Ask questions**.
+3. Choose an **Interview depth**.
+4. Optionally, under **Write the questions with**, choose a model. See [Choose which model writes the questions](#choose-which-model-writes-the-questions).
+5. Select **Ask questions**.
 
 <figure class="product-capture">
   <img src="/images/ui/tools-menu.png" width="760" height="210" loading="lazy" alt="The tools menu open above the prompt bar, listing Smart review with an arrow for more options and Ask me questions. The prompt bar shows the branch greeting-blank-names and the tools button, with the message box below.">
@@ -45,6 +47,12 @@ If **ask me questions** shows a count, it opens the unfinished questionnaire ins
 The agent is instructed to ask fewer if additional questions would be filler. Depth requests a question count; it does not change the model’s reasoning-effort setting or guarantee a response time.
 
 For the greeting task, a short interview might cover fallback text, whitespace, and tests. A longer interview for an entire greeting screen might also cover localization, validation messages, and accessibility. These are illustrative scopes, not captured questionnaires or promises about the generated wording. Do not expand the small function task merely to fill ten questions.
+
+### Choose which model writes the questions
+
+**Write the questions with** starts on **This session's model**. You can choose another model, often a cheaper one, to write the questions. Claude Code sessions offer **Haiku**, **Sonnet**, and **Opus**; other providers offer the models in their own list. The choice does not appear when there is no other model to offer.
+
+When you choose another model, a separate run writes the questions. It reads the code and your topic, but not this conversation, so put the context it needs in the topic. Your answers still go to this session. The note under the choices says whether that separate run is limited to reading or runs with this session's usual permissions, which depends on the provider.
 
 ## 3. Answer when it is your turn
 

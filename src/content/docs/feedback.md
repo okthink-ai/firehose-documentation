@@ -1,11 +1,13 @@
 ---
 title: "Help improve these guides"
 description: "Prepare a useful documentation correction or a request for a missing example."
-verified: "2026-09-13"
-evidence: ["editorial"]
+verified: "2026-12-08"
+evidence: ["editorial", "fix-feedback"]
 ---
 
 Help the next reader by describing a confusing instruction, a broken example, or a missing topic.
+
+This page is about feedback on these guides. To report a problem with Firehose itself or suggest a feature, [send feedback from the app](#send-feedback-about-firehose).
 
 ## Prepare a correction
 
@@ -31,6 +33,22 @@ Remove credentials, private repository content, and personal machine names from 
 Describe the task you want to finish and where you got stuck. “How do I continue an existing branch?” is easier to turn into a useful guide than “Add more advanced docs.”
 
 Share your report through the channel where you received these docs, or give it to the person maintaining your Firehose setup. A public issue destination will be linked when this documentation repository is ready for release.
+
+## Send feedback about Firehose
+
+Use **Submit feedback** in Firehose to send a bug report, an idea, or another message straight to the Firehose team. This is separate from feedback on these guides.
+
+**Before you begin:** you need to be signed in with your Firehose account. If you are not, the feedback window says **A Firehose account is required to send feedback.** Select **Open account settings** and sign in with your account email under **Team Chat**, then return.
+
+1. Select **Submit feedback** in the status bar at the bottom of the window.
+2. In **Send feedback**, choose a **Type**: **Bug**, **Idea**, or **Other**.
+3. Write your **Message**, up to 4,000 characters. For a bug, say what happened and what you expected instead.
+4. Optionally, turn on **Include app diagnostics**. Select **Preview what's sent** to see exactly what is included. Diagnostics cover the app version, the current screen, connection status, counts, and non-secret preferences. They never include messages, drafts, files, credentials, or server addresses.
+5. Select **Send feedback**.
+
+**Expected result:** **Feedback sent** appears with a **Reference ID**. Keep that ID and mention it if you follow up.
+
+Your message, account email, and account identifier go to the Firehose team, who receive it as an issue in their private tracker. You do not get a link to that issue. Remove credentials and private repository content from your message before sending.
 
 ## Read with an agent
 

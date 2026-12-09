@@ -1,8 +1,8 @@
 ---
 title: "Get unstuck"
-description: "Follow concrete checks for activation, connection, project creation, startup, message delivery, and missing changes."
-verified: "2026-10-04"
-evidence: ["activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout"]
+description: "Follow concrete checks for activation, connection, project creation, startup, message delivery, disk space, and missing changes."
+verified: "2026-12-08"
+evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout"]
 ---
 
 Find the symptom you recognize and work through its checks in order. Keep the exact error text so you can report what failed.
@@ -24,9 +24,8 @@ A new installation shows **Activate Firehose** until you activate it with a subs
 
 On the Firehose computer:
 
-1. Run `firehose status` to check that Firehose is running.
-2. Open `http://localhost:4801`, or the port you chose with `--port`.
-3. If it does not load, check the logs in `~/.firehose/logs`.
+1. Open `http://localhost:4801`, or the port you chose with `--port`. If the dashboard loads, Firehose is running.
+2. If it does not load, check the logs in `~/.firehose/logs`.
 
 From your phone or another computer:
 
@@ -81,6 +80,22 @@ For a new worktree, select **New worktree** at **Choose a workspace** and enter 
 
 After **Start session**, read the launch error. If it concerns installation, authentication, or model access, give the provider, model, and error text to the server operator. Ask the operator to confirm a successful launch with that provider/model on the server, then retry **Start session**. Success means the session opens in the intended workspace. If it still fails, include the new error and the operator’s last successful check in your report.
 
+### The session folder no longer exists
+
+Since Firehose 1.3.0, a session whose folder was deleted or replaced by a file says so, instead of showing a misleading install error. You may see one of these, followed by the folder's path:
+
+- `Agent working directory no longer exists:`
+- `Agent working directory is not a directory:`
+- **Can't wake: the folder this session ran in no longer exists.** when you [return to a paused session](/guides/return-to-work/#return-to-a-paused-session)
+
+Reinstalling the provider does not help. Check whether the path still exists on the server. If you kept the work elsewhere, [find the retained work](/guides/finish-a-task/#find-retained-work-later) and start a new session there. Otherwise, start a new session in the project's current checkout or a new worktree. A new folder with the same name does not bring back the old files.
+
+### Claude process was not discovered after startup
+
+In Firehose 1.3.1 and earlier, reconnecting to a Claude Code session after the computer restarted or crashed could fail with `Claude process was not discovered after startup`. Firehose 1.3.2 fixed this. Check your server version as described in [I need to report a problem](#i-need-to-report-a-problem), and run `firehose update` on the Firehose computer if it is older than 1.3.2.
+
+If you see the message on 1.3.2 or later, Firehose started Claude Code but could not find it running afterward. Open a terminal on the Firehose computer and check that `claude` starts and is signed in, then select **Start session** again. If it still fails, report the provider, model, and the exact message.
+
 ## My message didn’t reach the agent
 
 1. Read the delivery notice and confirm the selected session.
@@ -112,6 +127,18 @@ For **Stopping...**, check whether it changes to **Idle** and whether the latest
 A clarification request waits for the current turn to finish before delivery. Once questions appear, the set can still be generating. Look for **Your turn**, then complete the required answers before selecting **Submit to** the provider, such as **Submit to Codex**. **Queued** and the generation message describe earlier stages; see [Questions](/tools/questions/#3-answer-when-it-is-your-turn).
 
 Only one unfinished questionnaire is allowed per worktree. Check the **Ask me** tab in the existing session before requesting another. If answer delivery fails, confirm the selected session accepts input and follow the delivery checks above before retrying the submit button. A failed delivery leaves the set available.
+
+## The Firehose computer is running out of disk space
+
+Agents, builds, and worktrees can fill the disk on the Firehose computer. When it is nearly full, commands, commits, and sessions can fail in confusing ways.
+
+The status bar at the bottom of the window shows **Disk** with the percentage of space that is free, beside **CPU** and **RAM**. It measures the disk that holds Firehose's own data. The readings change color as a warning when free disk space reaches 10% or less, and again at 5% or less.
+
+1. Check **Disk** in the status bar. Select the readings to see the processes running on that computer.
+2. Free space on the Firehose computer. For example, close finished sessions and delete worktrees you no longer need, as described in [Choose what to keep](/guides/finish-a-task/#3-choose-what-to-keep), or remove large build output you can recreate.
+3. Watch **Disk** rise, then retry the failed step.
+
+Before deleting a worktree, check that its work is committed or no longer needed.
 
 ## I don’t see the expected file changes
 

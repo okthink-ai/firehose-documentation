@@ -1,8 +1,8 @@
 ---
 title: "What you can do"
 description: "Choose a practical Firehose workflow for understanding code, making changes, or reviewing work."
-verified: "2026-09-29"
-evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout"]
+verified: "2026-12-08"
+evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab"]
 ---
 
 Choose a workflow that matches the result you want, then use the linked guide to complete it.
@@ -33,7 +33,15 @@ Use the sidebar to move between projects and sessions. Read each conversation’
 
 ## Review the result
 
-Use the **Diff** tab at the top of a session to inspect changed files and commits. Use the **Smart Review** tab for agent-generated findings, then investigate the findings and verify any fixes. A completed response alone does not establish that the code is correct.
+Use the **Diff** tab at the top of a session to inspect changed files and commits, or [X-Ray](/tools/xray/) for a map of them. Check a web app in the [Preview](/tools/preview/) tab. Use the **Smart Review** tab for agent-generated findings, then investigate the findings and verify any fixes. A completed response alone does not establish that the code is correct.
+
+## Fix a reported problem
+
+Open the **GitHub Issues** panel to read, refine, or close issues, or start a session to fix one. To go from a plain problem description to a filed issue and a fix, use **Fix my problem**. See [Work from GitHub issues](/guides/github-issues/).
+
+## Repeat the same steps on every change
+
+Turn a routine such as "review, fix findings, run checks, commit" into a workflow that Firehose runs for you. The fastest start is to [generate a workflow from your repository](/guides/generate-a-workflow/), then [run it and follow its progress](/guides/workflows/). Workflows is a beta feature.
 
 ## Check in from another device
 

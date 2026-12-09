@@ -1,8 +1,8 @@
 ---
 title: "Leave and return to work"
 description: "Record a useful stopping point and distinguish reconnecting, restoring an agent, and finding retained files."
-verified: "2026-09-29"
-evidence: ["connection", "session-signals", "closing", "persistence", "terminal", "layout"]
+verified: "2026-12-08"
+evidence: ["connection", "session-signals", "closing", "persistence", "terminal", "layout", "fix-paused-sessions"]
 ---
 
 Leave a clear stopping point and check the actual state when you return. Your browser connection, agent process, conversation, and repository files have separate lifetimes.
@@ -17,12 +17,42 @@ Keep the server awake and connected if you expect agents to work while you are a
 | --- | --- |
 | Browser reload or connection loss | Reconnect to the same server, select the session in the **Sessions** sidebar, and read its latest response and activity |
 | Browser tab closed | Reopen the app with the intended server details; confirm the selected workspace rather than assuming a new tab selected it |
-| Server restart or sleep | Confirm reachability first, then check whether the session accepts input and what work actually completed |
+| Server restart or sleep | Confirm reachability first, then check whether the session accepts input and what work actually completed. A session cut off by a restart may be [paused](#return-to-a-paused-session) |
 | Agent exited | Inspect retained files and the last readable response before continuing in a new session |
 | Session closed with worktree retained | Use the recorded path and branch to [find retained work](/guides/finish-a-task/#find-retained-work-later) |
 | Terminal disconnected | Check whether that terminal and command still exist; detached terminals can be cleaned up |
 
 Firehose has restoration paths for managed sessions using saved session information and history. That does not establish that every provider, in-flight command, or restart will resume identically. Full restart outcomes still need release walkthroughs; check the visible state rather than treating restored history as proof that the agent is running.
+
+## Return to a paused session
+
+A session is *paused* when it ended without you closing it: for example, the computer restarted, the agent crashed or ran out of memory, or Firehose restarted and could not resume it. The **Sessions** sidebar lists only running sessions, so a paused session is not shown there. Firehose keeps its conversation.
+
+Firehose resumes some paused sessions itself. If a session was cut off in the middle of a turn and the provider can still reread its conversation cheaply, Firehose resumes it right away and tells it to continue. A notice that starts with **Continued 1 interrupted session** tells you this happened. Otherwise, the session waits for your next message.
+
+To bring a paused session back:
+
+1. Open the session's link, for example from your browser history or a bookmark, or reload a tab that still had it selected. Firehose shows the saved conversation and the usual message box.
+2. Read the latest response and check the **Diff** tab, as described in [Resume from evidence](#resume-from-evidence).
+3. Send your next message. Sending reconnects the session with the permissions it had. While it reconnects, you see **Reconnecting…**.
+
+**Expected result:** the session reconnects, appears in the **Sessions** sidebar again, and answers your message.
+
+Beside the send button, a hint says what reconnecting will cost, such as **Reconnect · rereads 80k tokens from cache** or **Reconnect · starts from a summary**. Until the session reconnects, the model and effort pickers, **Smart Review**, **Ask me**, and the **stop** button are hidden. The **Terminal** tab still opens a shell in the session's folder.
+
+If the session is in fact still running, or already reconnected, opening its link takes you to the running session. Firehose does not start a second copy.
+
+If reconnecting fails, your message stays in the message box. Read the reason:
+
+| What you see | What to do |
+| --- | --- |
+| **Can't wake: the folder this session ran in no longer exists.** | The workspace was removed. If you kept its files elsewhere, [find the retained work](/guides/finish-a-task/#find-retained-work-later) and start a new session there. |
+| **This session is still running** | The session was never cut off. Wait for it to appear in the **Sessions** sidebar, then select it. |
+| **This conversation is already running elsewhere** | Another running copy of the conversation exists, for example one resumed by hand in a terminal. Use that copy instead of reconnecting this one. |
+| **This session belongs to a running workflow** | The workflow run brings it back, not a message. See [Workflows](/guides/workflows/). |
+| **Reconnecting took too long — try again** | Send again. Trying again does not start a second copy. |
+| **Your message wasn't delivered** | The session reconnected but did not receive your message. Select **Retry** to send it to the reconnected session. |
+| **Can't wake: waking is not available for this provider yet.** | Start a new session in the same workspace and give it a short handoff, as shown below. |
 
 ## Resume from evidence
 

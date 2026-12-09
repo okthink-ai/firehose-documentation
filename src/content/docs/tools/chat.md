@@ -1,8 +1,8 @@
 ---
 title: "Chat and follow-ups"
 description: "Send useful requests, follow an agent\u2019s work, and decide when to send another message."
-verified: "2026-09-29"
-evidence: ["chat", "session-signals", "layout"]
+verified: "2026-12-08"
+evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history"]
 ---
 
 Give your agent a clear task, follow its response, and keep the conversation moving when more information is needed.
@@ -30,6 +30,8 @@ The conversation shows responses and tool activity as the agent works. Read the 
 
 A session that stops showing activity may have finished its turn or need help. Read the response to tell which. A turn ending does not mean every part of your task succeeded.
 
+To read earlier parts of a long conversation, scroll up. Earlier messages load automatically as you near the top; you can also select **Load earlier messages**. Tables that the agent writes in Markdown appear as tables.
+
 ## Read the session signals
 
 | What you see | What to check next |
@@ -55,7 +57,9 @@ During an active turn, **Queue after current turn**, the list icon to the left o
 
 ## Change direction
 
-If the task needs to stop, press Escape in the message box, or select the red stop button, **Stop (interrupt)**, beside the activity indicator above the message box. On mobile, **Interrupt** is in the session header’s **⋮** menu. Look for **Stopping...**, then check the latest response when the session settles. Explain what should happen next once it is ready for input.
+If the task needs to stop, press Escape in the message box, or select the red **stop** button (**Stop (interrupt)**) beside the activity indicator above the message box. On mobile, **Interrupt** is in the session header’s **⋮** menu.
+
+The button reads **stopping…** while Firehose asks the agent to stop. If the interrupt did not go through, a **Could not stop agent** notice says why, such as **The terminal did not accept the interrupt.** The agent may still be working; read the reason and the latest activity before trying again. Otherwise, look for **Stopping...**, then check the latest response when the session settles. Explain what should happen next once it is ready for input.
 
 Interruption does not undo file changes or commands that already ran. Use [targeted recovery](/guides/recover-changes/) if edits need correction. [Review the diff](/tools/diff/) before asking the agent to continue with a different approach.
 

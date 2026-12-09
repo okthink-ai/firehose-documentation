@@ -32,6 +32,16 @@ maintainer can assign people when scheduling the work.
 
 The [gap analysis](gap-analysis.md) compares the guides with Firehose 1.5.0. It lists the published pages that need fixes and the new pages to write, in priority order.
 
+Pages for every gap in that analysis were drafted on December 8, 2026 from source inspection of revision `399463fbe` (1.5.0). The Team Chat page describes only verified behavior while the machine-sharing decision is open. No page has had a live walkthrough yet.
+
+| Priority | Work | Owner role | Done when |
+| --- | --- | --- | --- |
+| Next | Walk through Workflows on a disposable project | Product maintainer | Generate a workflow, revise it with the agent, run it in a new worktree, pause, retry, run to a stage, and cancel; labels and outcomes match [Generate a workflow](../src/content/docs/guides/generate-a-workflow.md) and [Workflows](../src/content/docs/guides/workflows.md) |
+| Next | Walk through the other 1.5.0 pages | Product maintainer | GitHub Issues and Fix my problem, Preview, Simulator, X-Ray, Timeline, Context, Voice, Files, CLI, Update, Settings and the new providers are exercised and evidence records the release |
+| Next | Decide whether the public route and the iOS app are documented | Product owner | `firehose public on` only serves the iOS app, which is TestFlight-only, so Connect leaves both out until they are generally available |
+| Next | Decide whether Android app updates are in scope | Product owner | The update guide's Android section is kept or removed |
+| Next | Report product issues found while writing | Product maintainer | Each is filed or confirmed as intended: `firehose shutdown` fails when typed; `firehose public on` mentions a nonexistent `firehose logs`; the Scripts palette has no visible entry point; Team Chat loads the oldest 100 messages; the Android update message names a developer command; the Firehose Agent skill assumes `https://localhost:4801`; Pi's **Full Auto** checkbox changes nothing; Team Chat sign-in still mentions presence; workflow triggers have no app screen |
+
 ## Follow up on the critique
 
 The [project workflow implementation](workflow-implementation.md) covers the latest critique and defines the remaining tool, persistence, account, and reader checks.

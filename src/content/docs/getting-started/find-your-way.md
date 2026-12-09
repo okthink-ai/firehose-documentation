@@ -1,13 +1,13 @@
 ---
 title: "Find your way around Firehose"
 description: "Learn where the sidebar, New session, Settings, workspace tabs, prompt bar, and message box are, on desktop and on a phone."
-verified: "2026-09-29"
-evidence: ["layout"]
+verified: "2026-12-08"
+evidence: ["layout", "fix-paused-sessions", "fix-mobile-switcher", "fix-welcome", "fix-feedback", "fix-host-monitor", "fix-settings-connection", "fix-chat-stop"]
 ---
 
 Learn where Firehose keeps its controls, so you can follow any guide on this site. Every guide names a control and where it is; this page shows how those places fit together.
 
-This page describes Firehose 1.0.1.
+This page describes Firehose 1.5.0.
 
 ## The layout on a computer
 
@@ -15,17 +15,27 @@ The Firehose window has four areas, from left to right and top to bottom:
 
 | Area | Where it is | What you use it for |
 | --- | --- | --- |
-| **Icon rail** | The narrow strip of icons on the far left edge | Switch the sidebar between panels. The speech-bubble icon at the top shows **Sessions**. The gear icon at the bottom opens **Settings**. |
-| **Sessions sidebar** | Beside the icon rail | See every session, grouped by project. The **+** button in its header, labeled **New session**, starts a session. |
+| **Icon rail** | The narrow strip of icons on the far left edge | Switch the sidebar between panels. The speech-bubble icon at the top shows **Sessions**. Near the bottom, the waving-hand icon opens **Welcome**, and the gear icon opens **Settings**. |
+| **Sessions sidebar** | Beside the icon rail | See your running sessions, grouped by project. The **+** button in its header, labeled **New session**, starts a session. |
 | **Workspace tabs** | A row across the top of the selected session | Open **Terminal**, **Diff**, **Smart Review**, **Ask me**, and other tools. The **Chat** toggle sits at the right end of this row. |
 | **Prompt bar and message box** | The bottom of the selected session | The prompt bar shows the session's folder and branch, with **commit** and **tools** on the right. Below it, the message box is where you type to the agent. |
 
-A status bar runs along the very bottom of the window.
+A status bar runs along the very bottom of the window. On the right, it shows how busy the Firehose computer is: **CPU** and **RAM** as a percentage used, and **Disk** as a percentage free. It also has **Submit feedback**, which sends a message to the Firehose team; see [Send feedback about Firehose](/feedback/#send-feedback-about-firehose).
 
 <figure class="product-capture">
   <a href="/images/ui/layout-desktop.png"><img src="/images/ui/layout-desktop.png" width="1440" height="900" loading="lazy" alt="Firehose on a computer. The icon rail on the far left has a gear icon at the bottom. The Sessions sidebar lists the hello-firehose project with a plus button in its header. The selected session shows workspace tabs across the top, the conversation in the middle, and the prompt bar with tools above the message box at the bottom."></a>
   <figcaption>The Firehose window: icon rail, <strong>Sessions</strong> sidebar with the <strong>+</strong> button, workspace tabs, and the prompt bar and message box. Select the image to open it full size. Sample project and messages.</figcaption>
 </figure>
+
+## The Welcome window
+
+The first time you open Firehose on a device, the **Welcome to Firehose** window appears. Choose a theme for the workspace, then select **OK**. **Apply** tries the theme without closing the window.
+
+To see it again, select **Welcome**, the waving-hand icon near the bottom of the icon rail. You can also change the theme later from **Themes** on the icon rail.
+
+## Where sessions go when they stop running
+
+The **Sessions** sidebar lists only sessions that are running. A session that ended without you closing it, for example because the computer restarted or the agent crashed, is *paused*: it leaves the list, but Firehose keeps its conversation. See [Return to a paused session](/guides/return-to-work/#return-to-a-paused-session).
 
 ## Start a session
 
@@ -39,12 +49,7 @@ The **New agent session** dialog walks through three steps:
 
 ## Open Settings
 
-Select the gear icon labeled **Settings** at the bottom of the icon rail. Settings opens in the sidebar. See [Projects, agents, and settings](/reference/settings/) for what each section does.
-
-<figure class="product-capture">
-  <img src="/images/ui/settings-panel.png" width="720" height="900" loading="lazy" alt="Settings open in the sidebar, with the gear icon highlighted at the bottom of the icon rail. Sections include Workspace layout, Open from your other devices with Allow my other devices switched on, Tailscale HTTPS, Account, and Conversation names.">
-  <figcaption><strong>Settings</strong> in the sidebar, opened from the gear at the bottom of the icon rail. Sample values.</figcaption>
-</figure>
+Select the gear icon labeled **Settings** at the bottom of the icon rail. Settings opens as a full page with seven sections: **General**, **Account**, **Connection**, **Agents**, **Voice & sounds**, **Beta features**, and **Debugging**. Select a section in the Settings index to jump to it. See [Projects, agents, and settings](/reference/settings/) for what each section does.
 
 ## Work in a session
 
@@ -55,7 +60,7 @@ Select a session in the **Sessions** sidebar to open it.
 - **Use tools.** Select **tools** on the prompt bar for **Ask me questions** and **Smart review**. The **commit** button appears beside it when the branch has uncommitted changes.
 - **Attach a file.** Select the **+** at the left of the message box's lower row.
 - **Check context use.** The **NN% context** button below the message box shows how much of the agent's context window is used, with **Compact** and **Clear**.
-- **Stop the agent.** While it works, press Escape in the message box, or select the red stop button, **Stop (interrupt)**, beside the activity indicator above the message box.
+- **Stop the agent.** While it works, press Escape in the message box, or select the red **stop** button (**Stop (interrupt)**) beside the activity indicator above the message box.
 - **Close the session.** In the **Sessions** sidebar, select the session row's **⋮** (**Session options**), then **Close**.
 
 <figure class="product-capture">
@@ -71,6 +76,7 @@ On a phone, Firehose shows one screen at a time:
 
 - **The session list** is the first screen. The icon rail, including **Settings**, appears only here.
 - **A session** fills the screen when you select it. The workspace tabs start with **Chat** and scroll sideways. Select the back arrow in the session header to return to the list.
+- **To switch sessions**, tap the project and branch in the session header. **Switch session** lists the current session first, then the sessions you opened most recently.
 - **The session header's ⋮ menu** has **Interrupt** and **Session details**.
 
 <figure class="product-capture">

@@ -387,6 +387,1098 @@
         "apps/expo/src/components/FocusAreasModal/index.tsx",
         "apps/expo/src/components/CloseSessionModal/CloseSessionDialog.tsx"
       ]
+    },
+    "auto-agent-skill-settings": {
+      "scope": "Settings > Agents > Firehose Agent skill: separate Claude Code and Codex rows; Install, Update (shown only when out of date) and Remove controls; status texts (Not installed, Installed · up to date / out of date, installed by another or an earlier Firehose, edited, unmanaged); install/update/remove notices; Retry on load failure; install location in each harness's global skills folder; the installing Firehose refreshes its copies on start. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/FirehoseAgentSkillSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
+        "server/routes/firehose-agent-skill.ts",
+        "docs/firehose-agent.md"
+      ]
+    },
+    "auto-agent-skill-package": {
+      "scope": "What the Firehose Agent skill lets an agent do (list and inspect sessions, start Claude or Codex sessions in a checkout or new worktree, send follow-ups and wait, start and extend Smart Review and read findings), its default https://localhost:4801/api origin with a user-supplied override, the $firehose-agent Codex prompt, and its safety rules (requested operation only, read before mutating, report rather than answer pending approvals). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        ".agents/skills/firehose-agent/SKILL.md",
+        ".agents/skills/firehose-agent/references/api.md",
+        ".agents/skills/firehose-agent/references/sessions.md",
+        ".agents/skills/firehose-agent/references/smart-review.md",
+        ".agents/skills/firehose-agent/references/safety.md",
+        ".agents/skills/firehose-agent/agents/openai.yaml"
+      ]
+    },
+    "auto-api-access": {
+      "scope": "API authorization model: no per-agent or API credential; requests without an Origin header are accepted and browser requests from unrecognized origins get 403 Origin not allowed; /api routes after the license gate return 402 with error license while unlicensed; the tailnet gateway forwards only the owner's Tailscale login. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/index.ts",
+        "server/routes/browser-origin.ts",
+        "server/lib/license/gate.ts",
+        "server/lib/tailnet-gateway.ts",
+        ".agents/skills/firehose-agent/references/safety.md"
+      ]
+    },
+    "auto-workflows-api": {
+      "scope": "Workflows v1 API: GET /api/workflows?cwd lists definitions with id, name and runnable; POST /api/workflow-runs with cwd, workflowId, launch (request or issueNumber) and idempotencyKey returns 201 { run }, reuses a run for a repeated key, and refuses with not_a_work_tree, not_found, duplicate_run, claimed_elsewhere or agent_unavailable; GET /api/workflow-runs/:id?cwd returns the run and status; routes are not gated by the Show Workflows beta switch. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/routes/workflows.ts",
+        "server/lib/workflows/service.ts",
+        "server/lib/workflows/launch.ts",
+        "apps/expo/src/components/SettingsPanel/WorkflowsSettingsSection.tsx",
+        "docs/workflows-api.md"
+      ]
+    },
+    "auto-team-chat-panel": {
+      "scope": "Team Chat card at the top of the Sessions sidebar (newest message preview, No messages yet, unread dot), the Team Chat view with Back, Message team… (Enter) composer, @ highlighting, author name and time, five-minute grouping, New messages button, toast notifications for others' messages, a 100-message query limit, no edit or delete, no presence indicators (removed), text-only messages, and closing on session switch. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/TeamChat/TeamChatPanel.tsx",
+        "apps/expo/src/components/TeamChat/TeamChatView.tsx",
+        "apps/expo/src/components/TeamChat/TeamChatMessage.tsx",
+        "apps/expo/src/hooks/useTeamChat.ts",
+        "apps/expo/src/store/teamChatSlice.ts",
+        "apps/expo/src/components/Sidebar/index.tsx",
+        "apps/expo/src/store/switchSession.ts",
+        "CHANGELOG.json"
+      ]
+    },
+    "auto-team-chat-sign-in": {
+      "scope": "Email-code sign-in from Team Chat or Settings > Account (Team Chat group): Email address, Send code, eligibility message, Verification code, Verify code, expiry time, Resend code with countdown, Change email, Sign out, error messages, ten-minute codes, five wrong guesses, 60-second resend spacing and five sends per email per hour, codes separate from activation, Firebase-not-configured message, and display name falling back to email. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/features/team-auth/EmailCodeSignIn.tsx",
+        "apps/expo/src/features/team-auth/useEmailCodeSignIn.ts",
+        "apps/expo/src/features/team-auth/emailCodeApi.ts",
+        "apps/expo/src/components/SettingsPanel/AccountSettingsSection.tsx",
+        "apps/expo/src/hooks/useAuth.ts",
+        "apps/expo/src/firebase-bootstrap.ts",
+        "docs/team-chat-email-sign-in.md"
+      ]
+    },
+    "auto-team-chat-access": {
+      "scope": "Who can reach Team Chat: one global messages collection in the hosted Firebase project, readable and writable only by allow-listed accounts; an administrator provisions access and a subscription alone does not grant it; Team Chat carries only message text and grants no access to the user's Firehose server. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "firestore.rules",
+        "functions/src/team-auth.ts",
+        "apps/expo/src/hooks/useTeamChat.ts",
+        "docs/team-chat-email-sign-in.md"
+      ]
+    },
+    "cfg-settings-workspace": {
+      "scope": "Settings opens as a full-page workspace replacing the session area, with a section index (compact layouts show index or page, Back to Settings sections), Escape returns to the session, seven sections in order General, Account, Connection, Agents, Voice & sounds, Beta features, Debugging; public-address connections show only Workspace layout, Team Chat, License and Server connection. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
+        "apps/expo/src/components/SettingsPanel/index.tsx",
+        "apps/expo/src/components/SettingsPanel/SettingsNavigation.tsx",
+        "apps/expo/src/components/SettingsPanel/useSettingsBack.ts",
+        "apps/expo/src/components/Sidebar/ActivityBar.tsx",
+        "apps/expo/src/store/uiSettings.ts"
+      ]
+    },
+    "cfg-settings-general": {
+      "scope": "General section: Workspace layout (Manager/Chat, per device), Project directories (comma-separated, ~ supported, Save/Saved), Android app updates (Android release builds only; Running bundle, Server bundle, Check for updates, Download update). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/AppearanceSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/ProjectDirectoriesSection.tsx",
+        "apps/expo/src/components/SettingsPanel/AndroidUpdateSettingsSection.tsx",
+        "apps/expo/src/features/localUpdates/localUpdateView.test.ts"
+      ]
+    },
+    "cfg-settings-account": {
+      "scope": "Account section: Team Chat emailed-code sign-in and Sign out; License states, Manage subscription, Deactivate this machine with Deactivate/Keep it active confirmation, stale daemon notice. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/AccountSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/LicenseSettingsSection.tsx"
+      ]
+    },
+    "cfg-settings-connection": {
+      "scope": "Connection section: Server connection (native and hosted web; Save and connect, Forget this server, Forget and clear), Open from your other devices (Allow my other devices, Copy, Restart now, Tailscale unavailable messages), Tailscale HTTPS (Set up HTTPS, Renew certificate, Check again, restart notice). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/ServerSettingsSection.tsx",
+        "apps/expo/src/components/ServerConnectionScreen/ServerConnectionForm.tsx",
+        "apps/expo/src/serverConnection/serverConnectionPolicy.ts",
+        "apps/expo/src/components/SettingsPanel/TailnetAccessSection.tsx",
+        "apps/expo/src/components/SettingsPanel/TailscaleHttpsSection.tsx"
+      ]
+    },
+    "cfg-settings-agents": {
+      "scope": "Agents section: Conversation names (Automatically name conversations with Codex, uses server Codex CLI and ChatGPT allowance), Smart Review prompts (Add prompt, Remove, Save, shown in Areas of Focus), Firehose Agent skill for Claude Code and Codex (Install, Update, Remove, status texts). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/ConversationNamingSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/ReviewPromptsSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/FirehoseAgentSkillSettingsSection.tsx",
+        "lib/types/firehose-agent-skill.ts"
+      ]
+    },
+    "cfg-settings-voice": {
+      "scope": "Voice & sounds section: Read aloud (Provider Kokoro/ElevenLabs, Speed, Pauses, Voice), Voice vocabulary (Save), Notification sounds per startable provider plus Other with preview and None. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/TextToSpeechSettingsSection.tsx",
+        "apps/expo/src/components/AudioPanel/index.tsx",
+        "apps/expo/src/components/SettingsPanel/VocabularySettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/AudioSettingsSection.tsx",
+        "apps/expo/src/store/notificationSettingsSlice.ts"
+      ]
+    },
+    "cfg-api-keys": {
+      "scope": "API keys group (Voice & sounds): ElevenLabs, OpenAI and xAI keys stored on the server, what each enables, Save, Remove/Confirm remove, Saved · ends in status, environment-set keys locked with precedence (config.env or launching shell), changes only from the Firehose computer or owner tailnet; xAI key lets Grok start without grok login. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/ApiKeysSettingsSection.tsx",
+        "server/lib/grok-adapter.ts",
+        "docs/grok-build.md",
+        "CHANGELOG.json"
+      ]
+    },
+    "cfg-settings-beta": {
+      "scope": "Beta features section: per-device switches off by default for Show Workflows, Keyboard and touch annotation mode, Voice companion (Provider GPT-Live 1/ElevenLabs, Voice, Handoff model, ElevenLabs agent ID, Agent access), Show Simulator tab, Show any site in Preview (web only, resource warning). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/WorkflowsSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/AnnotationModeSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/LiveVoiceSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/SimulatorSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/PreviewBrowserSettingsSection.tsx",
+        "apps/expo/src/store/uiSlice.ts",
+        "lib/types/live-voice.ts"
+      ]
+    },
+    "cfg-settings-debugging": {
+      "scope": "Debugging section (diagnostics for Firehose itself): Conversation diagnostics (Record and upload voice calls, Copy diagnostics, Clear), Waiting music preview, Render heatmap (only where available), Claude Code prompt detection (on by default), Collect network statistics (server-wide). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/LiveVoiceDiagnosticsSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/WaitingMusicPreviewSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/DevelopmentSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/ClaudeCodeSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/NetworkStatsSettingsSection.tsx"
+      ]
+    },
+    "cfg-provider-launch": {
+      "scope": "Choose an agent launch controls for startable providers (Claude Code, Codex, Antigravity, Grok Build, Pi Agent, OpenCode, Kiro CLI; Kimi not startable): autonomy initialized on, per-provider control labels, Kiro controls before models with Trust all tools and Reasoning effort and Auto default model, OpenCode panel (OpenCode default, per-project discovery, Refresh, Retry, reset on checkout change, no Full Auto), Pi Gemma models, prompt-bar Effort control for Codex/Antigravity/Grok. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "lib/provider-catalog.ts",
+        "apps/expo/src/lib/providerUiConfig.ts",
+        "apps/expo/src/lib/providerIcons.ts",
+        "apps/expo/src/components/ProviderSettings/registry.tsx",
+        "apps/expo/src/components/ProviderSettings/index.tsx",
+        "apps/expo/src/components/ProviderSettings/shared.tsx",
+        "apps/expo/src/components/ProviderSettings/ManagedProviderSettings.tsx",
+        "apps/expo/src/components/ProviderSettings/KiroProviderSettings.tsx",
+        "apps/expo/src/components/ProviderSettings/OpenCodeProviderSettings.tsx",
+        "apps/expo/src/components/ProviderSettings/ClaudeProviderSettings.tsx",
+        "apps/expo/src/components/ProviderSettings/CodexProviderSettings.tsx",
+        "apps/expo/src/components/ChatInput/effortControl.ts",
+        "apps/expo/src/store/newSessionSlice.ts",
+        "server/lib/kiro-model-catalog.ts",
+        "server/lib/pi-adapter.ts"
+      ]
+    },
+    "cfg-provider-permissions": {
+      "scope": "Permission behavior: Antigravity Full Auto maps to --dangerously-skip-permissions, otherwise its own policy with no interactive approvals; Grok Full Auto maps to --always-approve, otherwise approval cards with Grok options; Kiro Trust all tools maps to per-process --trust-all-tools, otherwise one-time approvals; OpenCode never unrestricted, every request an approval card, Stop cancels pending approvals; Pi launch command ignores Full Auto. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/daemon/antigravity-proxy.ts",
+        "server/daemon/stdio-acp-proxy.ts",
+        "server/daemon/pi-rpc-proxy.ts",
+        "server/lib/kiro-adapter.ts",
+        "server/lib/opencode-approval.ts",
+        "docs/antigravity-integration.md",
+        "docs/grok-build.md",
+        "docs/kiro-integration.md",
+        "docs/opencode-integration.md"
+      ]
+    },
+    "cfg-provider-setup": {
+      "scope": "Server prerequisites and setup guidance per provider: Antigravity agy install and sign-in, Grok Build install and grok login/--device-auth or xAI key, Kiro CLI install and kiro-cli login, OpenCode 1.x install and provider auth, Pi pi binary with Ollama default and Gemma models. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/daemon/agent-daemon.ts",
+        "server/lib/antigravity-adapter.ts",
+        "server/lib/grok-adapter.ts",
+        "server/lib/kiro-cli.ts",
+        "server/lib/kiro-adapter.ts",
+        "server/lib/opencode-cli.ts",
+        "server/lib/opencode-adapter.ts",
+        "server/daemon/pi-rpc-proxy.ts",
+        "docs/pi-agent-integration.md"
+      ]
+    },
+    "cfg-provider-usage": {
+      "scope": "Usage indicators: Claude, Codex and Antigravity status-bar entries with detail menus; Grok entry without detail menu when limits are reported; no usage limits for Kiro, OpenCode and Pi. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "lib/provider-catalog.ts",
+        "apps/expo/src/lib/providerUiConfig.ts",
+        "server/lib/grok-handler.ts"
+      ]
+    },
+    "fix-settings-connection": {
+      "scope": "Settings is a full-page workspace with seven sections (General, Account, Connection, Agents, Voice & sounds, Beta features, Debugging); Connection holds Server connection (Save and connect, Forget this server), Open from your other devices (Allow my other devices, Copy, Restart now) and Tailscale HTTPS; Settings, Welcome and Changelog sit at the bottom of the icon rail. `firehose public on` publishes the install through Tailscale Funnel for account-token clients only; the only such client is the iOS app, whose account sign-in is iOS-only (TestFlight), so the public route was not documented. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
+        "apps/expo/src/components/SettingsPanel/TailnetAccessSection.tsx",
+        "apps/expo/src/components/SettingsPanel/ServerSettingsSection.tsx",
+        "apps/expo/src/components/ServerConnectionScreen/ServerConnectionForm.tsx",
+        "apps/expo/src/components/Sidebar/ActivityBar.tsx",
+        "server/cli/public.ts",
+        "server/lib/public-access.ts",
+        "server/lib/public-access-setup.ts",
+        "apps/expo/src/serverConnection/accountSignIn.ts",
+        "docs/ios.md"
+      ]
+    },
+    "fix-promo-codes": {
+      "scope": "Subscription checkout sets allow_promotion_codes, always collects a card, and a promotion code may reduce the price to nothing for the periods it covers (1.5.0). Activation labels re-checked against EmailActivation.tsx and plans.ts. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "functions/src/index.ts",
+        "functions/src/plans.ts",
+        "apps/expo/src/serverConnection/EmailActivation.tsx",
+        "CHANGELOG.json"
+      ]
+    },
+    "fix-paused-sessions": {
+      "scope": "Paused sessions (ended without the user closing them: reboot, crash, OOM kill, failed resume) are never listed in the sidebar; a paused key/link opens the saved transcript, sending wakes it with prior permissions, shows 'Reconnecting…' and a 'Reconnect · …' cost hint; live-only controls hidden; a paused link whose run is live or already woken opens the live session; wake failure copy; auto-continue toast 'Continued N interrupted sessions'. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/store/sessionRecordsSlice.ts",
+        "apps/expo/src/store/pausedSessions.ts",
+        "apps/expo/src/store/wakePausedSession.ts",
+        "apps/expo/src/components/PausedSessions/PausedChatView.tsx",
+        "apps/expo/src/components/PausedSessions/pausedSessionCopy.ts",
+        "apps/expo/src/components/PausedSessions/WakeCostHint.tsx",
+        "server/lib/session-auto-continue.ts",
+        "CHANGELOG.json"
+      ]
+    },
+    "fix-mobile-switcher": {
+      "scope": "On mobile, tapping the session header title ('Switch sessions') opens the 'Switch session' sheet, ordered current session first, then recently selected sessions, then the rest. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/ChatView/MobileSessionHeader.tsx",
+        "apps/expo/src/components/MobileSessionSwitcherSheet/index.tsx",
+        "apps/expo/src/components/MobileSessionSwitcherSheet/sessionSwitcherOrder.ts"
+      ]
+    },
+    "fix-welcome": {
+      "scope": "First-run 'Welcome to Firehose' window shows on a device with no prior Firehose data; it offers a theme grid with Apply and OK, and is reopened from the Welcome (waving hand) icon-rail button. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/WelcomeModal/index.tsx",
+        "apps/expo/src/store/welcomeTutorialPersistence.ts",
+        "apps/expo/src/components/Sidebar/ActivityBar.tsx",
+        "apps/expo/src/components/Sidebar/ShellActivityBar.tsx"
+      ]
+    },
+    "fix-feedback": {
+      "scope": "Status-bar 'Submit feedback' opens 'Send feedback' (Type: Bug/Idea/Other; Message up to 4,000 characters; optional 'Include app diagnostics' with 'Preview what's sent'); requires account sign-in ('Open account settings'); success shows 'Feedback sent' with a Reference ID; delivered with account email and UID as an issue in a private repository. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/FooterMonitor/FooterFeedbackButton.tsx",
+        "apps/expo/src/features/feedback/FeedbackModalSteps.tsx",
+        "apps/expo/src/components/SettingsPanel/AccountSettingsSection.tsx",
+        "lib/feedback.ts",
+        "docs/authenticated-feedback.md"
+      ]
+    },
+    "fix-host-monitor": {
+      "scope": "Status bar host metrics show CPU and RAM percent used and Disk percent free for the filesystem holding Firehose's database; disk pressure is warning at <=10% free and critical at <=5%; selecting the metrics opens the process monitor. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/FooterMonitor/index.tsx",
+        "apps/expo/src/components/FooterMonitor/FooterHostMetrics.tsx",
+        "apps/expo/src/components/hostSystemMetrics.ts",
+        "server/lib/host-disk.ts",
+        "server/lib/host-monitor.ts"
+      ]
+    },
+    "fix-chat-stop": {
+      "scope": "Stop button label 'stop'/'stopping…' (title 'Stop (interrupt)'); a refused interrupt shows a 'Could not stop agent' toast with the reason (e.g. 'The terminal did not accept the interrupt.'); accepted interrupts set Stopping. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/store/interruptSession.ts",
+        "apps/expo/src/components/ThinkingIndicator/ThinkingIndicatorWeb.tsx",
+        "apps/expo/src/components/ChatView/MobileSessionHeader.tsx"
+      ]
+    },
+    "fix-chat-history": {
+      "scope": "Earlier chat history loads automatically when scrolling near the top, with a 'Load earlier messages' button; Markdown tables render in chat (1.3.0, 1.4.0). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/Message/MessageList.tsx",
+        "apps/expo/src/store/fetchMoreHistory.ts",
+        "CHANGELOG.json"
+      ]
+    },
+    "fix-terminal-limits": {
+      "scope": "Terminal open limit TERM_OPEN_MAX = 24; detached terminals are closed first; refusal message 'Too many terminals are open (24). Close terminals in other tabs or on other devices, then retry.'; TerminalErrorNotice shows the server's error above the terminal in panels and the drawer; session terminals open in symlinked project folders (1.4.0). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/ws/terminal-handler.ts",
+        "apps/expo/src/components/Terminal/TerminalErrorNotice.tsx",
+        "apps/expo/src/components/ChatView/ConnectedTerminalPanel.tsx",
+        "apps/expo/src/components/Terminal/TerminalDrawer.tsx",
+        "CHANGELOG.json"
+      ]
+    },
+    "fix-review-start": {
+      "scope": "Smart Review and Ask me share a start screen (PanelEmptyState): Smart Review shows 'Smart Review' with 'Start a review', or 'No findings' with 'Review again' after a clean review; Ask me shows 'Clarifying questions' with 'Ask clarifying questions'. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/ReviewPanel/ReviewStartScreen.tsx",
+        "apps/expo/src/components/PanelEmptyState/index.tsx",
+        "apps/expo/src/components/UserQuestionsPanel/index.tsx",
+        "apps/expo/src/components/FocusAreasModal/index.tsx"
+      ]
+    },
+    "fix-review-prompts": {
+      "scope": "Saved Smart Review prompts are stored server-wide; Settings > Agents > 'Smart Review prompts' with Add prompt, Remove, Save/Saved; built-in defaults when none saved; prompts appear as buttons in Areas of Focus with 'Save as prompt'. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/ReviewPromptsSettingsSection.tsx",
+        "apps/expo/src/components/FocusAreasModal/index.tsx",
+        "server/lib/review-prompts.ts",
+        "lib/types/review-prompts.ts"
+      ]
+    },
+    "fix-askme-model": {
+      "scope": "Ask me 'Write the questions with' picker: default 'This session's model'; Claude offers Haiku, Sonnet, Opus; other startable providers offer their model catalog; a separate run reads code and topic but not the conversation, read-only where the provider allows; answers still go to the session. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/AskQuestionsModal/QuestionModelPicker.tsx",
+        "apps/expo/src/components/AskQuestionsModal/askQuestionsModel.ts",
+        "apps/expo/src/components/AskQuestionsModal/index.tsx"
+      ]
+    },
+    "fix-commit-hook": {
+      "scope": "Prompt-bar 'commit' dropdown lists Staged/Unstaged/Untracked and a 'Commit' button; Claude, Codex and Antigravity run the bundled commit skill, which commits all changes, never uses --no-verify, fixes pre-commit hook failures and retries, lists files edited for the hook, or reports a blocker; Claude delegates to a subagent and the main session takes over on hook failure; Codex helper hands recovery to the main session. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/shared/CommitButton.tsx",
+        ".agents/skills/commit/SKILL.md",
+        "server/lib/commit-helper.ts",
+        "server/lib/provider-action-descriptors/claude.ts",
+        "server/lib/provider-action-descriptors/codex.ts",
+        "server/lib/provider-action-descriptors/antigravity.ts"
+      ]
+    },
+    "fix-session-folder": {
+      "scope": "Missing or non-directory workspaces fail with 'Agent working directory no longer exists: <path>' or 'Agent working directory is not a directory: <path>' before spawn; waking a paused session whose folder is gone returns 'Can't wake: the folder this session ran in no longer exists.' (1.3.0). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/daemon/agent-daemon.ts",
+        "server/routes/session-records.ts",
+        "apps/expo/src/components/PausedSessions/pausedSessionCopy.ts",
+        "CHANGELOG.json"
+      ]
+    },
+    "fix-claude-discovery": {
+      "scope": "'Claude process was not discovered after startup' is thrown when the launched Claude process is not found in its tmux pane after startup polling; 1.3.2 fixed this failing when reconnecting after a reboot or crash. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/lib/claude-tmux-session-manager.ts",
+        "CHANGELOG.json"
+      ]
+    },
+    "gh-github-access": {
+      "scope": "Firehose reaches GitHub through the gh CLI on the server (issue list/view/state changes, issue creation, accessible-repo listing) and parses owner/repo from the origin remote; no GitHub token setting in Settings; auth failures map to 'Sign in to GitHub CLI on the Firehose server and try again.' and permission failures to 'GitHub denied permission to access or update this issue.' Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "lib/github.ts",
+        "lib/github-issue-state.ts",
+        "server/routes/github.ts",
+        "server/lib/fix-problem-github.ts",
+        "server/lib/github-repos.ts",
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx"
+      ]
+    },
+    "gh-issues-panel": {
+      "scope": "Issues panel: GitHub Issues activity-bar button and Issues entry in the narrow sidebar menu; project select defaulting to the active session's project; 'Filter or #42...' filter with direct #number lookup; Open/Closed/All state menu; All reporters menu; 100-issue list limit; row badges (Working, Starting..., PR #, Closed, labels); detail view with Open on GitHub and Close issue / Reopen issue with loading labels; empty and error messages. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/IssuesPanel/index.tsx",
+        "apps/expo/src/components/IssuesPanel/IssueRow.tsx",
+        "apps/expo/src/components/IssuesPanel/IssueDetail.tsx",
+        "apps/expo/src/components/IssuesPanel/IssueDetailHeader.tsx",
+        "apps/expo/src/components/IssuesPanel/IssueStateAction.tsx",
+        "apps/expo/src/components/IssuesPanel/logic.ts",
+        "apps/expo/src/components/Sidebar/ActivityBar.tsx",
+        "apps/expo/src/components/Sidebar/SidebarHeader.tsx",
+        "lib/types/github.ts",
+        "CHANGELOG.json"
+      ]
+    },
+    "gh-issue-refinement": {
+      "scope": "Improve issue dialog (Focus presets General, Requirements, Acceptance, Custom with Prompt field; provider settings; Run prompt), refinement prompt that forbids implementing or editing GitHub, attached refinement conversation (Issue #N refinement header, Back to issue, Close refinement conversation, Escape), Open conversation, Retry improvement, and status messages. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/IssuesPanel/IssueRefinementModal.tsx",
+        "apps/expo/src/components/IssuesPanel/issueRefinementPresets.ts",
+        "apps/expo/src/components/IssuesPanel/refinementViewModel.ts",
+        "apps/expo/src/components/IssuesPanel/IssueWorkspace.tsx",
+        "lib/issue-refinement-status.ts",
+        "lib/types/issue-refinement.ts",
+        "server/prompts/issue-refinement-prompts.ts"
+      ]
+    },
+    "gh-issue-sessions": {
+      "scope": "Create session to fix opens Create issue session (provider settings, Create session) which creates a new worktree and starts the agent with fix instructions; View session and Retry kickoff states and kickoff notices; Fix with <workflow> and Run workflow… appear only when Show Workflows (Settings > Beta features) is on. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/IssuesPanel/IssueSolveSessionModal.tsx",
+        "apps/expo/src/components/IssuesPanel/IssueKickoffNotice.tsx",
+        "apps/expo/src/features/workflows/IssueWorkflowActions.tsx",
+        "apps/expo/src/components/SettingsPanel/WorkflowsSettingsSection.tsx",
+        "server/lib/issue-agent-launcher.ts"
+      ]
+    },
+    "gh-fix-my-problem": {
+      "scope": "Fix my problem button in the Sessions sidebar header; form fields (What is going wrong?, Add screenshots and paste, Project baseline with Use another checkout / Use origin/main, Investigate the issue with limited to managed-adapter providers (not Claude Code), Hand off the fix to, Workflow (optional) listing workflows committed on the base with Quality recommended and Create workflow), Start investigation readiness reasons; server flow investigate -> file marked GitHub issue -> implementer worktree -> optional workflow, routed status when not reproducible on base, no auto-merge; phase labels and actions, Retry from the step that failed, Discard report. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/FixProblem/FixProblemModal.tsx",
+        "apps/expo/src/components/FixProblem/FixProblemIntakeForm.tsx",
+        "apps/expo/src/components/FixProblem/fixProblemStartReadiness.ts",
+        "apps/expo/src/components/FixProblem/runPresentation.ts",
+        "apps/expo/src/components/FixProblem/FixProblemProgress.tsx",
+        "apps/expo/src/components/IssuesPanel/FixProblemIssueRow.tsx",
+        "apps/expo/src/components/Sidebar/SidebarHeader.tsx",
+        "server/lib/fix-problem-service.ts",
+        "server/lib/fix-problem-input.ts",
+        "server/lib/fix-problem-github.ts",
+        "lib/types/providers.ts",
+        "lib/provider-catalog.ts",
+        "CHANGELOG.json"
+      ]
+    },
+    "gh-investigate": {
+      "scope": "Investigate… entry in the session menu, Project menu, and prompt-bar tools menu (unavailable outside a Git repository); Investigate <project> dialog with Runs without asking for approval notice, Start investigation, View recent investigations; server preset uses a read-only Codex investigator, an unattended Codex implementer, and the internal Quality workflow; identical open requests join the existing run. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/features/investigations/investigationEntryPoint.ts",
+        "apps/expo/src/features/investigations/InvestigationIntakeForm.tsx",
+        "apps/expo/src/features/investigations/InvestigationIntakeModal.tsx",
+        "apps/expo/src/components/ProjectMenu.tsx",
+        "apps/expo/src/components/PromptBar/ToolsButton.tsx",
+        "apps/expo/src/components/SessionItem/sessionActions.tsx",
+        "server/lib/fix-problem-service.ts"
+      ]
+    },
+    "gh-repo-clone": {
+      "scope": "Pick a project lists gh-accessible GitHub repos not cloned locally under 'Recently updated on GitHub · not cloned yet' / 'From GitHub · not cloned yet', with a Clones into destination (choice when several project directories); selecting clones over HTTPS into <project directory>/<repo name>, shows Cloning…, then selects the clone; errors for an existing folder, partial or unavailable GitHub lists; 'Where do you keep your code?' prompt saves one code directory to the Project directories setting. Since 1.2.0. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/Sidebar/NewSessionMenu/ProjectStep.tsx",
+        "apps/expo/src/components/Sidebar/NewSessionMenu/CodeDirectoryPrompt.tsx",
+        "apps/expo/src/components/Sidebar/NewSessionMenu/presentation.tsx",
+        "apps/expo/src/components/Sidebar/NewSessionMenu.tsx",
+        "server/lib/github-repo-clone.ts",
+        "server/lib/github-repos.ts",
+        "server/lib/project-creation.ts",
+        "server/lib/launch-targets.ts",
+        "lib/github.ts",
+        "CHANGELOG.json"
+      ]
+    },
+    "ins-tab-visibility": {
+      "scope": "Workspace tab labels and visibility: X-Ray and Timeline always listed; Context hidden for Codex sessions; X-Ray board renders only on web (other clients show 'X-Ray is available on the web client'); paused sessions offer only Chat and terminal tabs; Context (with terminals, Smart Review, Simulator, Preview) hidden over the server's public address. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/ChatView/ChatTabs.tsx",
+        "apps/expo/src/components/ChatView/index.tsx",
+        "apps/expo/src/components/ChatView/useActiveChatTab.ts",
+        "apps/expo/src/lib/chatTabs.ts",
+        "apps/expo/src/serverConnection/usePublicServerConnection.ts"
+      ]
+    },
+    "ins-xray-tab": {
+      "scope": "X-Ray branch board: base detection order (origin/main, origin/master, main, master), Working/Committed comparisons, Refresh X-Ray, loading/empty/error states, header metrics, Filters/Legend/Details, role filters, marker labels and meanings, inspector sections and Open diff/Open file/Unpin, review path (Start review, Previous/Next review file), search, zoom/fit/overview map/full screen controls, 500-file truncation banner. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "docs/xray.md",
+        "apps/expo/src/components/Xray/XrayView.tsx",
+        "apps/expo/src/components/Xray/XrayHeader.tsx",
+        "apps/expo/src/components/Xray/XraySummary.tsx",
+        "apps/expo/src/components/Xray/XrayReviewGuide.tsx",
+        "apps/expo/src/components/Xray/XrayInspector.tsx",
+        "apps/expo/src/components/Xray/XrayToolbar.tsx",
+        "apps/expo/src/components/Xray/XraySearchBox.tsx",
+        "apps/expo/src/components/Xray/cardRows.ts",
+        "apps/expo/src/store/xraySlice.ts",
+        "lib/xray-git.ts",
+        "lib/xray-marker-utils.ts"
+      ]
+    },
+    "ins-timeline-tab": {
+      "scope": "Timeline tab: one entry per user message with up to two lines of message text, first assistant text reply preview truncated at 120 characters ('...' when none), timestamp; 'No messages yet' empty state; selecting an entry switches to Chat and, where a DOM is available (web), scrolls the message into view. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/TimelinePanel/index.tsx",
+        "apps/expo/src/components/ChatView/index.tsx"
+      ]
+    },
+    "ins-context-tab": {
+      "scope": "Context tab: analysis built from the Claude Code JSONL transcript (other providers lack a usable transcript), fetched on open and on Refresh only; usage bar segments and legend, 80% auto-compaction warning, stats (Context usage with turns-until-auto-compaction estimate, Cache efficiency ratings, Session, Claude's response, Cache breakdown), What's in context categories with chars/4 estimates, Largest content blocks (top 5), turn list triggers, deltas, cache %, grouped tool chains of 3+, Compacted dividers; loading/empty/error states. NN% context badge menu (Context window, Compact, Clear). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "docs/context-analysis.md",
+        "apps/expo/src/components/ContextPanel/index.tsx",
+        "apps/expo/src/components/ContextPanel/ContextBar.tsx",
+        "apps/expo/src/components/ContextPanel/ContextStats.tsx",
+        "apps/expo/src/components/ContextPanel/ContentMap.tsx",
+        "apps/expo/src/components/ContextPanel/ContextHogs.tsx",
+        "apps/expo/src/components/ContextPanel/TurnRow.tsx",
+        "apps/expo/src/components/ContextPanel/ToolChainGroup.tsx",
+        "apps/expo/src/components/ContextPanel/CompactionDivider.tsx",
+        "apps/expo/src/components/ContextPanel/categories.ts",
+        "apps/expo/src/components/ContextPanel/format.ts",
+        "apps/expo/src/components/shared/ContextBadge.tsx",
+        "server/routes/session-context.ts",
+        "lib/context-analysis.ts"
+      ]
+    },
+    "ops-cli": {
+      "scope": "firehose usage text and dispatch: 15 user subcommands (serve default in a release, daemon [stop [--force]], restart [dev|prod], shutdown, status, service install|uninstall, tailnet, public, uninstall [--yes] [--keep-data], update [--check], switch <dir> [--no-start], migrate --from, license status|eula [--accept], version, help), -h/--help and -v/--version aliases, Unknown command message, release integrity refusal and exempt subcommands; status lists Claude processes (No active Claude sessions found.) and prints the saved update notice on stderr without contacting the server; version output format; license status/eula output; installer's printed command list and ~/.local/bin launcher. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/cli/main.ts",
+        "server/cli/status.ts",
+        "server/cli/update-notice.ts",
+        "server/cli/license.ts",
+        "server/cli/switch.ts",
+        "server/cli/migrate.ts",
+        "lib/display.ts",
+        "lib/build-info.ts",
+        "install.sh"
+      ]
+    },
+    "ops-cli-access": {
+      "scope": "firehose tailnet on|off|status and firehose public on|off|status: release-only, default action status, status message forms (On/Off/Partly on/unavailable), restart of a running server to apply the change, tailnet publishes an owner-only https://<machine>.ts.net:<port> address, public access publishes port 443 through Tailscale Funnel to a token-checking gateway for the activated account's Firehose app, and the needs-operator, funnel-disabled, and port-taken error messages. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/cli/tailnet.ts",
+        "server/cli/public.ts",
+        "server/lib/tailnet-access.ts",
+        "server/lib/public-access-setup.ts",
+        "server/lib/public-access.ts"
+      ]
+    },
+    "ops-cli-lifecycle": {
+      "scope": "firehose restart delegates to launchd/systemd when service-managed, otherwise runs the restart transaction, logs to data/server-restart.log, and preserves the agent daemon; firehose shutdown requires server-provided CM_SHUTDOWN_* variables and is spawned by the dashboard's Local services > Shut down > Power down and exit, which stops API, gateway, Metro, and media servers while tmux agent sessions keep running, or stops the service unit; daemon stop refuses with attached runtimes unless --force; service install/uninstall writes launchd plist or systemd user unit (enable-linger, KeepAlive/Restart=on-failure); uninstall order, confirmation text, --keep-data removing only releases/current, warnings, firehose-uninstall.log in the temp folder. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/daemon/restart-servers.ts",
+        "server/daemon/shutdown-servers.ts",
+        "server/routes/system.ts",
+        "server/lib/service-manager.ts",
+        "server/lib/daemon-stop.ts",
+        "server/cli/service.ts",
+        "server/cli/uninstall.ts",
+        "apps/expo/src/components/FooterMonitor/presenter.tsx",
+        "apps/expo/src/components/FooterMonitor/index.tsx",
+        "docs/agent-daemon.md"
+      ]
+    },
+    "ops-quick-open": {
+      "scope": "Quick Open toggled by Control+P or Command+P (global keydown, web), Quick Open item in the mobile session header overflow menu, placeholder 'Jump to file, session, or project...', blank query listing sessions by recent use, results for sessions, idle sessions '(idle)' that restore on selection, projects that open their first session, and files of the selected session; arrow/Enter/Escape keys; 'No active agent sessions' and 'No results for' empty states. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/hooks/useQuickOpen.ts",
+        "apps/expo/src/components/QuickOpen/index.tsx",
+        "apps/expo/src/components/QuickOpen/useQuickOpenItems.ts",
+        "apps/expo/src/lib/palette/build.ts",
+        "apps/expo/src/lib/palette/rank.ts",
+        "apps/expo/src/lib/session-jump/empty-state.ts",
+        "apps/expo/src/components/ChatView/MobileSessionHeader.tsx"
+      ]
+    },
+    "ops-command-palette": {
+      "scope": "Slash-command list opens when the message box starts with / and has no space; filters by name; entries badged by kind and scope; Up/Down move, Tab inserts the command, Enter sends it, Escape clears the message box. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/CommandPalette/index.tsx",
+        "apps/expo/src/components/ChatInput/SessionComposerEditor.tsx",
+        "apps/expo/src/components/ChatInput/keyRouting.ts",
+        "apps/expo/src/components/ChatInput/commandPalette.ts"
+      ]
+    },
+    "ops-mobile-switcher": {
+      "scope": "On mobile, the session header name/icon button labeled 'Switch sessions' opens the 'Switch session' bottom sheet with Sessions and Projects views, a 'Search sessions...' field, and a Retry action on load warnings. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/MobileSessionSwitcherSheet/index.tsx",
+        "apps/expo/src/components/ChatView/MobileSessionHeader.tsx",
+        "apps/expo/src/hooks/useWorkspaceController.ts",
+        "apps/expo/src/components/SessionList/SessionSearchField.tsx"
+      ]
+    },
+    "ops-shortcuts": {
+      "scope": "Keyboard bindings: Ctrl/Cmd+F conversation search with Enter/Shift+Enter/Escape; Ctrl/Cmd+backtick terminal drawer; global Escape interrupts a working session unless UI owns Escape; composer Enter send, Shift+Enter newline, Alt/Option or Cmd+Enter queue when queueing is available, Up arrow at cursor start opens sent-message history; Smart Review j/k/arrows and f/x/e/r/i/d triage keys when the review panel has focus (desktop only); Diff Changes navigator /, arrows, Enter, Escape. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/lib/globalKeydown.ts",
+        "apps/expo/src/components/ChatView/useMessageSearch.ts",
+        "apps/expo/src/components/ChatView/ChatSearchBar.tsx",
+        "apps/expo/src/components/Terminal/TerminalDrawer.tsx",
+        "apps/expo/src/hooks/useAppStartupEffects.ts",
+        "apps/expo/src/components/ChatInput/keyRouting.ts",
+        "apps/expo/src/components/ChatInput/SessionComposerEditor.tsx",
+        "apps/expo/src/components/ReviewPanel/useReviewKeyboardShortcuts.ts",
+        "apps/expo/src/components/ReviewPanel/reviewPanelTypes.ts",
+        "apps/expo/src/components/ReviewPanel/ReviewItemDetail.tsx",
+        "apps/expo/src/components/DiffWorkspace/changes/changesNavigatorKeyboard.ts"
+      ]
+    },
+    "ops-update-notice": {
+      "scope": "A release server checks the GitHub release index daily and on dashboard visits at most hourly, saves the result in the install home; UpdateAvailableBanner text with What's new and per-version Dismiss stored in the browser; Local services menu 'Update available' summary; CLI notice after status and version. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/lib/update-check.ts",
+        "apps/expo/src/components/UpdateAvailableBanner/index.tsx",
+        "apps/expo/src/components/UpdateAvailableBanner/dismissal.ts",
+        "apps/expo/src/components/FooterMonitor/presenter.tsx",
+        "server/cli/update-notice.ts"
+      ]
+    },
+    "ops-update-command": {
+      "scope": "firehose update [--check]: release-only (source checkout message), up-to-date and available log lines, no-build-for-platform error, sha256-verified download, unpack to releases/<version>, switch with rollback to the previous release when the new server does not become healthy, 'Now running' line. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/cli/update.ts",
+        "server/cli/switch.ts",
+        "server/lib/update-check.ts"
+      ]
+    },
+    "ops-changelog": {
+      "scope": "Changelog activity-bar button and narrow sidebar Menu entry open the bundled changelog workspace: entry index, entries with date/version/title and Added/Changed/Fixed/Removed lists, Escape closes. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/ChangelogPanel/index.tsx",
+        "apps/expo/src/components/ChangelogPanel/ChangelogEntryCard.tsx",
+        "apps/expo/src/components/Sidebar/ActivityBar.tsx",
+        "apps/expo/src/components/Sidebar/SidebarHeader.tsx",
+        "apps/expo/src/changelog.json"
+      ]
+    },
+    "ops-server-restart": {
+      "scope": "Local services > Restart server opens the 'Restart server?' confirmation (Cancel / Restart server, 'Restarting server…', inline error); the server-restart chat action card opens the same dialog; the restart route preflights before replacing the server and delegates to launchd/systemd when service-managed. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/features/serverRestart/ServerRestartConfirm.tsx",
+        "apps/expo/src/features/serverRestart/ChatServerRestartAction.tsx",
+        "apps/expo/src/components/FooterMonitor/presenter.tsx",
+        "server/routes/system.ts"
+      ]
+    },
+    "ops-version-check": {
+      "scope": "firehose version prints 'firehose <version> (<distribution>, <channel>, build <id>)'; GET /api/status answers before the license gate with serverVersion, distribution, and update (null unless a newer release is known). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/cli/main.ts",
+        "server/index.ts",
+        "server/lib/server-status.ts",
+        "server/lib/server-version.ts"
+      ]
+    },
+    "ops-android-updates": {
+      "scope": "Settings > General > Android app updates appears only where the local update runtime is supported (Android release builds): Running bundle, Server bundle, Check for updates / Check again, Download update, Restart now, HTTPS/MagicDNS requirement and newer-APK messages. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/AndroidUpdateSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
+        "apps/expo/src/features/localUpdates/localUpdateView.ts",
+        "apps/expo/src/features/localUpdates/LocalAndroidUpdateBanner.tsx"
+      ]
+    },
+    "pv-preview-tab": {
+      "scope": "Preview tab entry points and toolbar: Add URL (hidden for paused sessions), Open Web Preview dialog, address normalization (scheme optional, bare port means localhost, local hosts get http, named hosts get https), From this chat links, Preview in app button on chat links, one preview per session not persisted across reloads, toolbar Copy URL, Reload preview, Open in new window, Close preview. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/PreviewUrlModal/index.tsx",
+        "apps/expo/src/components/ChatView/ChatTabs.tsx",
+        "apps/expo/src/components/ChatView/PreviewTabShell.tsx",
+        "apps/expo/src/store/workTabsSettings.ts",
+        "apps/expo/src/store/workTabsSlice.ts",
+        "apps/expo/src/components/formatText/formatTextHosts.tsx",
+        "apps/expo/src/components/formatText/index.tsx",
+        "CHANGELOG.json"
+      ]
+    },
+    "pv-preview-proxy": {
+      "scope": "Previews of addresses on the Firehose machine are forwarded by the server to any device; owner-only on that machine or over the tailnet; unreachable-port, owner-only refusal, and tailnet-unpublished messages with firehose tailnet on recovery. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/ChatView/PreviewTabShell.tsx",
+        "server/routes/preview.ts",
+        "lib/preview-proxy.ts",
+        "docs/web-preview.md"
+      ]
+    },
+    "pv-preview-browser": {
+      "scope": "Preview browser beta (Settings > Beta features > Preview browser > Show any site in Preview, web app only, off by default, resource warning); automatic use for sites refusing framing; Open in Firehose's browser / Show in a frame toggle; Back/Forward; browser-off and missing-browser messages; 'could not start' message with server reason, including missing system libraries and sudo npx playwright install-deps chromium hint for Playwright Chromium on Linux; picture-only limits, single tab, dialogs cancelled, persistent profile and trust caution. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/PreviewBrowserSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
+        "apps/expo/src/components/ChatView/PreviewTabShell.tsx",
+        "apps/expo/src/components/ChatView/PreviewBrowserView.web.tsx",
+        "server/lib/preview-browser/preview-browser.ts",
+        "lib/preview-browser.ts",
+        "docs/web-preview.md",
+        "CHANGELOG.json"
+      ]
+    },
+    "pv-simulator-setting": {
+      "scope": "Simulator tab beta: Settings > Beta features > iOS Simulator > Show Simulator tab, per device, default off; switch disabled with server reason ('Simulator mirroring requires a macOS server.' / 'Simulator mirroring is disabled on this server.'); tab shown only in the web app and only when the server reports availability. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/SimulatorSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
+        "apps/expo/src/components/ChatView/ChatTabs.tsx",
+        "apps/expo/src/store/uiSlice.ts",
+        "server/lib/ios-simulator-feature.ts"
+      ]
+    },
+    "pv-simulator-requirements": {
+      "scope": "Exact supported toolchain (Xcode 26.6 build 17F113, iOS 26.5 runtime build 23F77), refusal of other versions, device-runtime check, and native helper missing/stale/incomplete errors naming a setup command. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/lib/ios-simulator-video-build.ts",
+        "docs/ios-simulator-mirror.md"
+      ]
+    },
+    "pv-simulator-mirror": {
+      "scope": "Simulator tab controls: device selection remembered per worktree, Connect stream/Disconnect, tap/drag/wheel/long press (no pinch), Home/Rotate/Keyboard with Paste into app, shared control, Stream settings (Data saver, Refresh mirror), Fullscreen/Fit to panel, Run app with App actions > Run settings (Build native app / Expo preview fields), Run log, Stop run, Reset app, Share with agent > Add to draft, recovery states (Video unavailable + Retry video, Connection interrupted / Ready to resume? + Resume control, Saved simulator unavailable). Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SimulatorMirror/index.tsx",
+        "apps/expo/src/components/SimulatorMirror/SimulatorToolbar.tsx",
+        "apps/expo/src/components/SimulatorMirror/SimulatorKeyboard.tsx",
+        "apps/expo/src/components/SimulatorMirror/SimulatorMirrorOptions.tsx",
+        "apps/expo/src/components/SimulatorMirror/SimulatorSettings.tsx",
+        "apps/expo/src/components/SimulatorMirror/SimulatorAppActions.tsx",
+        "apps/expo/src/components/SimulatorMirror/SimulatorShareReview.tsx",
+        "apps/expo/src/components/SimulatorMirror/simulatorPresentation.ts",
+        "docs/ios-simulator-mirror.md"
+      ]
+    },
+    "vf-voice-settings": {
+      "scope": "Settings > Voice & sounds holds API keys, Read aloud, Voice vocabulary and Notification sounds in that order; Beta features holds Live voice; Voice vocabulary placeholder, Save/Saved states, stored server-side as whisper_vocabulary and passed to local STT as an initial prompt. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
+        "apps/expo/src/components/SettingsPanel/VocabularySettingsSection.tsx",
+        "server/routes/transcribe.ts"
+      ]
+    },
+    "vf-api-keys": {
+      "scope": "API keys group: ElevenLabs, OpenAI and xAI rows with their 'enables' text; statuses Not set, Saved · ends in NNNN, Set in the server environment (locked); Save, Remove and Confirm remove; keys stored on the server, effective immediately, changeable only from the server computer or the owner's tailnet connection; 403 and 409 error messages. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/ApiKeysSettingsSection.tsx",
+        "docs/text-to-speech.md"
+      ]
+    },
+    "vf-dictation": {
+      "scope": "Dictation requires a reachable local STT server (LOCAL_STT_URL, defaulting to the managed whisper.cpp install) and a web MediaRecorder (native builds unsupported); Local services footer menu Whisper (STT) start/stop and not installed state; hold-to-record send button in empty composer, separate Dictate message button when text exists, Alt/Option+V hold shortcut on web, slide to cancel, recordings under 1s discarded, cursor-aware insertion, English transcription, 'Whisper server is <state>. Start it from the footer power menu before dictating.' error shown under the composer. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/routes/transcribe.ts",
+        "server/lib/whisper-server-manager.ts",
+        "apps/expo/src/components/ChatInput/ComposerActions.tsx",
+        "apps/expo/src/components/ChatInput/composerVoiceState.ts",
+        "apps/expo/src/components/ChatInput/hooks/useVoiceActivation.ts",
+        "apps/expo/src/components/ChatInput/hooks/useVoiceRecorder.ts",
+        "apps/expo/src/components/ChatInput/ComposerFooters.tsx",
+        "apps/expo/src/components/RecordingBar/index.tsx",
+        "apps/expo/src/platform/voiceRecorder.native.ts",
+        "apps/expo/src/components/FooterMonitor/presenter.tsx",
+        "apps/expo/src/components/FooterMonitor/index.tsx",
+        "docs/voice-transcription.md"
+      ]
+    },
+    "vf-read-aloud": {
+      "scope": "Read aloud group: setup hint text when no provider (Start Kokoro, restart for Kokoro, ElevenLabs key in Settings, env-file lines, firehose restart), playback unsupported message on native builds; Provider (Kokoro/ElevenLabs, only when both), Speed, Kokoro Pauses, voice grids with preview and ElevenLabs refresh; selecting a voice enables talk-back; prompt-bar tts button with on/off/speed menu, hidden when live voice is enabled; Speak message per-message button and Stop speaking; auto-read of new assistant replies after the turn is idle, skipping history, replies under 10 characters, and code-heavy replies. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/AudioPanel/index.tsx",
+        "apps/expo/src/components/AudioPanel/TtsSetupHint.tsx",
+        "apps/expo/src/components/SettingsPanel/TextToSpeechSettingsSection.tsx",
+        "apps/expo/src/components/PromptBar/usePromptBarViewProps.tsx",
+        "apps/expo/src/components/Message/MessageButtons.tsx",
+        "apps/expo/src/hooks/useTalkBack.ts",
+        "apps/expo/src/store/ttsSlice.ts",
+        "apps/expo/src/platform/audioPlayback.native.ts",
+        "CHANGELOG.json"
+      ]
+    },
+    "vf-notification-sounds": {
+      "scope": "Notification sounds group: one row per startable provider plus Other, sound list (FamilyMart Chime ... None) with preview, saved in device storage, unavailable message on native builds; turn completion always plays the sound, shows an in-app toast when the app is active and the session is not the selected one, and a system notification when the app is inactive. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/AudioSettingsSection.tsx",
+        "apps/expo/src/store/notificationSettingsSlice.ts",
+        "apps/expo/src/store/turnCompletionNotifications.ts"
+      ]
+    },
+    "vf-live-voice": {
+      "scope": "Live voice beta under Settings > Beta features: Voice companion switch (device setting, off by default, Android and web only), Provider GPT-Live 1 or ElevenLabs, GPT-Live Voice (Marin default) and Handoff model (Luna default, Terra), ElevenLabs agent ID, Agent access public/private using the saved ElevenLabs key via short-lived token, three client tools; missing OpenAI key message; talk button on the prompt bar; Who do you want to call? chooser with Agent / session, Companion voice samples (web only, server OpenAI key), Waiting music tracks, Call/Cancel, microphone requested after Call; call bar statuses and Mute microphone, Show captions, End voice call, Try the call again, Dismiss; requests to the coding agent sent without confirmation. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/LiveVoiceSettingsSection.tsx",
+        "lib/types/live-voice.ts",
+        "apps/expo/src/features/liveVoice/TalkButton.tsx",
+        "apps/expo/src/features/liveVoice/LiveVoiceBar.tsx",
+        "apps/expo/src/features/liveVoice/LiveVoicePreCallChooser.tsx",
+        "apps/expo/src/features/liveVoice/waitingMusic/WaitingMusicPicker.tsx",
+        "apps/expo/src/features/liveVoice/waitingMusic/waitingMusicCatalog.ts",
+        "apps/expo/src/features/liveVoice/liveVoiceState.ts",
+        "apps/expo/src/features/liveVoice/liveVoicePlatform.ts",
+        "apps/expo/src/features/liveVoice/ElevenLabsLiveVoiceProvider.macos.tsx",
+        "apps/expo/src/store/uiSlice.ts",
+        "docs/elevenlabs-live-voice.md",
+        "docs/live-voice-pre-call.md",
+        "docs/waiting-music.md",
+        "CHANGELOG.json"
+      ]
+    },
+    "vf-file-viewer": {
+      "scope": "File viewer entry points (Quick Open Ctrl/Cmd+P with 'Jump to file, session, or project...', chat repository file links with optional line, Diff Code tab, X-Ray and Smart Review file opens); header Copy path, Reload file, Close (Esc) and mobile back label; Code/Diff/Rendered tabs and which file types get Rendered; 'Could not open <path>' toast. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/FileViewer/index.tsx",
+        "apps/expo/src/components/FileViewer/FileViewerHeader.tsx",
+        "apps/expo/src/components/FileViewer/FileViewerTabs.tsx",
+        "apps/expo/src/hooks/useQuickOpen.ts",
+        "apps/expo/src/components/QuickOpen/index.tsx",
+        "apps/expo/src/components/formatText/components.tsx",
+        "apps/expo/src/hooks/useWorkspaceController.ts",
+        "apps/expo/src/store/fetchAndOpenFile.ts",
+        "docs/file-viewer.md"
+      ]
+    },
+    "vf-annotations": {
+      "scope": "Selection annotations in the File viewer and chat: Annotate button over a selection and the X shortcut, comment popover with What's your feedback? placeholder and Cancel/Add, annotated-line marking in Code, composer chip 'N annotation(s)' with review dialog, Remove annotation and Clear all confirmations; sent message is the typed text (or 'user feedback:') followed by --- and [Annotation on path:start-end] / Selected / Feedback blocks, then annotations are cleared. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/Annotation/SelectionToolbar.tsx",
+        "apps/expo/src/components/Annotation/AnnotationPopover.tsx",
+        "apps/expo/src/components/Annotation/AnnotationAlertHost.tsx",
+        "apps/expo/src/hooks/useAnnotationHotkey.ts",
+        "apps/expo/src/components/ChatInput/AttachmentPresentation.tsx",
+        "apps/expo/src/components/ChatInput/AnnotationDialog.tsx",
+        "apps/expo/src/components/ChatInput/index.tsx",
+        "apps/expo/src/store/sendMessageWithAnnotations.ts",
+        "docs/annotations.md"
+      ]
+    },
+    "vf-annotation-mode": {
+      "scope": "Sentence annotation beta: Settings > Beta features > Sentence annotation > Keyboard and touch annotation mode (device setting, off by default); header control shown for .md/.mdx in Code or Rendered on web only, as an Annotate pill on touch-primary devices or a keyboard icon labeled Annotation mode; Alt+Shift+X to enter, J/K or arrows to move, Shift to extend, X to annotate, Esc to exit; touch legend Scroll to move, Tap to select, Drag to extend. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/AnnotationModeSettingsSection.tsx",
+        "apps/expo/src/components/FileViewer/AnnotationModeToggle.tsx",
+        "apps/expo/src/components/FileViewer/AnnotationModeHint.tsx",
+        "apps/expo/src/components/FileViewer/keyboardTextCommands.ts",
+        "apps/expo/src/components/FileViewer/sentenceSelection.ts",
+        "apps/expo/src/components/FileViewer/index.tsx",
+        "apps/expo/src/store/uiSlice.ts"
+      ]
+    },
+    "vf-file-download": {
+      "scope": "Download prompt for binary extensions, binary content, text over 1 MB and images over 10 MB, with file name, reason text, Cancel and Save; browser download on web, Android public Downloads (not over the public address), 'Unable to save file' toast; Diff file toolbar Download comparison snapshot. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/DownloadFileModal/index.tsx",
+        "apps/expo/src/components/DownloadFileModal/downloadFileUrl.ts",
+        "apps/expo/src/components/DownloadFileModal/downloadFileUrl.android.ts",
+        "apps/expo/src/store/fetchAndOpenFile.ts",
+        "server/routes/files.ts",
+        "apps/expo/src/components/DiffWorkspace/file-detail/FileDiffToolbar.tsx"
+      ]
+    },
+    "wf-panel": {
+      "scope": "Workflows beta toggle (Settings > Beta features > Show Workflows, off by default), Workflows icon-rail panel, Project scope with All projects, Runs and Definitions tabs, Definitions checkout, Create a new workflow, row menu Run…/Edit/Delete, ignored-folder and invalid-file notices. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/WorkflowsSettingsSection.tsx",
+        "apps/expo/src/store/uiSlice.ts",
+        "apps/expo/src/components/Sidebar/ActivityBar.tsx",
+        "apps/expo/src/features/workflows/WorkflowsPanel.tsx",
+        "apps/expo/src/features/workflows/WorkflowsView.tsx",
+        "apps/expo/src/features/workflows/WorkflowProjectScope.tsx",
+        "apps/expo/src/features/workflows/WorkflowCheckoutScope.tsx",
+        "apps/expo/src/features/workflows/WorkflowDefinitions.tsx"
+      ]
+    },
+    "wf-generate": {
+      "scope": "Workflow creation wizard (Choose method, Set up, Review), Generate with an agent versus Create manually, default workflow brief and 8,000-character limit, Generation agent choices (Claude Code or Codex; default Claude Code, opus, high, No permission prompts off), Review and confirm, Start generation, generation workspace titles, activity labels, read-only draft preview, Retry generation, Show previous attempt, Workflow agent unavailable and Check for session, Revise with agent. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/features/workflows/WorkflowCreationWizard.tsx",
+        "apps/expo/src/features/workflows/WorkflowCreationWizard.parts.tsx",
+        "apps/expo/src/features/workflows/WorkflowCreationWizard.model.ts",
+        "apps/expo/src/features/workflows/WorkflowGenerationWorkspace.tsx",
+        "apps/expo/src/features/workflows/WorkflowEditor/index.tsx",
+        "apps/expo/src/features/workflows/WorkflowEditor/StepAgentField.tsx",
+        "apps/expo/src/store/workflowsSlice.ts",
+        "lib/types/workflows.ts"
+      ]
+    },
+    "wf-generate-rules": {
+      "scope": "Generation runs in a temporary snapshot of the checkout's committed revision, publishes exactly one validated definition to .firehose/workflows, fails on extra files, commits or missing validation commands, refuses when the checkout or destination changes, and its user-visible failure messages. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/lib/workflows/generation.ts",
+        "server/lib/workflows/generation-checkout.ts",
+        "server/lib/workflows/generation-request.ts",
+        "server/lib/workflows/generation-evidence.ts",
+        "docs/workflows-api.md"
+      ]
+    },
+    "wf-steps": {
+      "scope": "Workflow editor controls (Name this workflow, Add a step, move and delete step, Start with a cleared context, Agent choices, Load their version, save validation messages) and the step catalog labels and descriptions, validation check list, 40-step limit, Integrate step unsupported. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "lib/workflows.ts",
+        "lib/types/workflows.ts",
+        "apps/expo/src/features/workflows/WorkflowEditor/index.tsx",
+        "apps/expo/src/features/workflows/WorkflowEditor/StepCard.tsx",
+        "apps/expo/src/features/workflows/workflowDraft.ts",
+        "docs/workflows-api.md"
+      ]
+    },
+    "wf-run": {
+      "scope": "Run workflow entry points (Definitions menu, editor, session menu, prompt bar tools, GitHub issue) and dialog fields (Workflow, Where it runs, GitHub issue, What should it work on, project default for issues, Start run), one open run per session and per workflow and issue, issue claim comments. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/features/workflows/RunWorkflowModal.tsx",
+        "apps/expo/src/components/SessionItem/sessionActions.tsx",
+        "apps/expo/src/components/PromptBar/ToolsButton.tsx",
+        "apps/expo/src/features/workflows/IssueWorkflowActions.tsx",
+        "server/lib/workflows/launch.ts",
+        "server/lib/workflows/issue-claims.ts",
+        "docs/workflows-api.md"
+      ]
+    },
+    "wf-run-controls": {
+      "scope": "Run and stage status labels, run controls per status (Pause, Continue, Resume, Retry, Skip step, Cancel run), run-to-stage and rerun confirmations, cancel dialog, 10-minute stall rule, timing labels. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "apps/expo/src/features/workflows/workflowLabels.ts",
+        "apps/expo/src/features/workflows/WorkflowRunView/runViewModel.ts",
+        "apps/expo/src/features/workflows/WorkflowRunsSection.tsx",
+        "apps/expo/src/features/workflows/workflowProgressModel.ts",
+        "apps/expo/src/features/workflows/WorkflowRunCancelDialog.tsx",
+        "apps/expo/src/features/workflows/WorkflowRunView/WorkflowRunTimingDetails.tsx",
+        "docs/workflows-api.md"
+      ]
+    },
+    "wf-triggers": {
+      "scope": "Workflow triggers (schedule, GitHub events, webhook) exist only in the server API with no app screen, and are stored per computer. Source inspection; not a live walkthrough.",
+      "revision": "399463fbe1c0b191deb86c79f26a0980033cf695",
+      "verified": "2026-12-08",
+      "paths": [
+        "server/lib/workflows/triggers",
+        "server/routes/workflows.ts",
+        "docs/workflows-api.md"
+      ]
     }
   },
   "runtimeObservations": [

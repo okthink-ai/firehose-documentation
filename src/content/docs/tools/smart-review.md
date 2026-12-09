@@ -1,8 +1,8 @@
 ---
 title: "Use Smart Review"
 description: "Choose review actions, dispatch work to your session, and verify the resulting changes."
-verified: "2026-09-29"
-evidence: ["review", "review-actions", "diff", "context-actions", "review-scope", "layout"]
+verified: "2026-12-08"
+evidence: ["review", "review-actions", "diff", "context-actions", "review-scope", "layout", "fix-review-start", "fix-review-prompts"]
 ---
 
 Get an agent’s assessment of branch changes, choose how to handle each finding, and send those decisions back for action.
@@ -19,14 +19,31 @@ For a configured project, follow its commit policy to record the changes before 
 
 ## 1. Start a review
 
-On the prompt bar above the message box, select **tools**, then **Smart review**, then **run review**. **Smart review** appears only on a branch other than `main` or `master`. In **Areas of Focus**, describe the concerns that matter, then select **Start Review**. Follow progress in the **Smart Review** tab at the top of the session, which says **No active review** until one exists. For the greeting example:
+On the prompt bar above the message box, select **tools**, then **Smart review**, then **run review**. **Smart review** appears only on a branch other than `main` or `master`.
+
+You can also start from the **Smart Review** tab at the top of the session. Before any review exists, the tab explains what Smart Review does and offers **Start a review**. The **Ask me** tab uses the same kind of start screen.
+
+In **Areas of Focus**, describe the concerns that matter, then select **Start Review**. Follow progress in the **Smart Review** tab. For the greeting example:
 
 ```text
 Check blank-name handling and whether the tests cover spaces-only input.
 Look for unintended changes to greetings for nonblank names.
 ```
 
+Saved prompts appear as buttons in **Areas of Focus**. Select one or more to add their focus text to the review. To save what you typed for next time, select **Save as prompt**.
+
 **Expected result:** the review begins analyzing changes; findings may appear as it works. An empty panel alone does not establish a successful review. See [empty and unsuccessful reviews](#if-the-review-is-empty-or-unsuccessful) below.
+
+### Save your team's review prompts
+
+A saved prompt is focus text you can add to any review with one click, such as the checks your team always wants. Prompts are saved on the Firehose server, so everyone who uses that server sees the same list.
+
+1. Open **Settings** (the gear icon at the bottom of the icon rail) and go to the **Agents** section.
+2. Under **Smart Review prompts**, select **Add prompt**.
+3. Enter a name, such as `Accessibility`, and the text the reviewer should look for.
+4. Select **Save**. Look for **Saved**.
+
+**Expected result:** the prompt appears as a button the next time you open **Areas of Focus**. To remove one, select **Remove** beside it, then **Save**. A server where no one has saved a list offers built-in prompts, which you can edit or remove the same way.
 
 ## 2. Evaluate a finding
 
@@ -95,6 +112,6 @@ For a finding about a missing spaces-only test, choose **Fix**, add the strings-
 - **Analyzing branch changes…** means analysis is still in progress. Check the selected session’s Chat for activity or a reported problem.
 - **No … findings** can be a severity filter result. Select **Show all findings** before deciding the review is empty.
 - A failed review can show its error in the empty panel. Keep that error and check the session before starting another review.
-- A completed review with no findings means none were reported. It does not establish that tests passed or every defect was ruled out. Verify the diff and checks anyway.
+- A completed review with no findings shows **No findings** in the **Smart Review** tab, with **Review again**. It means none were reported. It does not establish that tests passed or every defect was ruled out. Verify the diff and checks anyway.
 
 Finish with the [task handoff and cleanup checklist](/guides/finish-a-task/).
