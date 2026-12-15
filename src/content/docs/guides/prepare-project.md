@@ -1,11 +1,13 @@
 ---
 title: "Prepare a project for an agent"
 description: "Check instructions, dependencies, configuration, and existing failures before asking for changes."
-verified: "2026-09-29"
-evidence: ["launch", "project-setup", "terminal", "example", "layout"]
+verified: "2026-12-14"
+evidence: ["launch", "project-setup", "terminal", "example", "layout", "guided-project"]
 ---
 
 Give the agent a workspace where you can reproduce the problem and check its work. Finish this preparation before asking it to implement a change.
+
+If you need a new folder and a first version of your app, [create a project from a description](/guides/create-project/) first.
 
 ## Before you begin
 

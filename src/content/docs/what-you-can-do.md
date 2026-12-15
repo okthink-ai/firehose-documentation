@@ -1,11 +1,15 @@
 ---
 title: "What you can do"
 description: "Choose a practical Firehose workflow for understanding code, making changes, or reviewing work."
-verified: "2026-12-09"
-evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab", "rv-wycd-wf-beta"]
+verified: "2026-12-14"
+evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab", "rv-wycd-wf-beta", "guided-project", "embed-web"]
 ---
 
 Choose a workflow that matches the result you want, then use the linked guide to complete it.
+
+## Start a new app
+
+Have an idea but no files yet? [Describe the app and review its destination](/guides/create-project/) before starting an unattended builder. This option was added after 1.5.0.
 
 ## Understand a project
 
@@ -22,6 +26,8 @@ Try: “Make blank names display Hello, guest! Keep the existing behavior for no
 ## Work in an application
 
 [Prepare the project](/guides/prepare-project/) by checking setup and existing failures. Then [complete a browser task](/guides/project-workflow/) from reproducing a visible problem through inspecting a local commit. Adapt the same sequence to your app's commands and acceptance checks.
+
+On builds with embedded chat, you can also [ask for changes directly from your web page](/guides/embedded-chat/).
 
 ## Clarify a task before starting
 

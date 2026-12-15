@@ -1,8 +1,8 @@
 ---
 title: "Keep Firehose up to date"
 description: "Notice when a new Firehose release is out, read what changed, install it from the terminal, and confirm the version you are running."
-verified: "2026-12-09"
-evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https"]
+verified: "2026-12-14"
+evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions"]
 ---
 
 Install a new Firehose release when one comes out, and check which version your computer runs. You will see where Firehose tells you about an update, read what changed, run the update, and confirm the result.
@@ -116,6 +116,14 @@ This applies only if you use the Firehose Android app; the section does not appe
 1. In the Android app, open **Settings**, then **General**.
 2. Under **Android app updates**, select **Check for updates**, or **Check again** after an earlier check. **Running bundle** shows what the app runs now, and **Server bundle** shows what the server offers.
 3. If an update is offered, select **Download update**, then **Restart now**.
+
+On builds with the newer update banner, you can also update without opening Settings. The banner hides while you type. Dismiss the keyboard to see it again.
+
+| If you see | What happens when you tap it |
+| --- | --- |
+| **Check, download, and restart** | Firehose checks the server for a compatible update, downloads it and restarts the app. |
+| **Restart to update** | The download is ready. Restart the app to use it. |
+| **Download newer APK** | Your installed Android app needs replacing. Download the installer from your Firehose server, then open the file and follow Android’s installation prompts. |
 
 If it says `Local Android updates require HTTPS, Tailscale MagicDNS, or an emulator/USB localhost connection.`, connect to Firehose through [tailnet access](/getting-started/connect/#open-firehose-from-your-other-devices) and try again. If it says the update needs a newer APK, the app itself must be reinstalled before it can take this update.
 

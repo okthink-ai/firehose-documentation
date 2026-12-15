@@ -1,8 +1,8 @@
 ---
 title: "Put your agents to work."
 description: "Start an agent, follow its work, and review the result with practical Firehose guides."
-verified: "2026-12-08"
-evidence: ["launch", "chat", "diff", "questions", "connection", "install", "wf-panel", "wf-generate", "gh-issues-panel"]
+verified: "2026-12-14"
+evidence: ["launch", "chat", "diff", "questions", "connection", "install", "wf-panel", "wf-generate", "gh-issues-panel", "guided-project", "embed-web"]
 tableOfContents: false
 ---
 
@@ -10,7 +10,7 @@ Give a coding agent a task. Follow the conversation, answer its questions, and r
 
 [Install Firehose →](/getting-started/install/)
 
-**What you need:** a Mac or Linux computer, a Firehose subscription, and an agent tool such as Claude Code or Codex. The install and activation guides describe Firehose 1.2.0; the other guides were checked against Firehose 1.0.1.
+**What you need:** a Mac or Linux computer, a Firehose subscription, and an agent tool such as Claude Code or Codex.
 
 ## Find your next step
 
@@ -20,6 +20,10 @@ Give a coding agent a task. Follow the conversation, answer its questions, and r
   Choose a workspace, send a useful request, and check the answer.
 - **[Review the result](/tools/diff/)**
   Read the changed lines and decide what needs another pass.
+
+## Try features added after 1.5.0
+
+If your build includes these features, [create a project from a description](/guides/create-project/) or [put an agent conversation beside your web app](/guides/embedded-chat/).
 
 ## Know where the work happens
 

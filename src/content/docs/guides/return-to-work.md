@@ -1,11 +1,13 @@
 ---
 title: "Leave and return to work"
 description: "Record a useful stopping point and distinguish reconnecting, restoring an agent, and finding retained files."
-verified: "2026-12-08"
-evidence: ["connection", "session-signals", "closing", "persistence", "terminal", "layout", "fix-paused-sessions"]
+verified: "2026-12-14"
+evidence: ["connection", "session-signals", "closing", "persistence", "terminal", "layout", "fix-paused-sessions", "workspace-restore"]
 ---
 
 Leave a clear stopping point and check the actual state when you return. Your browser connection, agent process, conversation, and repository files have separate lifetimes.
+
+When reconnecting, you may see saved session names while Firehose checks the server. Open the intended conversation and check whether your last message arrived before sending it again. When switching sessions, you can also [return to the file you were reviewing](/tools/diff/#switch-tasks-without-losing-your-place).
 
 ## Before leaving
 

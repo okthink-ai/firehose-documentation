@@ -1,8 +1,8 @@
 ---
 title: "Find the right tool"
 description: "Choose a Firehose control by the result you want, from starting a session to reviewing changes."
-verified: "2026-12-09"
-evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-team-chat-panel", "auto-agent-skill-settings", "rv-tools-wf-beta"]
+verified: "2026-12-14"
+evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-team-chat-panel", "auto-agent-skill-settings", "rv-tools-wf-beta", "guided-project", "embed-web"]
 ---
 
 Find the control you need for your next step. Firehose’s controls organize the work; the commands your agent can run also depend on its provider and permissions.
@@ -13,11 +13,15 @@ Find the control you need for your next step. Firehose’s controls organize the
 
 Have a configured provider and a project ready. [Start your first session](/getting-started/first-session/) or [choose a workspace](/guides/workspaces/) for a separate task.
 
+If you have an idea for a new app, [start with a description](/guides/create-project/) and check the destination before the builder starts.
+
 ## Chat: give direction
 
 **You provide:** a task, a follow-up, or an answer. **You get:** the agent’s response and activity.
 
 Check the selected project and branch before sending. [Use Chat](/tools/chat/) to follow the work and understand delivery notices.
+
+You can also [bring Chat into your local web page](/guides/embedded-chat/) to request changes while trying the app.
 
 ## Questions: clarify a decision
 

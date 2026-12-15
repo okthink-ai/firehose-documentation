@@ -1,8 +1,8 @@
 ---
 title: "Chat and follow-ups"
 description: "Send useful requests, follow an agent\u2019s work, and decide when to send another message."
-verified: "2026-12-09"
-evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier"]
+verified: "2026-12-14"
+evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity"]
 ---
 
 Give your agent a clear task, follow its response, and keep the conversation moving when more information is needed.
@@ -31,6 +31,14 @@ The conversation shows responses and tool activity as the agent works. Read the 
 A session that stops showing activity may have finished its turn or need help. Read the response to tell which. A turn ending does not mean every part of your task succeeded.
 
 To read earlier parts of a long conversation, scroll up. Earlier messages load automatically as you near the top; you can also select **Load earlier messages**. The button may include a count, such as **Load 50 earlier messages** or **Load earlier messages (35 more)**. Tables that the agent writes in Markdown appear as tables.
+
+### What’s inside Work?
+
+On builds after 1.5.0, Codex replies and progress messages stay in the conversation. Expand **Work** to see commands and searches. A **Failed** label on one command can mean the agent tried something and recovered. Read the next message to see whether you need to act.
+
+In a long Claude Code conversation, select **Latest prompt** when it appears to jump back to your request. If Firehose can’t find it in recent history, select **Load earlier messages**.
+
+If you’re testing a web app, you can [open this conversation inside your local page](/guides/embedded-chat/).
 
 ## Read the session signals
 

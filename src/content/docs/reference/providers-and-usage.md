@@ -1,8 +1,8 @@
 ---
 title: "Choose a provider and check usage"
 description: "Get a provider ready on the server, understand each provider’s launch controls, and distinguish usage indicators from billing."
-verified: "2026-12-09"
-evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout", "rv-providers-pi-error"]
+verified: "2026-12-14"
+evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout", "rv-providers-pi-error", "model-audio"]
 ---
 
 Choose an agent provider that can do your task, get it ready on the server, and find where to check availability and usage.
@@ -62,13 +62,19 @@ The saved key applies to the next Grok session. If the key’s status reads **Se
 | **OpenCode** | **OpenCode default**, plus models OpenCode lists for this project | None; OpenCode asks before tool actions |
 | **Pi Agent** | **Gemma 4 E2B** or **Gemma 4B** | **Full Auto** |
 
-For Codex, Antigravity, and Grok Build, you can also change reasoning effort during a session from the **Effort** control near the message box. Kiro’s model and effort apply only when the session starts.
+For Antigravity and Grok Build, you can also change reasoning effort during a session from the **Effort** control near the message box. Kiro’s model and effort apply only when the session starts.
 
 OpenCode finds models for each project, because a project can add its own providers. While they load, the panel shows **Loading OpenCode models**. Select **Refresh** after changing OpenCode’s configuration. If loading fails, the panel says **Could not load OpenCode models**, offers **Retry**, and still lets you start with **OpenCode default**. If you change the project or workspace, the selection returns to **OpenCode default**.
 
 See [Choose agent permissions](/reference/agent-permissions/) for what each permission control does.
 
 Attachment handling also differs: an agent may receive native content or a staged file reference. Confirm it can use the material rather than assuming every provider accepts every format. These guides don’t establish a quality or speed ranking among models; compare a small representative task using your own acceptance checks.
+
+## Choose a Codex model for your next message
+
+Select the model name near the message box. In **Model and effort**, pick the model and choose **Model default** to use its usual effort, or choose an available level yourself. Check any replacement shown for a retired model before selecting **Confirm**. The choice applies to your next turn.
+
+If your installation offers only **Effort**, use that control to change effort. To try another model, start a session with it. For [MP3 attachments](/tools/attachments/#send-an-mp3-to-codex), check audio support for the model that will receive your message.
 
 ## Read usage without guessing a bill
 

@@ -1,11 +1,13 @@
 ---
 title: "Ask clarifying questions"
 description: "Choose an interview depth, answer decisions, and send the answers to the session that should continue."
-verified: "2026-12-08"
-evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model"]
+verified: "2026-12-14"
+evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model", "conversation-activity"]
 ---
 
 Use a questionnaire when a task needs decisions before implementation. Your answers become a message that tells the selected agent to continue the requested work.
+
+**Did Claude Code ask you a question in Chat?** Answer it there. If a final review appears, check your choices and select **Submit answers** to send them or **Cancel** to stop. For a question written as an ordinary message, type your reply in Chat. Follow the steps below when you want to start an interview yourself.
 
 ## Before you begin
 

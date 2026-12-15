@@ -1,8 +1,8 @@
 ---
 title: "Get unstuck"
 description: "Follow concrete checks for activation, connection, project creation, startup, message delivery, disk space, and missing changes."
-verified: "2026-12-09"
-evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder"]
+verified: "2026-12-14"
+evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder", "guided-project", "model-audio"]
 ---
 
 Find the symptom you recognize and work through its checks in order. Keep the exact error text so you can report what failed.
@@ -57,6 +57,8 @@ Return to [Connect to Firehose](/getting-started/connect/) once the check passes
 If refresh reports an error, record it and check the server connection. If you need a new repository, use [New git project](/getting-started/first-session/#1-prepare-a-practice-project).
 
 ## Creating a project fails
+
+If you used **Create new project from a description** and the folder already exists, check for **Retry builder** before creating another copy. See [If the builder doesn’t start](/guides/create-project/#if-the-builder-doesnt-start).
 
 If the error says the name already exists, select that existing project or choose a different name. Firehose does not overwrite an existing directory through Create.
 
@@ -114,6 +116,10 @@ Suppose you sent “Run the greeting tests,” then saw **Delivery could not be 
 2. For a Claude session, select **Open Claude Code** when offered. If the request remains unsent in its input box, complete or correct that existing input there; do not also send a second copy from Firehose.
 3. If the message is absent and you can establish it was not sent, resend it once. If you cannot determine the outcome, ask the operator to inspect it, including the notice text and task name.
 4. Check the actual test output after delivery. A disappeared notice alone is not evidence that tests ran.
+
+## Codex didn't hear my MP3
+
+A successful upload puts the file in the workspace. To hear it directly, the model handling your message must accept audio. If Firehose couldn’t verify support or Codex rejected the audio, check the notice on your message. Update Codex if prompted, or [choose a model that supports audio](/reference/providers-and-usage/#choose-a-codex-model-for-your-next-message). Attach the MP3 again and send a new message. Changing the model won’t resend earlier files.
 
 ## The agent looks inactive
 

@@ -1,8 +1,8 @@
 ---
 title: "Give an agent a file or screenshot"
 description: "Attach relevant evidence, confirm upload and delivery, and understand the copy stored in the project."
-verified: "2026-09-29"
-evidence: ["attachments", "chat", "closing", "layout"]
+verified: "2026-12-14"
+evidence: ["attachments", "chat", "closing", "layout", "model-audio"]
 ---
 
 Add a screenshot or file to a request so the agent can use concrete evidence when investigating a task.
@@ -30,6 +30,12 @@ Treat the screenshot as evidence of the visible result, not proof of its cause.
 ```
 
 **Expected result:** the attachment uploads and the message reaches the selected session. Read the response to confirm the agent could use it. Provider handling varies: some accept native image/text input, while others receive a reference to the staged file. An uploaded preview alone does not establish that the agent understood the contents.
+
+## Send an MP3 to Codex
+
+On builds with audio support, choose an [audio-capable model](/reference/providers-and-usage/#choose-a-codex-model-for-your-next-message) before sending. Attach a nonempty MP3 of 50 MB or less. For a quick test, record a short phrase and ask “What words do you hear in this clip?”
+
+Check the note beside your message. If Firehose says the MP3 was left in the workspace, the model received a file reference. [Check audio support and try again](/troubleshooting/common-problems/#codex-didnt-hear-my-mp3).
 
 ## Understand the staging notice
 

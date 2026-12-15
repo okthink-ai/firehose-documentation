@@ -54,3 +54,6 @@ Website URLs follow the source path without `.md`; `index.md` is the home page.
 | [Read and annotate files](../src/content/docs/tools/files.md) | Open files in the File viewer, annotate text (including beta sentence annotation mode), send annotations to the agent, and save files that cannot be previewed. |
 | [Automate work with Workflows](../src/content/docs/guides/workflows.md) | Chain agent steps into one run, create or edit workflows, start runs, and follow or control them. |
 | [Generate a workflow for your project](../src/content/docs/guides/generate-a-workflow.md) | Have an agent draft a workflow from your repository, then review, revise, and share it. |
+| [Create a project from a description](../src/content/docs/guides/create-project.md) | Describe a small app, check where its files will go, and start an agent to build it. |
+| [Add Firehose chat to a web page](../src/content/docs/guides/embedded-chat.md) | Open an existing agent conversation beside your local web app, send a test message, and request a change to a specific element. |
+| [Add Firehose chat to a React Native app](../src/content/docs/guides/embedded-chat-native.md) | Connect a private development screen to an existing Firehose session and check that messages reach the right agent. |
