@@ -43,6 +43,17 @@ Pages for every gap in that analysis were drafted on December 8, 2026 from sourc
 | Next | Report product issues found while writing | Product maintainer | Each is filed or confirmed as intended: `firehose shutdown` fails when typed; `firehose public on` mentions a nonexistent `firehose logs`; the Scripts palette has no visible entry point; Team Chat loads the oldest 100 messages; the Android update message names a developer command; the Firehose Agent skill assumes `https://localhost:4801`; Pi's **Full Auto** checkbox changes nothing; Team Chat sign-in still mentions presence; workflow triggers have no app screen; in Smart Review, Ctrl/Cmd+F with the findings list focused may also mark the selected finding **Fix** (the key handler does not check for modifiers; source reading only, not reproduced) |
 | Next | Confirm two behaviors the source review could not settle | Product maintainer | What the generation workspace shows after a workflow is saved matches [Generate a workflow](../src/content/docs/guides/generate-a-workflow.md); what a Claude Code session shows when its folder was deleted is recorded in [Common problems](../src/content/docs/troubleshooting/common-problems.md) |
 
+## Finish the October walkthroughs
+
+The 1.5.0 guides now cover [Workflows](../src/content/docs/guides/workflows.md), [automation](../src/content/docs/guides/automate-firehose.md), [file annotations](../src/content/docs/tools/files.md) and [Team Chat](../src/content/docs/tools/team-chat.md). Use the current labels when completing these tasks from the 1.3.0 plan.
+
+| Walkthrough | Acceptance check |
+| --- | --- |
+| Coordinate two issues | Use two reader-selected issues in a practice repository. Check for overlap, assign separate workspaces and show how to recover when one agent needs input. Include a working API example with the access requirements and expected results. |
+| Share a workflow | Have a second checkout load a saved definition, run it with two different providers and resume after a failed step. Document prerequisites for automatic triggers separately. |
+| Review writing | Start with a short article, annotate a sentence and verify the revised passage in Diff. |
+| Return after a computer restart | Record the project and an unfinished task. Restart the test computer, reconnect, and verify which messages and files remain before sending another request. |
+
 ## Follow up on the critique
 
 The [project workflow implementation](workflow-implementation.md) covers the latest critique and defines the remaining tool, persistence, account, and reader checks.
