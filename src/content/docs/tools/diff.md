@@ -1,8 +1,8 @@
 ---
 title: "Review changes with Diff"
 description: "Choose the right comparison, inspect changed lines, and decide what to fix next."
-verified: "2026-09-29"
-evidence: ["diff", "diff-comparisons", "git-refresh", "layout"]
+verified: "2026-12-16"
+evidence: ["diff", "diff-comparisons", "git-refresh", "layout", "workspace-restore"]
 ---
 
 Inspect the changes in your session’s repository before accepting an agent’s result. Start by choosing the question you want the diff to answer.
@@ -47,6 +47,10 @@ Select a file to inspect added and removed lines. Read them alongside the origin
 **Expected result:** you can identify the specific behavior changed, such as choosing `guest` when the trimmed name is blank.
 
 Images, binary files, and files exceeding display limits may have a different preview or a limitation message. A missing text preview does not mean the file is unchanged.
+
+### Switch tasks without losing your place
+
+On builds after Firehose 1.5.0, each session remembers its open Diff file, view, and reading position when you switch sessions. Return to the original session to pick up where you left off. Closing the file clears that selection. If the file has disappeared, Firehose takes you back to **Changes**.
 
 ## 3. Check commits and working edits separately
 

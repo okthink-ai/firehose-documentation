@@ -1,8 +1,8 @@
 ---
 title: "Use Firehose on mobile web"
 description: "Connect from your phone, read an agent\u2019s progress, and answer in the correct session."
-verified: "2026-09-29"
-evidence: ["tailnet-access", "tailscale-setup", "connection", "mobile", "chat", "git-refresh", "file-access", "layout"]
+verified: "2026-12-16"
+evidence: ["tailnet-access", "tailscale-setup", "connection", "mobile", "chat", "git-refresh", "file-access", "layout", "session-search-phone"]
 ---
 
 Check an agent’s progress and respond from your phone while its work stays on your Firehose server.
@@ -20,6 +20,8 @@ You can also open agents.okthink.ai, enter the full `.ts.net` name in **Server a
 Use the session list, the first screen on a phone, to open the task you want to follow. To go back to the list, select the back arrow in the session header. Check the project and branch in the session header before sending anything.
 
 Read the latest response and visible activity. The workspace tabs can scroll on a narrow screen, so move along the tab row to find views such as **Diff** and **Ask me**.
+
+On builds after Firehose 1.5.0, tap **Search sessions...** on the session list to open full-screen Quick Open with the keyboard ready, then type part of a session or project name. Tap a result to open it, or tap **Back** to return to your place in the list. When several worktree entries share a project icon, check the branch name before sending.
 
 ## Find a control on a narrow screen
 

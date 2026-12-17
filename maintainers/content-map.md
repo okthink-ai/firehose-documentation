@@ -41,6 +41,7 @@ Website URLs follow the source path without `.md`; `index.md` is the home page.
 | [What you can do](../src/content/docs/what-you-can-do.md) | Choose a practical Firehose workflow for understanding code, making changes, or reviewing work. |
 | [Let agents and scripts operate Firehose](../src/content/docs/guides/automate-firehose.md) | Install the Firehose Agent skill for Claude Code or Codex, ask an agent to operate Firehose, understand API access, and start and check workflow runs with curl. |
 | [Team Chat](../src/content/docs/tools/team-chat.md) | Open Team Chat, sign in with an email code, send messages, and understand who can read them and the feature's limits. |
+| [Team Throughput](../src/content/docs/tools/team-throughput.md) | Choose an organization, interpret weekly counts and trace individual events by repository. |
 | [Work from GitHub issues](../src/content/docs/guides/github-issues.md) | Browse, filter, close, and reopen issues in the Issues panel; refine an issue with an agent; start a fix session; report a problem with Fix my problem or Investigate; GitHub CLI prerequisites. |
 | [Map a branch's changes with X-Ray](../src/content/docs/tools/xray.md) | Read the X-Ray branch board: comparisons, markers, inspector, review path, and deciding follow-up work. |
 | [Look back through a conversation with Timeline](../src/content/docs/tools/timeline.md) | Scan sent messages with reply previews and jump back to them in Chat. |
@@ -54,3 +55,6 @@ Website URLs follow the source path without `.md`; `index.md` is the home page.
 | [Read and annotate files](../src/content/docs/tools/files.md) | Open files in the File viewer, annotate text (including beta sentence annotation mode), send annotations to the agent, and save files that cannot be previewed. |
 | [Automate work with Workflows](../src/content/docs/guides/workflows.md) | Chain agent steps into one run, create or edit workflows, start runs, and follow or control them. |
 | [Generate a workflow for your project](../src/content/docs/guides/generate-a-workflow.md) | Have an agent draft a workflow from your repository, then review, revise, and share it. |
+| [Create a project from a description](../src/content/docs/guides/create-project.md) | Describe a small app, check where its files will go, and start an agent to build it. |
+| [Add Firehose chat to a web page](../src/content/docs/guides/embedded-chat.md) | Open an existing agent conversation beside your local web app, send a test message, and request a change to a specific element. |
+| [Add Firehose chat to a React Native app](../src/content/docs/guides/embedded-chat-native.md) | Connect a private development screen to an existing Firehose session and check that messages reach the right agent. |

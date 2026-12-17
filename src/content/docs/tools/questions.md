@@ -1,13 +1,31 @@
 ---
 title: "Ask clarifying questions"
 description: "Choose an interview depth, answer decisions, and send the answers to the session that should continue."
-verified: "2026-12-08"
-evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model"]
+verified: "2026-12-16"
+evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model", "conversation-activity", "codex-cards"]
 ---
 
-Use a questionnaire when a task needs decisions before implementation. Your answers become a message that tells the selected agent to continue the requested work.
+Answer a question directly in Chat when the agent asks. To gather several decisions before implementation, [start your own questionnaire](#before-you-begin).
+
+## Answer a Codex question in Chat
+
+On builds after Firehose 1.5.0, an interactive Codex session started from Firehose (via **New session**, **New worktree**, **Create session to fix**, or switching an existing chat to Codex) can show a question card when the connected Codex runtime supports it. For example, Codex might ask what a greeting should say when the name is blank.
+
+1. Choose one option for each question. When **Type your answer...** appears, you can enter your own response instead.
+2. Check every question. **Submit** stays disabled until every question has a nonempty answer.
+3. Select **Submit** once (it changes to **Submitting...**) to return your answers to the current turn.
+
+If submission fails (**Failed to submit requested input**), the card stays open so you can check your connection and select **Submit** again.
+
+Codex can still ask questions in an ordinary chat message—if it does, reply in the message box as usual. Automated/API-started sessions and older Codex sessions stay on plain text replies; start a new interactive session on a compatible build to use question cards.
+
+## Answer a Claude Code question in Chat
+
+When Claude Code shows its **Review your answers** card after a questionnaire, review your choices and select **Submit answers** to send them or **Cancel** to stop. (Builds after Firehose 1.5.0 recognize this review card with or without Claude Code’s “Ready to submit your answers?” line.) For a question written as an ordinary message, type your reply in Chat.
 
 ## Before you begin
+
+Use the following steps to start your own interview. Your answers become a message that tells the selected agent to continue the requested work.
 
 Open the intended session and confirm its project and branch. Use a session where chat input is available. If you can only read old history or the session cannot accept input, start a new session in the intended workspace before requesting questions.
 

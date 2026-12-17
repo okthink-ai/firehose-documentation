@@ -1,8 +1,8 @@
 ---
 title: "Coordinate several sessions"
 description: "Separate tasks, track which session needs attention, and review each result without mixing work."
-verified: "2026-09-29"
-evidence: ["launch", "chat", "session-signals", "questions", "project-setup", "layout"]
+verified: "2026-12-16"
+evidence: ["launch", "chat", "session-signals", "questions", "project-setup", "layout", "team-chat-mobile"]
 ---
 
 Run independent tasks in clearly identified workspaces and keep responsibility for each result visible.
@@ -38,4 +38,4 @@ If edits collide, pause the affected work, compare the files with the recorded s
 
 Inspect each workspace's diff and checks separately. Record the commit and remaining concerns for each task. Ask the project maintainer which order to integrate them, then rerun relevant checks after integration. Passing independently does not establish that the combined result works.
 
-This procedure uses ordinary sessions and worktrees. Dedicated coordination tools such as Team Chat still need a verified user walkthrough before these guides can explain their complete behavior.
+If you have [Team Chat](/tools/team-chat/) access, send a short message there to coordinate timing. For example, ask teammates to hold merges while you check the combined changes. Everyone with channel access can read your message.

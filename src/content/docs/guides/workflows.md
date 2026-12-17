@@ -1,8 +1,8 @@
 ---
 title: "Automate work with Workflows"
 description: "Chain agent steps such as review, fix, check, and commit into one run that Firehose drives for you, and follow or control each run."
-verified: "2026-12-09"
-evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run"]
+verified: "2026-12-16"
+evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run", "merged-workflow"]
 ---
 
 Use a workflow when you repeat the same sequence of agent work on every change. Examples: "review the branch, fix the findings, run the tests, commit", or "investigate this issue, implement a fix, open a pull request". A workflow is an ordered list of steps. When you run it, Firehose sends each step to an agent, waits for that step to finish, and moves on. You follow the run and step in only when it needs you.
@@ -122,6 +122,7 @@ Open a run from **Runs** to see each stage, its status, and timing such as **Ela
 | **Paused** | You paused it. | **Resume**, **Skip step**, **Cancel run** |
 | **Needs you** | A stage failed or stalled. The run says why. | **Retry** (or **Hand over to server** for a run started by an earlier Firehose version), **Skip step**, **Cancel run** |
 | **Completed** or **Cancelled** | The run has ended. | None |
+| **Merged** | Added after Firehose 1.5.0. Firehose matched a merged pull request to the exact revision this run worked on. | Select **Merged via #…** to inspect the pull request. |
 
 A stage shows **Not started**, **Running**, **Waiting**, **Done**, **Skipped**, or **Needs you**.
 

@@ -1,8 +1,8 @@
 ---
 title: "Find your way around Firehose"
 description: "Learn where the sidebar, New session, Settings, workspace tabs, prompt bar, and message box are, on desktop and on a phone."
-verified: "2026-12-08"
-evidence: ["layout", "fix-paused-sessions", "fix-mobile-switcher", "fix-welcome", "fix-feedback", "fix-host-monitor", "fix-settings-connection", "fix-chat-stop"]
+verified: "2026-12-16"
+evidence: ["layout", "fix-paused-sessions", "fix-mobile-switcher", "fix-welcome", "fix-feedback", "fix-host-monitor", "fix-settings-connection", "fix-chat-stop", "guided-project"]
 ---
 
 Learn where Firehose keeps its controls, so you can follow any guide on this site. Every guide names a control and where it is; this page shows how those places fit together.
@@ -43,7 +43,7 @@ Select **New session**, the **+** button at the top right of the **Sessions** si
 
 The **New agent session** dialog walks through three steps:
 
-1. **Pick a project.** Choose a project, then select **Next: Choose a workspace**. To create a project, select **New git project** below the list.
+1. **Pick a project.** Choose a project, then select **Next: Choose a workspace**. For an empty project, select **New git project** below the list. On builds after 1.5.0, **Create new project from a description** appears at the top of the list so you can [have an unattended agent build the first version](/guides/create-project/).
 2. **Choose a workspace.** Choose **Current checkout**, **New worktree**, or **Existing branch**. See [Choose a workspace](/guides/workspaces/).
 3. **Choose an agent.** Choose a provider and model, check permissions, and select **Start session**.
 

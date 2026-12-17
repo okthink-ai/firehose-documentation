@@ -1,11 +1,15 @@
 ---
 title: "What you can do"
 description: "Choose a practical Firehose workflow for understanding code, making changes, or reviewing work."
-verified: "2026-12-09"
-evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab", "rv-wycd-wf-beta"]
+verified: "2026-12-16"
+evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab", "rv-wycd-wf-beta", "guided-project", "embed-web", "throughput-beta"]
 ---
 
 Choose a workflow that matches the result you want, then use the linked guide to complete it.
+
+## Start a new app
+
+Have an idea but no files yet? [Describe the app and review its destination](/guides/create-project/) before starting an unattended builder. This option was added after Firehose 1.5.0 and requires a configured project directory and an unattended-capable provider.
 
 ## Understand a project
 
@@ -23,6 +27,8 @@ Try: “Make blank names display Hello, guest! Keep the existing behavior for no
 
 [Prepare the project](/guides/prepare-project/) by checking setup and existing failures. Then [complete a browser task](/guides/project-workflow/) from reproducing a visible problem through inspecting a local commit. Adapt the same sequence to your app's commands and acceptance checks.
 
+On builds after Firehose 1.5.0 with embedded chat, you can also [ask for changes directly from your local web page](/guides/embedded-chat/).
+
 ## Clarify a task before starting
 
 Select **tools** on the prompt bar above the message box, then **Ask me questions**, to have an agent inspect the project and prepare a questionnaire. Answer it in the **Ask me** tab at the top of the session, then send the answers to the session that should do the work. See [clarifying questions](/tools/questions/).
@@ -38,6 +44,8 @@ Use the **Diff** tab at the top of a session to inspect changed files and commit
 ## Fix a reported problem
 
 Open the **GitHub Issues** panel to read, refine, or close issues, or start a session to fix one. To go from a plain problem description to a filed issue and a fix, use **Fix my problem**. See [Work from GitHub issues](/guides/github-issues/).
+
+Own a GitHub organization? On builds after Firehose 1.5.0, turn on **Settings** → **Beta features** → **Show Team Throughput** to use the [Team Throughput beta](/tools/team-throughput/) and track weekly issue, review, and merge counts across its repositories.
 
 ## Repeat the same steps on every change
 

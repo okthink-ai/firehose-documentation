@@ -1,8 +1,8 @@
 ---
 title: "Projects, agents, and settings"
 description: "Find each Settings section, from project directories and server connection to API keys, beta features, and debugging tools."
-verified: "2026-12-09"
-evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch", "rv-settings-connection-voice"]
+verified: "2026-12-16"
+evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch", "rv-settings-connection-voice", "feedback-account", "throughput-beta"]
 ---
 
 Use this page to find a setting, see what it changes, and decide whether you need it. Most everyday work doesn’t require changing anything here.
@@ -19,7 +19,7 @@ The sections, in order, are **General**, **Account**, **Connection**, **Agents**
 
 Some settings belong to this device only, such as the workspace layout and every beta switch. Others are stored on the Firehose server and apply to everyone who uses it, such as project directories, API keys, and Smart Review prompts.
 
-If you reach Firehose through the server’s public address rather than on the computer itself or over your tailnet, Settings shows only **Workspace layout**, **Team Chat**, **License**, and **Server connection**. The other settings administer the computer running Firehose, so they’re available only from that computer or your tailnet.
+If you reach Firehose through the server’s public address rather than on the computer itself or over your tailnet, Settings shows only **Workspace layout**, **Account** (labeled **Team Chat** in Firehose 1.5.0), **License**, and **Server connection**. The other settings administer the computer running Firehose, so they’re available only from that computer or your tailnet.
 
 ## General
 
@@ -43,15 +43,21 @@ If a project is missing, check its location on the server and the configured par
 
 ### Android app updates
 
-This group appears only in the Android app. It shows the **Running bundle** and, when the server has one, the **Server bundle**. Select **Check for updates** to ask the connected server for a compatible app update. When one is found, select **Download update**. See [Update Firehose](/guides/update/) for the full procedure.
+This group appears only in the Android app. It shows the **Running bundle** and, when the server has one, the **Server bundle**. Select **Check for updates** to ask the connected server for a compatible app update. When one is found, select **Download update** (or, on builds after 1.5.0 when a newer native app is needed, **Download newer APK**). See [Keep Firehose up to date](/guides/update/#update-the-android-app) for the full procedure.
 
 ## Account
 
-Team Chat sign-in and this server’s license.
+Use this section to sign in to your Firehose account and check the server’s license.
 
-### Team Chat
+### Account
 
-Sign in with your account email to use [Team Chat](/tools/team-chat/) and see who else is present. Enter your email, then the code Firehose sends you. When you’re signed in, this group shows your name and email and a **Sign out** button.
+On builds after Firehose 1.5.0, this group accepts the email address you used to activate Firehose so any customer can [send feedback](/feedback/#send-feedback-about-firehose). (In Firehose 1.5.0, this group is labeled **Team Chat** and accepts only addresses with Team Chat access.)
+
+1. Enter your Firehose email address in **Email address** and select **Send code**.
+2. Enter the six-digit code from your email in **Verification code** and select **Verify code**.
+3. Confirm your signed-in address under **Account**. To switch accounts, select **Sign out**.
+
+[Team Chat](/tools/team-chat/) requires separate access; if your account has it, Team Chat opens automatically once you sign in here.
 
 ### License
 
@@ -158,6 +164,7 @@ Features that are still being built. They may change or go away. Every switch he
 | Group | Switch | What it does |
 | --- | --- | --- |
 | **Workflows** | **Show Workflows** | Shows the Workflows panel, and **Run workflow** in session menus and on GitHub issues. Runs already started keep going while it’s off. See [Workflows](/guides/workflows/). |
+| **Team Throughput** | **Show Team Throughput** | Added after Firehose 1.5.0. Shows [weekly GitHub activity](/tools/team-throughput/) for organizations owned by the GitHub account on the Firehose computer. |
 | **Sentence annotation** | **Keyboard and touch annotation mode** | Adds an **Annotate** control to Markdown files so you can select sentences with the keyboard or by touch. |
 | **Live voice** | **Voice companion** | Adds a **Talk** button to the selected session. Available in the web app and on Android. See [Voice](/tools/voice/). |
 | **iOS Simulator** | **Show Simulator tab** | Shows the **Simulator** tab in worktree conversations on the web. See [Simulator](/tools/simulator/). |

@@ -1,8 +1,8 @@
 ---
 title: "Work from GitHub issues"
 description: "Browse, refine, close, and fix a project's GitHub issues, or turn a problem report into an issue and a fix."
-verified: "2026-12-09"
-evidence: ["gh-github-access", "gh-issues-panel", "gh-issue-refinement", "gh-issue-sessions", "gh-fix-my-problem", "gh-investigate", "rv-ghissues-filing"]
+verified: "2026-12-16"
+evidence: ["gh-github-access", "gh-issues-panel", "gh-issue-refinement", "gh-issue-sessions", "gh-fix-my-problem", "gh-investigate", "rv-ghissues-filing", "merged-workflow"]
 ---
 
 Read a project's GitHub issues inside Firehose, ask an agent to sharpen one, and start work on it. You can also describe a problem in plain words and let Firehose investigate it, file an issue, and hand the fix to an agent.
@@ -137,6 +137,8 @@ You need Codex available on the server, and a session in a Git repository.
 
 - For a filed issue, select **Open #** followed by the issue number, and confirm the issue on GitHub describes the problem you reported. Firehose posted it without asking you first, so edit or close it on GitHub if it is wrong.
 - For a fix, open the implementer's session or the pull request and review the changes with [Diff](/tools/diff/) or [Smart Review](/tools/smart-review/). Run the project's checks before you merge.
+
+On builds after Firehose 1.5.0, if you started the work with a workflow, open **Runs**: when **Merged via #…** appears, follow the link to inspect the merged pull request. Check your release or deployment separately to confirm whether users have those changes yet.
 
 ## If something goes wrong
 

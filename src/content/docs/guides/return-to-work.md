@@ -1,11 +1,13 @@
 ---
 title: "Leave and return to work"
 description: "Record a useful stopping point and distinguish reconnecting, restoring an agent, and finding retained files."
-verified: "2026-12-08"
-evidence: ["connection", "session-signals", "closing", "persistence", "terminal", "layout", "fix-paused-sessions"]
+verified: "2026-12-16"
+evidence: ["connection", "session-signals", "closing", "persistence", "terminal", "layout", "fix-paused-sessions", "workspace-restore", "restart-recovery"]
 ---
 
 Leave a clear stopping point and check the actual state when you return. Your browser connection, agent process, conversation, and repository files have separate lifetimes.
+
+On builds after Firehose 1.5.0, when reconnecting you may see saved session names briefly while Firehose refreshes live status from the server. Open the intended conversation and check whether your last message arrived before sending it again. When switching sessions, you can also [return to the file you were reviewing](/tools/diff/#switch-tasks-without-losing-your-place).
 
 ## Before leaving
 
@@ -22,7 +24,7 @@ Keep the server awake and connected if you expect agents to work while you are a
 | Session closed with worktree retained | Use the recorded path and branch to [find retained work](/guides/finish-a-task/#find-retained-work-later) |
 | Terminal disconnected | Check whether that terminal and command still exist; detached terminals can be cleaned up |
 
-Firehose has restoration paths for managed sessions using saved session information and history. That does not establish that every provider, in-flight command, or restart will resume identically. Full restart outcomes still need release walkthroughs; check the visible state rather than treating restored history as proof that the agent is running.
+After a reboot, Firehose tries to restore managed sessions from saved history (on builds after 1.5.0, it verifies process identity before reusing a recorded process ID and keeps sessions visible for retry if restoration fails). If the session list looks empty, confirm you’re connected to the right server and let it finish reconnecting. Check for a [paused session](#return-to-a-paused-session) before starting a replacement. Once the conversation opens, inspect the latest reply and repository files before repeating any command—restored messages alone don’t establish whether an earlier command finished.
 
 ## Return to a paused session
 

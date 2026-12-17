@@ -1,13 +1,13 @@
 ---
 title: "Keep Firehose up to date"
 description: "Notice when a new Firehose release is out, read what changed, install it from the terminal, and confirm the version you are running."
-verified: "2026-12-09"
-evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https"]
+verified: "2026-12-16"
+evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions", "mobile-status"]
 ---
 
 Install a new Firehose release when one comes out, and check which version your computer runs. You will see where Firehose tells you about an update, read what changed, run the update, and confirm the result.
 
-This page describes Firehose 1.5.0.
+These steps cover Firehose 1.5.0. The newer [Android update banner](#update-the-android-app) and [Android interface checks](#check-the-android-interface-after-an-update) cover builds added after 1.5.0.
 
 ## Before you begin
 
@@ -117,7 +117,24 @@ This applies only if you use the Firehose Android app; the section does not appe
 2. Under **Android app updates**, select **Check for updates**, or **Check again** after an earlier check. **Running bundle** shows what the app runs now, and **Server bundle** shows what the server offers.
 3. If an update is offered, select **Download update**, then **Restart now**.
 
-If it says `Local Android updates require HTTPS, Tailscale MagicDNS, or an emulator/USB localhost connection.`, connect to Firehose through [tailnet access](/getting-started/connect/#open-firehose-from-your-other-devices) and try again. If it says the update needs a newer APK, the app itself must be reinstalled before it can take this update.
+On builds after Firehose 1.5.0 with the newer update banner, you can also update without opening Settings. The banner hides while you type; dismiss the keyboard to see it again.
+
+| If you see | What happens when you tap it |
+| --- | --- |
+| **Check, download, and restart** | Firehose checks the server for a compatible update, downloads it, and restarts the app. |
+| **Restart to update** | The download is ready; restarts the app to apply it. |
+| **Download newer APK** | Your installed Android app needs replacing. Downloads the installer from your Firehose server; open the file and follow Android’s installation prompts. |
+| **Retry download** or **Retry restart** | Retries the failed update step. |
+
+If the banner or Settings says **Close and reopen Firehose to run the newly installed APK.** or **Update downloaded. Close and reopen Firehose to activate it.**, close the app completely and open it again.
+
+If it says `Local Android updates require HTTPS, Tailscale MagicDNS, or an emulator/USB localhost connection.` (or, on builds after 1.5.0, `Local Android updates require a direct HTTPS, Tailscale MagicDNS, or emulator/USB localhost connection and are not available through public access.`), connect to Firehose through [tailnet access](/getting-started/connect/#open-firehose-from-your-other-devices) and try again. If it says the update needs a newer native Android app and no **Download newer APK** button is offered, reinstall the app from the newer APK before applying local bundle updates.
+
+### Check the Android interface after an update
+
+On builds with the Android fixes added after 1.5.0, status bar icons adjust to the current theme and dialog actions stay clear of the system navigation bar. If the keyboard covers part of a form, dismiss the keyboard to see the remaining controls.
+
+In Chat, look for the activity text beside **stop** while an agent works. A fallback icon can appear briefly while the animated cube loads or recovers; [check the session signals](/tools/chat/#read-the-session-signals) before interrupting.
 
 ## If something goes wrong
 

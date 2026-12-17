@@ -1,8 +1,8 @@
 ---
 title: "Let agents and scripts operate Firehose"
 description: "Install the Firehose Agent skill so agents can start and steer sessions, and start workflow runs from scripts."
-verified: "2026-12-09"
-evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers", "rv-automate-skill", "rv-automate-api"]
+verified: "2026-12-16"
+evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers", "rv-automate-skill", "rv-automate-api", "embed-web", "embed-native"]
 ---
 
 Ask an agent to start another session, send it a follow-up, or run a Smart Review for you. Or start a workflow run from a script. Both use the same local API, or HTTP interface, that the Firehose dashboard uses. You don't need to know how Firehose is built to use either one.
@@ -11,6 +11,8 @@ There are two ways in:
 
 - **The Firehose Agent skill.** A *skill* is a set of instructions an agent can load when a task calls for it. Once you install this one, new Claude Code and Codex sessions know how to operate Firehose when you ask.
 - **The API from your own scripts.** You send requests with a tool such as `curl` from the computer running Firehose. This page covers starting and checking [workflow runs](/guides/workflows/).
+
+Want to send messages from your own development app? On builds after Firehose 1.5.0, follow the guide for [a local web page](/guides/embedded-chat/) or [a React Native screen](/guides/embedded-chat-native/). Both connect to a session you already have open.
 
 ## Before you begin
 
