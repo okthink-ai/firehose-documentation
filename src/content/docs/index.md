@@ -23,7 +23,7 @@ Give a coding agent a task. Follow the conversation, answer its questions, and r
 
 ## Try features added after 1.5.0
 
-If your build includes these features, [create a project from a description](/guides/create-project/), [put an agent conversation beside your web app](/guides/embedded-chat/), or [review activity in a GitHub organization you own](/tools/team-throughput/).
+On builds after Firehose 1.5.0 (not in the 1.5.0 release), you can [create a project from a description](/guides/create-project/), [put an agent conversation beside your local web app](/guides/embedded-chat/), or turn on the [Team Throughput beta](/tools/team-throughput/) to review activity in a GitHub organization you own.
 
 ## Know where the work happens
 

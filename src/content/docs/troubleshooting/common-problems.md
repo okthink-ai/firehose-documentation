@@ -1,7 +1,7 @@
 ---
 title: "Get unstuck"
 description: "Follow concrete checks for activation, connection, project creation, startup, message delivery, disk space, and missing changes."
-verified: "2026-12-14"
+verified: "2026-12-16"
 evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder", "guided-project", "model-audio"]
 ---
 
@@ -62,7 +62,7 @@ If you used **Create new project from a description** and the folder already exi
 
 If the error says the name already exists, select that existing project or choose a different name. Firehose does not overwrite an existing directory through Create.
 
-If no project directories are configured, add a parent in **Settings → Project directories**, save it, and retry. **Location** must be one of those configured roots.
+If no project directories are configured, add a parent in **Settings → General → Project directories**, save it, and retry. **Location** must be one of those configured roots.
 
 If the project was created without an initial commit, configure your normal Git identity in a terminal on the server, then commit the generated README. The repository still exists; you do not need to create it again.
 
@@ -119,7 +119,15 @@ Suppose you sent “Run the greeting tests,” then saw **Delivery could not be 
 
 ## Codex didn't hear my MP3
 
-A successful upload puts the file in the workspace. To hear it directly, the model handling your message must accept audio. If Firehose couldn’t verify support or Codex rejected the audio, check the notice on your message. Update Codex if prompted, or [choose a model that supports audio](/reference/providers-and-usage/#choose-a-codex-model-for-your-next-message). Attach the MP3 again and send a new message. Changing the model won’t resend earlier files.
+Native MP3 input for Codex was added after Firehose 1.5.0. Uploading an MP3 always stages the file in the workspace, but Codex only hears it directly when the file is nonempty, 50 MB or smaller, and handled by a Codex runtime and model that accept audio.
+
+Check the notice on your sent message:
+
+- If the notice says the file is empty or too large, replace it with a nonempty `.mp3` of 50 MB or less.
+- If the notice says the model does not support audio, [choose an audio-capable Codex model](/reference/providers-and-usage/#choose-a-codex-model-for-your-next-message).
+- If the notice says audio support could not be verified or Codex rejected native audio, update the Codex CLI on the Firehose computer or select an audio-capable model.
+
+Attach the MP3 again and send a new message—changing the model does not resend files from earlier messages.
 
 ## The agent looks inactive
 

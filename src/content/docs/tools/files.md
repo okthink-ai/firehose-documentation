@@ -1,7 +1,7 @@
 ---
 title: "Read and annotate files"
 description: "Open project files in the File viewer, mark sentences or lines with comments, send those comments to the agent, and save files to your device."
-verified: "2026-12-14"
+verified: "2026-12-16"
 evidence: ["vf-file-viewer", "vf-annotations", "vf-annotation-mode", "vf-file-download", "workspace-restore"]
 ---
 
@@ -24,7 +24,7 @@ Use whichever route is closest:
 
 **Expected result:** the File viewer opens. On a wide screen, its header shows the file path with **Copy path**, **Reload file**, and **Close (Esc)**. On a phone, the header shows the file name and a back button labeled **Chat** (or **Diff**) to return.
 
-On builds with document links, a link to a specific line opens **Code** and highlights that line, even if you normally read the file in **Rendered**. Try asking “Link me to the line that trims the name in greeting.mjs.” In a browser, use **Back** to return to the comparison you were reading and **Forward** to revisit the file.
+On builds after Firehose 1.5.0 with workspace document links, selecting a chat link to a specific line opens **Code** and highlights that line—even if your saved preference for Markdown files is **Rendered** (your preference for other files stays unchanged). Links to non-previewable workspace files such as PDFs open the **Download file** dialog, while links pointing outside the session workspace refuse to open (**This file link must point to a file in the session workspace.**). Try asking: “Link me to the line that trims the name in greeting.mjs.” In a browser, use **Back** to return to the Diff comparison you were reading and **Forward** to revisit the file.
 
 ## Read the file
 

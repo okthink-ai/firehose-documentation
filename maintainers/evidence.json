@@ -1778,123 +1778,136 @@
       ]
     },
     "guided-project": {
-      "scope": "Creating a Git project from a description, checking the destination, unattended permissions and retrying the builder.",
+      "scope": "Creating a Git project from a description, configured project directory and unattended provider prerequisites, checking the destination, locked retry state, Check builder, Retry builder, and Builder cannot be retried here.",
       "paths": [
         "apps/expo/src/components/Sidebar/NewSessionMenu/ProjectStep.tsx",
         "apps/expo/src/features/createProject/CreateProjectModal.tsx",
+        "apps/expo/src/lib/providerUiConfig.ts",
+        "server/lib/provider-capabilities.ts",
         "server/lib/create-project-service.ts"
       ],
-      "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
-      "verified": "2026-12-14",
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
     },
     "embed-web": {
-      "scope": "Adding a local web widget, matching a live session, sending and retrying, handling approvals and marking up a page. The guide snippet was exercised in Chromium at 390 and 1280 px with real widget assets and a simulated session.",
+      "scope": "Adding a local web widget, HTTP/HTTPS origin matching, Close chat and sidebar close controls, sending and retrying, Send after current reply, approvals, Waiting for you in Firehose, and page annotations with Alt/Option+Up/Down and text selection. Earlier guide snippet was exercised in Chromium at 390 and 1280 px with real widget assets and a simulated session on 283c331c53; re-verified source and tests at f51b3d1271.",
       "paths": [
         "server/routes/embed-chat.ts",
         "server/embed-chat/chat-widget.js",
+        "server/embed-chat/chat-frame.html",
         "server/embed-chat/chat-frame-controller.js",
         "server/embed-chat/chat-page-inspector.js",
+        "server/embed-chat/chat-view.js",
+        "server/embed-chat/shared-outbox.js",
+        "server/embed-chat/shared-prompts.js",
         "server/embed-chat/chat-api.js",
         "e2e/tests/embed-chat.spec.ts",
         "docs/embed-chat-widget.md"
       ],
-      "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
-      "verified": "2026-12-14",
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
     },
     "embed-native": {
-      "scope": "Private archive installation, native session setup and selection. Type-checked the guide component against the packed 0.1.0 archive. No device test.",
+      "scope": "Private archive installation, native session setup, shared transport/subscription, fetchFirehoseChatChoices choice.key resolution, HTTPS/loopback and plain-text/image limits, and Android-only verification status. Earlier component was type-checked against the packed 0.1.0 archive on 283c331c53; re-verified package metadata and README at f51b3d1271. No device or iOS test.",
       "paths": [
         "packages/react-native-chat/package.json",
         "packages/react-native-chat/README.md",
         "packages/react-native-chat/src/FirehoseChat.tsx",
         "packages/react-native-chat/scripts/check-consumer.mjs"
       ],
-      "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
-      "verified": "2026-12-14",
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
     },
     "conversation-activity": {
-      "scope": "Codex prose and command outcomes, Claude prompt navigation and final answer review.",
+      "scope": "Codex prose and Work/FAILED command badges, Claude Latest prompt jump and Loading prompt... state, and Claude Code Review your answers card (Submit answers / Cancel).",
       "paths": [
         "e2e/tests/codex-turn-activity.spec.ts",
+        "apps/expo/src/components/Message/WorkBox.tsx",
         "apps/expo/src/components/Message/MessageList.tsx",
         "apps/expo/src/components/Message/useLatestPromptJump.ts",
         "server/lib/claude-dialog-rules.ts"
       ],
-      "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
-      "verified": "2026-12-14",
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
     },
     "model-audio": {
-      "scope": "Choosing a model for the next turn, retired selections, MP3 requirements and workspace fallback.",
+      "scope": "Unified composer Model and effort control across Claude Code, Codex, Antigravity, and Grok Build (no separate Effort button in 1.5.0+), Codex model retirement replacement and Confirm re-check, MP3 audio requirements, and workspace fallback notices.",
       "paths": [
+        "apps/expo/src/components/ChatInput/ComposerControls.tsx",
         "apps/expo/src/components/ChatInput/useComposerModelControl.ts",
+        "apps/expo/src/components/SessionActions/sessionHeaderUtils.ts",
+        "apps/expo/src/components/PromptBar/PromptBar.test.ts",
         "apps/expo/src/components/ClaudeModelPickerOverlay/index.tsx",
         "apps/expo/src/components/ClaudeModelPickerOverlay/modelOptions.test.ts",
         "server/lib/codex-adapter.ts",
         "server/lib/prompt-attachments.ts"
       ],
-      "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
-      "verified": "2026-12-14",
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
     },
     "workspace-restore": {
-      "scope": "Workspace links, line targets, browser history, per-session Diff restoration, and checking delivery during reconnect.",
+      "scope": "Workspace document links, line targets opening Code without changing Rendered preference, Download file dialog for non-previewable files, workspace boundary error, browser Back/Forward history, per-session Diff restoration, and cached session preview during reconnect.",
       "paths": [
         "e2e/tests/chat-document-links.spec.ts",
         "e2e/tests/session-diff-workspace.spec.ts",
         "apps/expo/src/store/diffWorkspaceSlice.ts",
         "lib/session-startup-preview.ts"
       ],
-      "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
-      "verified": "2026-12-14",
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
     },
     "session-search-phone": {
-      "scope": "Mobile session search, focused input, Back and worktree icons.",
+      "scope": "Mobile session search opening Quick Open with focused input, Back button preserving scroll position, and per-worktree project icons.",
       "paths": [
         "apps/expo/src/components/SessionList/SessionSearchField.tsx",
         "apps/expo/src/components/QuickOpen/index.tsx",
         "apps/expo/.maestro/mobile-session-search.yaml",
         "server/lib/project-icon-service.ts"
       ],
-      "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
-      "verified": "2026-12-14",
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
     },
     "android-update-actions": {
-      "scope": "Android update actions in Settings, Chat and the banner, plus keyboard visibility.",
+      "scope": "Android update actions in Settings, Chat and the banner (including Download newer APK, Retry download/restart, cold-restart notices, and updated untrusted-connection message), plus keyboard visibility.",
       "paths": [
         "apps/expo/src/features/localUpdates/localUpdateView.ts",
         "apps/expo/src/features/localUpdates/LocalAndroidUpdateBanner.tsx"
       ],
-      "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
-      "verified": "2026-12-14",
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
     },
     "merged-workflow": {
-      "scope": "Workflow terminal state and link to the PR that merged its exact revision.",
+      "scope": "Workflow Merged terminal state and Merged via #... link to the PR that merged its exact revision.",
       "paths": [
         "server/lib/workflows/merged-runs.ts",
         "apps/expo/src/features/workflows/workflowProgressModel.ts"
       ],
-      "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
-      "verified": "2026-12-14",
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
     },
     "throughput-beta": {
-      "scope": "Opt-in entry, server and organization owner restrictions, account selection, refresh, repository scope, coverage and weekly counting rules.",
+      "scope": "Opt-in entry (second in Beta features after Workflows), server and organization owner restrictions, classic token scopes, account selection, refresh, repository filter/expand/scope, coverage, agenda Week/Day navigation, partial-data banners, and weekly counting rules.",
       "paths": [
         "docs/team-throughput.md",
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
         "apps/expo/src/components/SettingsPanel/TeamThroughputSettingsSection.tsx",
         "apps/expo/src/components/Sidebar/ActivityBar.tsx",
         "apps/expo/src/features/teamThroughput/TeamThroughputWorkspace.tsx",
         "apps/expo/src/features/teamThroughput/RepositoryBreakdown.tsx",
         "apps/expo/src/features/teamThroughput/ThroughputFrame.tsx",
+        "apps/expo/src/features/teamThroughput/ThroughputAgenda.tsx",
         "apps/expo/src/features/teamThroughput/OrganizationSection.tsx",
         "apps/expo/src/features/teamThroughput/WeeklyThroughputChart.tsx",
+        "apps/expo/src/features/teamThroughput/metricCopy.ts",
         "apps/expo/src/features/teamThroughput/throughputStatus.ts",
         "server/lib/team-throughput/aggregate.ts",
         "e2e/tests/team-throughput.spec.ts"

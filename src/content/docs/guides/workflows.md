@@ -1,7 +1,7 @@
 ---
 title: "Automate work with Workflows"
 description: "Chain agent steps such as review, fix, check, and commit into one run that Firehose drives for you, and follow or control each run."
-verified: "2026-12-14"
+verified: "2026-12-16"
 evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run", "merged-workflow"]
 ---
 
@@ -122,7 +122,7 @@ Open a run from **Runs** to see each stage, its status, and timing such as **Ela
 | **Paused** | You paused it. | **Resume**, **Skip step**, **Cancel run** |
 | **Needs you** | A stage failed or stalled. The run says why. | **Retry** (or **Hand over to server** for a run started by an earlier Firehose version), **Skip step**, **Cancel run** |
 | **Completed** or **Cancelled** | The run has ended. | None |
-| **Merged** | Firehose matched a merged pull request to the exact revision this run worked on. | Select **Merged via #…** to inspect the pull request. |
+| **Merged** | Added after Firehose 1.5.0. Firehose matched a merged pull request to the exact revision this run worked on. | Select **Merged via #…** to inspect the pull request. |
 
 A stage shows **Not started**, **Running**, **Waiting**, **Done**, **Skipped**, or **Needs you**.
 

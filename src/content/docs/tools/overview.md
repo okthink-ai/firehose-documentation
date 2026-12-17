@@ -13,7 +13,7 @@ Find the control you need for your next step. Firehose’s controls organize the
 
 Have a configured provider and a project ready. [Start your first session](/getting-started/first-session/) or [choose a workspace](/guides/workspaces/) for a separate task.
 
-If you have an idea for a new app, [start with a description](/guides/create-project/) and check the destination before the builder starts.
+On builds after Firehose 1.5.0, if you have an idea for a new app, [create a project from a description](/guides/create-project/) (requires a configured project directory and an unattended-capable provider).
 
 ## Chat: give direction
 
@@ -21,7 +21,7 @@ If you have an idea for a new app, [start with a description](/guides/create-pro
 
 Check the selected project and branch before sending. [Use Chat](/tools/chat/) to follow the work and understand delivery notices.
 
-You can also [bring Chat into your local web page](/guides/embedded-chat/) to request changes while trying the app.
+On builds after Firehose 1.5.0, you can also [bring Chat into your local web page](/guides/embedded-chat/) to request changes while trying the app.
 
 ## Questions: clarify a decision
 
@@ -77,6 +77,6 @@ The prompt bar's **commit** button, shown when the branch has uncommitted change
 
 ## Team Chat and automation
 
-If you have access to [Team Chat](/tools/team-chat/), you can exchange messages with others in the shared channel. GitHub organization owners can use [Team Throughput](/tools/team-throughput/) to follow issues, reviews, and merges.
+If you have access to [Team Chat](/tools/team-chat/), you can exchange messages with others in the shared channel. On builds after Firehose 1.5.0, GitHub organization owners can turn on **Show Team Throughput** in **Settings** → **Beta features** to follow issues, reviews, and merges in [Team Throughput](/tools/team-throughput/).
 
 To let agents or scripts operate Firehose for you, [install the Firehose Agent skill or use the API](/guides/automate-firehose/).

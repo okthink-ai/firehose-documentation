@@ -1,7 +1,7 @@
 ---
 title: "Give an agent a file or screenshot"
 description: "Attach relevant evidence, confirm upload and delivery, and understand the copy stored in the project."
-verified: "2026-12-14"
+verified: "2026-12-16"
 evidence: ["attachments", "chat", "closing", "layout", "model-audio"]
 ---
 
@@ -33,9 +33,13 @@ Treat the screenshot as evidence of the visible result, not proof of its cause.
 
 ## Send an MP3 to Codex
 
-On builds with audio support, choose an [audio-capable model](/reference/providers-and-usage/#choose-a-codex-model-for-your-next-message) before sending. Attach a nonempty MP3 of 50 MB or less. For a quick test, record a short phrase and ask “What words do you hear in this clip?”
+On builds after Firehose 1.5.0 with native audio support, Codex can listen directly to an attached MP3 when the selected model accepts audio.
 
-Check the note beside your message. If Firehose says the MP3 was left in the workspace, the model received a file reference. [Check audio support and try again](/troubleshooting/common-problems/#codex-didnt-hear-my-mp3).
+1. [Choose an audio-capable Codex model](/reference/providers-and-usage/#choose-a-codex-model-for-your-next-message) before sending.
+2. Attach a nonempty `.mp3` file of 50 MB or less using **Add attachment**.
+3. For a quick check, record a short phrase and ask: `What words do you hear in this clip?`
+
+**Expected result:** Codex responds based on the audio itself. Check any notice on your sent message: if Firehose could not verify audio support, the selected model doesn’t accept audio, or Codex rejected native audio, the MP3 stays in the workspace as a file reference instead. See [Codex didn’t hear my MP3](/troubleshooting/common-problems/#codex-didnt-hear-my-mp3).
 
 ## Understand the staging notice
 

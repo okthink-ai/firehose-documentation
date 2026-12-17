@@ -27,29 +27,29 @@ If Team Chat says **Team features are unavailable because Firebase is not config
 
 1. Open the **Sessions** sidebar by selecting the speech-bubble icon at the top of the icon rail on the far left.
 2. At the top of the session list, find the **Team Chat** card. It shows the newest message, or **No messages yet**. A small dot next to **Team Chat** means there are messages you haven't seen.
-3. Select **Team Chat** or the message preview beneath it. On a phone, either opens the conversation in place of the session list.
+3. Select **Team Chat** or the message preview beneath it. On a phone (builds after 1.5.0), either opens the conversation in place of the session list.
 
-Select **Back** to return to Sessions. On a phone, you can also use the device’s Back action. Reopen your agent session to continue an unfinished draft.
+**Expected result:** Team Chat opens. Select **Back** to return to Sessions (on a phone, your device’s Back gesture or button also returns to Sessions; on desktop, selecting a session also closes Team Chat). Opening Team Chat keeps any unsent draft in your agent session intact—reopen that session to continue typing it.
 
 ## Sign in with an email code
 
-If you have channel access, sign in from Team Chat. If you only want to [send feedback](/feedback/#send-feedback-about-firehose), sign in under **Settings** → **Account** instead.
+You can sign in directly inside Team Chat, or under **Settings** → **Account** (labeled **Team Chat** in Firehose 1.5.0). On builds after 1.5.0, **Settings** → **Account** accepts any activated Firehose account so customers can [send feedback](/feedback/#send-feedback-about-firehose), and Team Chat opens automatically if that account also has channel access.
 
 1. In **Email address**, enter the address that has Team Chat access, such as `alex@example.com`.
 2. Select **Send code**.
 3. Firehose says **If this address is eligible, we sent a six-digit code to:** followed by your address. Find the email and copy the six-digit code.
 4. Enter it in **Verification code** and select **Verify code**.
 
-After verification, open **Team Chat**. If your account has access, you’ll see the conversation and a message box.
+**Expected result:** Firehose verifies the code and opens the conversation and message box when your account has channel access. If you signed in from **Settings** → **Account**, open **Team Chat** afterward to check access.
 
-Use the latest sign-in code before the countdown expires. An activation code won’t work here. Signing in to Firehose and getting access to the channel are separate steps.
+Use the latest sign-in code before the expiration time shown on screen (codes last ten minutes). An activation code won’t work here. Signing in to Firehose and having access to the Team Chat channel are separate steps.
 
 Firehose remembers your sign-in on that browser or device. To sign out, open **Settings** > **Account** and select **Sign out**.
 
 ## Send a message
 
-1. Select **Message team** at the bottom of the conversation.
-2. Type your message and select **Send** or press Enter. Wait for **Sending…** to finish.
+1. Select the message box at the bottom of the conversation, which shows **Message team… (Enter)** (accessible label **Message team**).
+2. Type your message and press Enter, or select **Send** (the **Send** button and **Sending…** state were added after 1.5.0). Wait for **Sending…** to finish.
 
 ```text
 Heads up: I'm rebasing fix/blank-name onto main. Please hold merges for 10 minutes.
@@ -67,7 +67,7 @@ When a teammate sends a message while you're signed in and Firehose is open, you
 
 - Messages are plain text. You can't attach files, images, or sessions.
 - You can't edit or delete a message after you send it. Don't post secrets, tokens, or private customer data.
-- Team Chat shows the latest 100 messages. If you scroll up, new messages don’t pull you back to the bottom.
+- On builds after 1.5.0, Team Chat shows the newest 100 messages (Firehose 1.5.0 loaded up to 100 messages from the start of the channel). If you scroll up, new messages don’t pull you back to the bottom; select **New messages** to jump to the latest.
 - There's no online or offline indicator for teammates.
 - To slow down abuse, you must wait 60 seconds between code requests, and you can request up to five codes for one address in an hour. After five wrong codes, request a new one.
 
@@ -81,9 +81,9 @@ When a teammate sends a message while you're signed in and Firehose is open, you
 | **Too many wrong codes. Request a new code.** | Select **Resend code**. |
 | **Too many codes requested. Wait for the countdown before trying again.** | Wait until the button shows **Resend code** or **Send code** again. |
 | **Ask your administrator for Team Chat access, then request a new code.** | Confirm which email has access. Select **Change email** if needed, then request a new code. |
-| **Team Chat is not enabled** | Check your account email in Settings. Ask your administrator about channel access or use [Submit feedback](/feedback/#send-feedback-about-firehose) to reach Firehose. |
-| **Couldn’t load Team Chat** | Check your connection, then select **Retry**. |
-| **Couldn’t send your message** | Check your draft, then select **Send** to retry. |
+| **Team Chat is not enabled for …** | Check your signed-in address in **Settings** → **Account**. Team Chat is the Firehose team’s own channel (or requires administrator access); to contact Firehose, use [Submit feedback](/feedback/#send-feedback-about-firehose) instead. |
+| **Couldn’t load Team Chat. Check your connection and try again.** | Check your internet connection, then select **Retry**. |
+| **Couldn’t send your message. Tap Send to retry.** | Check your draft, then select **Send** to try again. |
 | **This account is disabled. Contact your administrator.** | Contact your administrator. |
 | **Could not connect. Check your connection and try again.** | Check your internet connection, then try again. |
 | **The code email could not be sent. Request a new code.** | Wait a moment, then request a new code. Check your spam folder too. |
