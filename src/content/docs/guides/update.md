@@ -1,13 +1,13 @@
 ---
 title: "Keep Firehose up to date"
 description: "Notice when a new Firehose release is out, read what changed, install it from the terminal, and confirm the version you are running."
-verified: "2026-12-14"
-evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions"]
+verified: "2026-12-16"
+evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions", "mobile-status"]
 ---
 
 Install a new Firehose release when one comes out, and check which version your computer runs. You will see where Firehose tells you about an update, read what changed, run the update, and confirm the result.
 
-This page describes Firehose 1.5.0.
+These steps cover Firehose 1.5.0. The [Android interface checks](#check-the-android-interface-after-an-update) cover later builds.
 
 ## Before you begin
 
@@ -126,6 +126,12 @@ On builds with the newer update banner, you can also update without opening Sett
 | **Download newer APK** | Your installed Android app needs replacing. Download the installer from your Firehose server, then open the file and follow Android’s installation prompts. |
 
 If it says `Local Android updates require HTTPS, Tailscale MagicDNS, or an emulator/USB localhost connection.`, connect to Firehose through [tailnet access](/getting-started/connect/#open-firehose-from-your-other-devices) and try again. If it says the update needs a newer APK, the app itself must be reinstalled before it can take this update.
+
+### Check the Android interface after an update
+
+On builds with the Android fixes added after 1.5.0, the status bar icons adjust to the current theme and dialog actions stay clear of the system navigation bar. If the keyboard covers part of a form, dismiss the keyboard to see the remaining controls.
+
+In Chat, look for the activity text beside **stop** while an agent works. An icon can appear while the cube loads. [Check the session signals](/tools/chat/#read-the-session-signals) before interrupting.
 
 ## If something goes wrong
 

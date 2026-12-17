@@ -1,8 +1,8 @@
 ---
 title: "Put your agents to work."
 description: "Start an agent, follow its work, and review the result with practical Firehose guides."
-verified: "2026-12-14"
-evidence: ["launch", "chat", "diff", "questions", "connection", "install", "wf-panel", "wf-generate", "gh-issues-panel", "guided-project", "embed-web"]
+verified: "2026-12-16"
+evidence: ["launch", "chat", "diff", "questions", "connection", "install", "wf-panel", "wf-generate", "gh-issues-panel", "guided-project", "embed-web", "throughput-beta"]
 tableOfContents: false
 ---
 
@@ -23,7 +23,7 @@ Give a coding agent a task. Follow the conversation, answer its questions, and r
 
 ## Try features added after 1.5.0
 
-If your build includes these features, [create a project from a description](/guides/create-project/) or [put an agent conversation beside your web app](/guides/embedded-chat/).
+If your build includes these features, [create a project from a description](/guides/create-project/), [put an agent conversation beside your web app](/guides/embedded-chat/), or [review activity in a GitHub organization you own](/tools/team-throughput/).
 
 ## Know where the work happens
 

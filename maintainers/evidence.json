@@ -1883,6 +1883,88 @@
       "revision": "283c331c536b3446e49883ebf53b5e5ca2812064",
       "verified": "2026-12-14",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No released installation or live account walkthrough."
+    },
+    "throughput-beta": {
+      "scope": "Opt-in entry, server and organization owner restrictions, account selection, refresh, repository scope, coverage and weekly counting rules.",
+      "paths": [
+        "docs/team-throughput.md",
+        "apps/expo/src/components/SettingsPanel/TeamThroughputSettingsSection.tsx",
+        "apps/expo/src/components/Sidebar/ActivityBar.tsx",
+        "apps/expo/src/features/teamThroughput/TeamThroughputWorkspace.tsx",
+        "apps/expo/src/features/teamThroughput/RepositoryBreakdown.tsx",
+        "apps/expo/src/features/teamThroughput/ThroughputFrame.tsx",
+        "apps/expo/src/features/teamThroughput/OrganizationSection.tsx",
+        "apps/expo/src/features/teamThroughput/WeeklyThroughputChart.tsx",
+        "apps/expo/src/features/teamThroughput/throughputStatus.ts",
+        "server/lib/team-throughput/aggregate.ts",
+        "e2e/tests/team-throughput.spec.ts"
+      ],
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
+      "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No live account, device or released installer verification."
+    },
+    "feedback-account": {
+      "scope": "Customer email code sign-in for feedback and separate access to the Team Chat channel.",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/AccountSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
+        "apps/expo/src/features/team-auth/EmailCodeSignIn.tsx",
+        "apps/expo/src/features/team-auth/emailCodeApi.ts",
+        "apps/expo/src/features/feedback/FeedbackModalSteps.tsx"
+      ],
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
+      "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No live account, device or released installer verification."
+    },
+    "team-chat-mobile": {
+      "scope": "Two ways to open Team Chat, mobile Back, draft preservation, send and retry, access errors, scroll behavior and the newest 100 messages.",
+      "paths": [
+        "apps/expo/src/components/TeamChat/TeamChatPanel.tsx",
+        "apps/expo/src/components/TeamChat/TeamChatView.tsx",
+        "apps/expo/src/components/TeamChat/useTeamChatMobileNavigation.ts",
+        "apps/expo/src/hooks/useTeamChat.ts",
+        "apps/expo/src/store/teamChatSend.ts",
+        "e2e/tests/team-chat.mobile.spec.ts"
+      ],
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
+      "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No live account, device or released installer verification."
+    },
+    "codex-cards": {
+      "scope": "Interactive Codex question availability, choices, free text and submission in Chat.",
+      "paths": [
+        "docs/codex-integration.md",
+        "apps/expo/src/components/CodexUserInputCard/index.tsx",
+        "apps/expo/src/components/SharedUserInputCard/index.tsx",
+        "server/lib/codex-user-input.ts"
+      ],
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
+      "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No live account, device or released installer verification."
+    },
+    "restart-recovery": {
+      "scope": "Managed session restoration after reboot and process ID reuse, retention after a failed restore.",
+      "paths": [
+        "server/daemon/pid-reuse-recovery.test.ts",
+        "server/lib/daemon-client.ts"
+      ],
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
+      "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No live account, device or released installer verification."
+    },
+    "mobile-status": {
+      "scope": "Android system bar contrast and dialog behavior, the activity fallback and interrupt control, and worktree cleanup notices.",
+      "paths": [
+        "apps/expo/src/startup/ThemedStatusBar.android.tsx",
+        "apps/expo/src/components/BottomSheet/BottomSheet.androidKeyboard.test.tsx",
+        "apps/expo/src/components/ThinkingIndicator/AndroidThinkingVisual.tsx",
+        "apps/expo/src/components/ThinkingIndicator/ThinkingIndicatorStatus.tsx",
+        "apps/expo/src/features/worktreeCleanup/worktreeCleanupNotices.ts",
+        "apps/expo/src/features/worktreeCleanup/WorktreeCleanupToastItems.test.tsx"
+      ],
+      "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
+      "verified": "2026-12-16",
+      "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No live account, device or released installer verification."
     }
   },
   "runtimeObservations": [

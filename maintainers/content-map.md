@@ -41,6 +41,7 @@ Website URLs follow the source path without `.md`; `index.md` is the home page.
 | [What you can do](../src/content/docs/what-you-can-do.md) | Choose a practical Firehose workflow for understanding code, making changes, or reviewing work. |
 | [Let agents and scripts operate Firehose](../src/content/docs/guides/automate-firehose.md) | Install the Firehose Agent skill for Claude Code or Codex, ask an agent to operate Firehose, understand API access, and start and check workflow runs with curl. |
 | [Team Chat](../src/content/docs/tools/team-chat.md) | Open Team Chat, sign in with an email code, send messages, and understand who can read them and the feature's limits. |
+| [Team Throughput](../src/content/docs/tools/team-throughput.md) | Choose an organization, interpret weekly counts and trace individual events by repository. |
 | [Work from GitHub issues](../src/content/docs/guides/github-issues.md) | Browse, filter, close, and reopen issues in the Issues panel; refine an issue with an agent; start a fix session; report a problem with Fix my problem or Investigate; GitHub CLI prerequisites. |
 | [Map a branch's changes with X-Ray](../src/content/docs/tools/xray.md) | Read the X-Ray branch board: comparisons, markers, inspector, review path, and deciding follow-up work. |
 | [Look back through a conversation with Timeline](../src/content/docs/tools/timeline.md) | Scan sent messages with reply previews and jump back to them in Chat. |

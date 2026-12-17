@@ -1,11 +1,11 @@
 ---
 title: "Team Chat"
 description: "Sign in with an emailed code and send short text messages to the people who have Team Chat access."
-verified: "2026-12-08"
-evidence: ["auto-team-chat-panel", "auto-team-chat-sign-in", "auto-team-chat-access"]
+verified: "2026-12-16"
+evidence: ["auto-team-chat-panel", "auto-team-chat-sign-in", "auto-team-chat-access", "team-chat-mobile", "feedback-account"]
 ---
 
-Send short text messages to your teammates without leaving Firehose. Team Chat sits at the top of your session list. You sign in to it with a code sent to your email.
+Use the shared Team Chat channel to coordinate with other people who have access. To contact the Firehose team about a bug or idea, [send feedback](/feedback/#send-feedback-about-firehose) instead.
 
 ## Who can reach Team Chat
 
@@ -14,8 +14,6 @@ Team Chat is one shared conversation. Everyone who has Team Chat access reads an
 - **Access comes from an administrator.** Someone who manages Team Chat accounts has to give your email address access. Activating Firehose or paying for a subscription doesn't give you access on its own.
 - **Messages aren't stored on your Firehose computer.** They go through Firehose's hosted service, so teammates see them whichever computer they run Firehose on.
 - **Team Chat doesn't share your computer.** It doesn't give anyone access to your sessions, files, terminal, or Firehose server. It carries only the text you type.
-
-Firehose doesn't yet document a supported way to let other people use your Firehose computer. This page covers only Team Chat messages.
 
 ## Before you begin
 
@@ -29,29 +27,29 @@ If Team Chat says **Team features are unavailable because Firebase is not config
 
 1. Open the **Sessions** sidebar by selecting the speech-bubble icon at the top of the icon rail on the far left.
 2. At the top of the session list, find the **Team Chat** card. It shows the newest message, or **No messages yet**. A small dot next to **Team Chat** means there are messages you haven't seen.
-3. Select the card.
+3. Select **Team Chat** or the message preview beneath it. On a phone, either opens the conversation in place of the session list.
 
-**Expected result:** Team Chat opens in the main area. To go back, select the back arrow (labeled **Back**) next to the Team Chat title. Selecting a session also closes Team Chat.
+Select **Back** to return to Sessions. On a phone, you can also use the device’s Back action. Reopen your agent session to continue an unfinished draft.
 
 ## Sign in with an email code
 
-You can sign in from Team Chat itself, or from **Settings** > **Account** under **Team Chat**. Both use the same form.
+If you have channel access, sign in from Team Chat. If you only want to [send feedback](/feedback/#send-feedback-about-firehose), sign in under **Settings** → **Account** instead.
 
 1. In **Email address**, enter the address that has Team Chat access, such as `alex@example.com`.
 2. Select **Send code**.
 3. Firehose says **If this address is eligible, we sent a six-digit code to:** followed by your address. Find the email and copy the six-digit code.
 4. Enter it in **Verification code** and select **Verify code**.
 
-**Expected result:** Firehose shows **Signed in. Loading your account…**, then the messages and a message box.
+After verification, open **Team Chat**. If your account has access, you’ll see the conversation and a message box.
 
-The form shows when the code expires. Codes last ten minutes. Firehose sends a code to any valid address. If your address doesn't have access, you find that out only after you enter the code. Team Chat codes are separate from the codes you use to activate Firehose, so an activation code doesn't work here.
+Use the latest sign-in code before the countdown expires. An activation code won’t work here. Signing in to Firehose and getting access to the channel are separate steps.
 
 Firehose remembers your sign-in on that browser or device. To sign out, open **Settings** > **Account** and select **Sign out**.
 
 ## Send a message
 
-1. Select the message box, which shows **Message team… (Enter)**.
-2. Type your message and press Enter.
+1. Select **Message team** at the bottom of the conversation.
+2. Type your message and select **Send** or press Enter. Wait for **Sending…** to finish.
 
 ```text
 Heads up: I'm rebasing fix/blank-name onto main. Please hold merges for 10 minutes.
@@ -69,7 +67,7 @@ When a teammate sends a message while you're signed in and Firehose is open, you
 
 - Messages are plain text. You can't attach files, images, or sessions.
 - You can't edit or delete a message after you send it. Don't post secrets, tokens, or private customer data.
-- Team Chat loads at most 100 messages.
+- Team Chat shows the latest 100 messages. If you scroll up, new messages don’t pull you back to the bottom.
 - There's no online or offline indicator for teammates.
 - To slow down abuse, you must wait 60 seconds between code requests, and you can request up to five codes for one address in an hour. After five wrong codes, request a new one.
 
@@ -82,7 +80,10 @@ When a teammate sends a message while you're signed in and Firehose is open, you
 | **The code expired. Request a new code.** or **Code expired. Request a new one below.** | Select **Resend code**, then enter the new code. |
 | **Too many wrong codes. Request a new code.** | Select **Resend code**. |
 | **Too many codes requested. Wait for the countdown before trying again.** | Wait until the button shows **Resend code** or **Send code** again. |
-| **Ask your administrator for Team Chat access, then request a new code.** | Your address doesn't have access yet. Ask your administrator to add it, or select **Change email** and use the address that has access. |
+| **Ask your administrator for Team Chat access, then request a new code.** | Confirm which email has access. Select **Change email** if needed, then request a new code. |
+| **Team Chat is not enabled** | Check your account email in Settings. Ask your administrator about channel access or use [Submit feedback](/feedback/#send-feedback-about-firehose) to reach Firehose. |
+| **Couldn’t load Team Chat** | Check your connection, then select **Retry**. |
+| **Couldn’t send your message** | Check your draft, then select **Send** to retry. |
 | **This account is disabled. Contact your administrator.** | Contact your administrator. |
 | **Could not connect. Check your connection and try again.** | Check your internet connection, then try again. |
 | **The code email could not be sent. Request a new code.** | Wait a moment, then request a new code. Check your spam folder too. |

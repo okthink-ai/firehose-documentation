@@ -1,15 +1,29 @@
 ---
 title: "Ask clarifying questions"
 description: "Choose an interview depth, answer decisions, and send the answers to the session that should continue."
-verified: "2026-12-14"
-evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model", "conversation-activity"]
+verified: "2026-12-16"
+evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model", "conversation-activity", "codex-cards"]
 ---
 
-Use a questionnaire when a task needs decisions before implementation. Your answers become a message that tells the selected agent to continue the requested work.
+Answer a question directly in Chat when the agent asks. To gather several decisions before implementation, [start your own questionnaire](#before-you-begin).
 
-**Did Claude Code ask you a question in Chat?** Answer it there. If a final review appears, check your choices and select **Submit answers** to send them or **Cancel** to stop. For a question written as an ordinary message, type your reply in Chat. Follow the steps below when you want to start an interview yourself.
+## Answer a Codex question in Chat
+
+In a new interactive session on a compatible build after Firehose 1.5.0, Codex can show a question card. For example, it might ask what a greeting should say when the name is blank.
+
+1. Choose one option for each question. When **Type your answer...** appears, you can enter your own response.
+2. Check each answer. **Submit** remains unavailable until every question has a nonempty answer.
+3. Select **Submit** once to return the answers to the current turn.
+
+Codex can also ask in an ordinary message. In that case, type your reply in Chat. Older sessions may only support text replies. You can start a new interactive session to use question cards on a compatible build.
+
+## Answer a Claude Code question in Chat
+
+If Claude Code shows a final review, check your choices and select **Submit answers** to send them or **Cancel** to stop. For a question written as an ordinary message, type your reply in Chat.
 
 ## Before you begin
+
+Use the following steps to start your own interview. Your answers become a message that tells the selected agent to continue the requested work.
 
 Open the intended session and confirm its project and branch. Use a session where chat input is available. If you can only read old history or the session cannot accept input, start a new session in the intended workspace before requesting questions.
 

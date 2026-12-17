@@ -1,8 +1,8 @@
 ---
 title: "Find the right tool"
 description: "Choose a Firehose control by the result you want, from starting a session to reviewing changes."
-verified: "2026-12-14"
-evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-team-chat-panel", "auto-agent-skill-settings", "rv-tools-wf-beta", "guided-project", "embed-web"]
+verified: "2026-12-16"
+evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-team-chat-panel", "auto-agent-skill-settings", "rv-tools-wf-beta", "guided-project", "embed-web", "throughput-beta", "team-chat-mobile"]
 ---
 
 Find the control you need for your next step. Firehose’s controls organize the work; the commands your agent can run also depend on its provider and permissions.
@@ -77,4 +77,6 @@ The prompt bar's **commit** button, shown when the branch has uncommitted change
 
 ## Team Chat and automation
 
-[Team Chat](/tools/team-chat/) is a shared conversation with your team. To let agents or scripts operate Firehose for you, [install the Firehose Agent skill or use the API](/guides/automate-firehose/).
+If you have access to [Team Chat](/tools/team-chat/), you can exchange messages with others in the shared channel. GitHub organization owners can use [Team Throughput](/tools/team-throughput/) to follow issues, reviews, and merges.
+
+To let agents or scripts operate Firehose for you, [install the Firehose Agent skill or use the API](/guides/automate-firehose/).

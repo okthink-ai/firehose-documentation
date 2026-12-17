@@ -1,8 +1,8 @@
 ---
 title: "Chat and follow-ups"
 description: "Send useful requests, follow an agent\u2019s work, and decide when to send another message."
-verified: "2026-12-14"
-evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity"]
+verified: "2026-12-16"
+evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity", "codex-cards", "mobile-status"]
 ---
 
 Give your agent a clear task, follow its response, and keep the conversation moving when more information is needed.
@@ -32,6 +32,8 @@ A session that stops showing activity may have finished its turn or need help. R
 
 To read earlier parts of a long conversation, scroll up. Earlier messages load automatically as you near the top; you can also select **Load earlier messages**. The button may include a count, such as **Load 50 earlier messages** or **Load earlier messages (35 more)**. Tables that the agent writes in Markdown appear as tables.
 
+If Codex shows a [question card](/tools/questions/#answer-a-codex-question-in-chat), answer every question and select **Submit**. If it asks in a regular message, reply in the message box.
+
 ### What’s inside Work?
 
 On builds after 1.5.0, Codex replies and progress messages stay in the conversation. Expand **Work** to see commands and searches. A **Failed** label on one command can mean the agent tried something and recovered. Read the next message to see whether you need to act.
@@ -45,12 +47,17 @@ If you’re testing a web app, you can [open this conversation inside your local
 | What you see | What to check next |
 | --- | --- |
 | Animated activity and the current action | Follow the work in Chat; a long command may need time |
+| An icon in place of the animated cube on Android | The animation may still be loading. Check the activity text and the latest reply before interrupting. |
 | **Idle** | Read the latest response: the turn may be finished or the agent may need information |
 | **Stopping...** | Firehose has received your stop action; wait for the state to settle before sending another interruption |
 | **Closing...** | A session close is in progress; follow the close or cleanup notice |
 | **Transcript unavailable** | Firehose cannot read the conversation reliably; do not infer that the agent has finished |
 
 Queueing and connection problems are separate from these activity signals. Read delivery notices and check connectivity if updates stop. An idle indicator does not verify that tests passed or the task is complete.
+
+### Check a worktree cleanup notice
+
+If you close a session and see **Worktree cleanup failed**, the checkout is still on disk. Select **Show cleanup details** to see what happened. **Branch not deleted** means the checkout was removed but the local branch was kept. Select **Review branch cleanup** to inspect that decision.
 
 ## Send a follow-up
 

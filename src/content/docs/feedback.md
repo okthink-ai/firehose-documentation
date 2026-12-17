@@ -1,8 +1,8 @@
 ---
 title: "Help improve these guides"
 description: "Prepare a useful documentation correction or a request for a missing example."
-verified: "2026-12-08"
-evidence: ["editorial", "fix-feedback"]
+verified: "2026-12-16"
+evidence: ["editorial", "fix-feedback", "feedback-account"]
 ---
 
 Help the next reader by describing a confusing instruction, a broken example, or a missing topic.
@@ -38,7 +38,9 @@ Share your report through the channel where you received these docs, or give it 
 
 Use **Submit feedback** in Firehose to send a bug report, an idea, or another message straight to the Firehose team. This is separate from feedback on these guides.
 
-**Before you begin:** you need to be signed in with your Firehose account. If you are not, the feedback window says **A Firehose account is required to send feedback.** Select **Open account settings** and sign in with your account email under **Team Chat**, then return.
+The new **Account** sign-in, added after 1.5.0, lets you send feedback without Team Chat access. If Firehose asks you to sign in, select **Open account settings** or open **Settings** → **Account**. Enter the email you used to activate Firehose, select **Send code**, enter the six-digit code from your email, and select **Verify code**. Return to the status bar to send your feedback.
+
+If you see **No Firehose account uses this email address**, check the address you used to activate Firehose.
 
 1. Select **Submit feedback** in the status bar at the bottom of the window.
 2. In **Send feedback**, choose a **Type**: **Bug**, **Idea**, or **Other**.

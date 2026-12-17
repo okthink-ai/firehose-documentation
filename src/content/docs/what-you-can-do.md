@@ -1,8 +1,8 @@
 ---
 title: "What you can do"
 description: "Choose a practical Firehose workflow for understanding code, making changes, or reviewing work."
-verified: "2026-12-14"
-evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab", "rv-wycd-wf-beta", "guided-project", "embed-web"]
+verified: "2026-12-16"
+evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab", "rv-wycd-wf-beta", "guided-project", "embed-web", "throughput-beta"]
 ---
 
 Choose a workflow that matches the result you want, then use the linked guide to complete it.
@@ -44,6 +44,8 @@ Use the **Diff** tab at the top of a session to inspect changed files and commit
 ## Fix a reported problem
 
 Open the **GitHub Issues** panel to read, refine, or close issues, or start a session to fix one. To go from a plain problem description to a filed issue and a fix, use **Fix my problem**. See [Work from GitHub issues](/guides/github-issues/).
+
+Own a GitHub organization? Use the [Team Throughput beta](/tools/team-throughput/) to see weekly issue, review, and merge counts across its repositories.
 
 ## Repeat the same steps on every change
 
