@@ -1,8 +1,8 @@
 ---
 title: "Get unstuck"
 description: "Follow concrete checks for activation, connection, project creation, startup, message delivery, disk space, and missing changes."
-verified: "2026-12-16"
-evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder", "guided-project", "model-audio"]
+verified: "2026-12-18"
+evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder", "guided-project", "model-audio", "v160-release-notes"]
 ---
 
 Find the symptom you recognize and work through its checks in order. Keep the exact error text so you can report what failed.
@@ -119,7 +119,7 @@ Suppose you sent “Run the greeting tests,” then saw **Delivery could not be 
 
 ## Codex didn't hear my MP3
 
-Native MP3 input for Codex was added after Firehose 1.5.0. Uploading an MP3 always stages the file in the workspace, but Codex only hears it directly when the file is nonempty, 50 MB or smaller, and handled by a Codex runtime and model that accept audio.
+Native MP3 input for Codex was added in Firehose 1.6.0. Uploading an MP3 always stages the file in the workspace, but Codex only hears it directly when the file is nonempty, 50 MB or smaller, and handled by a Codex runtime and model that accept audio.
 
 Check the notice on your sent message:
 

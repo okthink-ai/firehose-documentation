@@ -31,6 +31,10 @@ walkthrough or a declaration of general availability in every release.
 | Usage and context | Provider footer window indicators and context menu | Provider guide; actual billing and spending controls unverified |
 | Session persistence | Managed restore and browser-state storage paths | Return-to-work guide; live provider restart matrix pending |
 | Voice | Dictation via local Whisper, read aloud, sounds, GPT-Live (beta), API keys (1.5.0 source) | Voice guide; live walkthrough pending |
+| Team Throughput (1.6.0, beta) | Opt-in per device; GitHub organization owners only; eight weeks of issue, review and merge counts, calendar, agenda, open PRs, repository filter | [Team Throughput](../src/content/docs/tools/team-throughput.md); live walkthrough pending |
+| Embedded chat (1.6.0) | Web widget and sidebar from a Firehose-origin iframe; `@okthink-ai/firehose-chat` for React Native, packed rather than published | [Embedded chat](../src/content/docs/guides/embedded-chat.md) and [React Native](../src/content/docs/guides/embedded-chat-native.md) guides; live walkthrough pending |
+| Create a project from a description (1.6.0) | Destination preview, `git init`, one unattended builder session, locked-folder retry | [Create a project](../src/content/docs/guides/create-project.md); live walkthrough pending |
+| Workflow merge reconciliation (1.6.0) | **Merged** run status and pull request link from the 100 most recently merged pull requests per repository | [Workflows](../src/content/docs/guides/workflows.md); live walkthrough pending |
 | Installation and upgrades | Source README still includes private package prerequisites | Public installation route pending verification |
 
 Do not carry historical limitations from `docs/worktrees.md` in the source repo

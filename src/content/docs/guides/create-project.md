@@ -1,13 +1,13 @@
 ---
 title: "Create a project from a description"
 description: "Describe a small app, check where its files will go, and start an agent to build it."
-verified: "2026-12-16"
-evidence: ["guided-project"]
+verified: "2026-12-18"
+evidence: ["guided-project", "v160-release-notes"]
 ---
 
 Start from an idea and let Firehose create a Git project and launch a builder agent for it. In this example, you’ll ask an agent to build a reading list app, checking the destination folder before Firehose creates anything.
 
-**Availability:** This option was added after Firehose 1.5.0 and is not in the 1.5.0 release.
+**Availability:** This option was added in Firehose 1.6.0. It isn't available in Firehose 1.5.0.
 
 ## Before you begin
 

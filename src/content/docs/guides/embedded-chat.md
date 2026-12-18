@@ -1,13 +1,13 @@
 ---
 title: "Add Firehose chat to a web page"
 description: "Open an existing agent conversation beside your local web app, send a test message, and request a change to a specific element."
-verified: "2026-12-16"
-evidence: ["embed-web"]
+verified: "2026-12-18"
+evidence: ["embed-web", "v160-release-notes"]
 ---
 
 Keep your local web app open while you ask the agent working on it for changes. A small chat button opens the same conversation you see in Firehose, and optional page annotations let you point at a specific element—such as a button in your reading list—and ask the agent to update it.
 
-**Availability:** Embedded chat was added after Firehose 1.5.0 and is not in the 1.5.0 release. For a React Native app, see [Add Firehose chat to a React Native app](/guides/embedded-chat-native/).
+**Availability:** Embedded chat was added in Firehose 1.6.0. It isn't available in Firehose 1.5.0. For a React Native app, see [Add Firehose chat to a React Native app](/guides/embedded-chat-native/).
 
 ## Before you begin
 

@@ -1,8 +1,8 @@
 ---
 title: "Use Firehose on mobile web"
 description: "Connect from your phone, read an agent\u2019s progress, and answer in the correct session."
-verified: "2026-12-16"
-evidence: ["tailnet-access", "tailscale-setup", "connection", "mobile", "chat", "git-refresh", "file-access", "layout", "session-search-phone"]
+verified: "2026-12-18"
+evidence: ["tailnet-access", "tailscale-setup", "connection", "mobile", "chat", "git-refresh", "file-access", "layout", "session-search-phone", "v160-release-notes"]
 ---
 
 Check an agent’s progress and respond from your phone while its work stays on your Firehose server.
@@ -21,7 +21,7 @@ Use the session list, the first screen on a phone, to open the task you want to 
 
 Read the latest response and visible activity. The workspace tabs can scroll on a narrow screen, so move along the tab row to find views such as **Diff** and **Ask me**.
 
-On builds after Firehose 1.5.0, tap **Search sessions...** on the session list to open full-screen Quick Open with the keyboard ready, then type part of a session or project name. Tap a result to open it, or tap **Back** to return to your place in the list. When several worktree entries share a project icon, check the branch name before sending.
+In Firehose 1.6.0 and later, tap **Search sessions...** on the session list to open full-screen Quick Open with the keyboard ready, then type part of a session or project name. Tap a result to open it, or tap **Back** to return to your place in the list. When several worktree entries share a project icon, check the branch name before sending.
 
 ## Find a control on a narrow screen
 

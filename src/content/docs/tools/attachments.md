@@ -1,8 +1,8 @@
 ---
 title: "Give an agent a file or screenshot"
 description: "Attach relevant evidence, confirm upload and delivery, and understand the copy stored in the project."
-verified: "2026-12-16"
-evidence: ["attachments", "chat", "closing", "layout", "model-audio"]
+verified: "2026-12-18"
+evidence: ["attachments", "chat", "closing", "layout", "model-audio", "v160-release-notes"]
 ---
 
 Add a screenshot or file to a request so the agent can use concrete evidence when investigating a task.
@@ -33,7 +33,7 @@ Treat the screenshot as evidence of the visible result, not proof of its cause.
 
 ## Send an MP3 to Codex
 
-On builds after Firehose 1.5.0 with native audio support, Codex can listen directly to an attached MP3 when the selected model accepts audio.
+In Firehose 1.6.0 and later, Codex can listen directly to an attached MP3 when the selected model accepts audio.
 
 1. [Choose an audio-capable Codex model](/reference/providers-and-usage/#choose-a-codex-model-for-your-next-message) before sending.
 2. Attach a nonempty `.mp3` file of 50 MB or less using **Add attachment**.

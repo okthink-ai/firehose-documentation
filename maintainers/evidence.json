@@ -1978,6 +1978,56 @@
       "revision": "f51b3d127171609c6026c1b8de761087547e26e3",
       "verified": "2026-12-16",
       "method": "Source and test inspection in okthink-ai/firehose after 1.5.0. No live account, device or released installer verification."
+    },
+    "v160-release-notes": {
+      "scope": "The Firehose 1.6.0 release notes, supplied by the product owner on 2026-12-18, name the post-1.5.0 features documented on these pages as the 1.6.0 release. Every listed pull request is merged on okthink-ai/firehose main at this revision; the features themselves are verified under their own evidence entries. 1.6.0 was not yet tagged and CHANGELOG.json had no 1.6.0 entry at this revision.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "CHANGELOG.json"
+      ]
+    },
+    "v160-workflows": {
+      "scope": "Merged runs count as succeeded (WORKFLOW_SUCCEEDED_RUN_STATUSES = completed, merged); issue claim comments record a merged run as completed; trigger-started runs (once) refuse an issue whose earlier run succeeded; merge detection lists each repository's 100 most recently merged pull requests (LIST_LIMIT, cached 30 seconds). Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "lib/workflows.ts",
+        "lib/types/workflows.ts",
+        "server/lib/workflows/pull-request-index.ts",
+        "server/lib/workflows/merged-runs.ts",
+        "server/lib/workflows/ledger.ts",
+        "server/lib/workflows/issue-claims.ts",
+        "server/lib/workflows/service.ts",
+        "server/lib/workflows/triggers/dispatcher.ts"
+      ]
+    },
+    "v160-automate": {
+      "scope": "GET /workflow-runs/:id returns the stored run status, which can be merged; merged counts as a successful finish and blocks trigger re-runs on the same issue like completed, while cancelled does not. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "server/routes/workflows.ts",
+        "lib/workflows.ts",
+        "lib/types/workflows.ts",
+        "server/lib/workflows/merged-runs.ts",
+        "server/lib/workflows/service.ts",
+        "server/lib/workflows/issue-claims.ts",
+        "server/lib/workflows/triggers/dispatcher.ts"
+      ]
+    },
+    "v160-providers": {
+      "scope": "CODEX_DEFAULT_MODEL is gpt-6.2-sol (label GPT-6.2 Sol), used for new Codex sessions and new workflow draft Codex steps; 1.5.0 (399463f) defaulted to gpt-5.6-sol and had no retirement handling. With an authoritative Codex catalog, a session on a hidden (retiring) model moves to the named replacement when it starts, resumes, or restores a thread or starts a turn, with a 'Codex model replaced' transcript notice that includes the retirement date only when the Codex catalog reports retiresAt; a missing default falls back to a model Codex lists. No retirement date is recorded in source. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "lib/codex-models.ts",
+        "server/lib/codex-adapter.ts",
+        "server/lib/codex-model-retirement.ts",
+        "server/lib/codex-catalog-policy.ts",
+        "server/routes/providers.ts",
+        "apps/expo/src/features/workflows/workflowDraft.ts"
+      ]
     }
   },
   "runtimeObservations": [

@@ -1,13 +1,13 @@
 ---
 title: "Find your way around Firehose"
 description: "Learn where the sidebar, New session, Settings, workspace tabs, prompt bar, and message box are, on desktop and on a phone."
-verified: "2026-12-16"
-evidence: ["layout", "fix-paused-sessions", "fix-mobile-switcher", "fix-welcome", "fix-feedback", "fix-host-monitor", "fix-settings-connection", "fix-chat-stop", "guided-project"]
+verified: "2026-12-18"
+evidence: ["layout", "fix-paused-sessions", "fix-mobile-switcher", "fix-welcome", "fix-feedback", "fix-host-monitor", "fix-settings-connection", "fix-chat-stop", "guided-project", "v160-release-notes"]
 ---
 
 Learn where Firehose keeps its controls, so you can follow any guide on this site. Every guide names a control and where it is; this page shows how those places fit together.
 
-This page describes Firehose 1.5.0.
+This page describes Firehose 1.5.0 and notes where Firehose 1.6.0 differs.
 
 ## The layout on a computer
 
@@ -43,7 +43,7 @@ Select **New session**, the **+** button at the top right of the **Sessions** si
 
 The **New agent session** dialog walks through three steps:
 
-1. **Pick a project.** Choose a project, then select **Next: Choose a workspace**. For an empty project, select **New git project** below the list. On builds after 1.5.0, **Create new project from a description** appears at the top of the list so you can [have an unattended agent build the first version](/guides/create-project/).
+1. **Pick a project.** Choose a project, then select **Next: Choose a workspace**. For an empty project, select **New git project** below the list. In Firehose 1.6.0 and later, **Create new project from a description** appears at the top of the list so you can [have an unattended agent build the first version](/guides/create-project/).
 2. **Choose a workspace.** Choose **Current checkout**, **New worktree**, or **Existing branch**. See [Choose a workspace](/guides/workspaces/).
 3. **Choose an agent.** Choose a provider and model, check permissions, and select **Start session**.
 

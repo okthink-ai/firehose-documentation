@@ -1,8 +1,8 @@
 ---
 title: "Automate work with Workflows"
 description: "Chain agent steps such as review, fix, check, and commit into one run that Firehose drives for you, and follow or control each run."
-verified: "2026-12-16"
-evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run", "merged-workflow"]
+verified: "2026-12-18"
+evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run", "merged-workflow", "v160-workflows"]
 ---
 
 Use a workflow when you repeat the same sequence of agent work on every change. Examples: "review the branch, fix the findings, run the tests, commit", or "investigate this issue, implement a fix, open a pull request". A workflow is an ordered list of steps. When you run it, Firehose sends each step to an agent, waits for that step to finish, and moves on. You follow the run and step in only when it needs you.
@@ -109,7 +109,7 @@ A session or worktree can have only one open run at a time. Firehose also won't 
 
 ### When a run is about a GitHub issue
 
-Before it starts, Firehose posts a comment on the issue, as the person `gh` is signed in as, saying the workflow is running there. Another teammate's Firehose that sees this comment won't start the same workflow on that issue. When the run ends, the comment is updated to say it completed or was cancelled. If a run is gone but its comment remains, delete the comment to release the issue.
+Before it starts, Firehose posts a comment on the issue, as the person `gh` is signed in as, saying the workflow is running there. Another teammate's Firehose that sees this comment won't start the same workflow on that issue. When the run ends, the comment is updated to say it completed or was cancelled. A **Merged** run counts as completed. If a run is gone but its comment remains, delete the comment to release the issue.
 
 ## Follow and control a run
 
@@ -122,7 +122,11 @@ Open a run from **Runs** to see each stage, its status, and timing such as **Ela
 | **Paused** | You paused it. | **Resume**, **Skip step**, **Cancel run** |
 | **Needs you** | A stage failed or stalled. The run says why. | **Retry** (or **Hand over to server** for a run started by an earlier Firehose version), **Skip step**, **Cancel run** |
 | **Completed** or **Cancelled** | The run has ended. | None |
-| **Merged** | Added after Firehose 1.5.0. Firehose matched a merged pull request to the exact revision this run worked on. | Select **Merged via #…** to inspect the pull request. |
+| **Merged** | Added in Firehose 1.6.0. Firehose matched a merged pull request to the exact revision this run worked on. | Select **Merged via #…** to inspect the pull request. |
+
+Firehose counts a **Merged** run as finished successfully, just like **Completed**. A [trigger](#start-runs-automatically) treats the work as already done and won't start the same workflow again on that GitHub issue.
+
+To find merges, Firehose checks each repository's 100 most recently merged pull requests. If the pull request for a run merged before those 100, the run may not change to **Merged**. Open the pull request on GitHub to confirm it merged.
 
 A stage shows **Not started**, **Running**, **Waiting**, **Done**, **Skipped**, or **Needs you**.
 

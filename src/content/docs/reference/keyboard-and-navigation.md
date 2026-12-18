@@ -1,13 +1,13 @@
 ---
 title: "Move around quickly"
 description: "Jump to sessions, projects, and files with Quick Open, pick slash commands, switch sessions on a phone, and use Firehose's keyboard shortcuts."
-verified: "2026-12-16"
-evidence: ["ops-quick-open", "ops-command-palette", "ops-mobile-switcher", "ops-shortcuts", "rv-keys-quickopen-review", "session-search-phone"]
+verified: "2026-12-18"
+evidence: ["ops-quick-open", "ops-command-palette", "ops-mobile-switcher", "ops-shortcuts", "rv-keys-quickopen-review", "session-search-phone", "v160-release-notes"]
 ---
 
 Find a session, project, or file without scrolling the sidebar, insert a slash command without typing its full name, and switch sessions on a phone in two taps. This page also lists Firehose's keyboard shortcuts in one table.
 
-This page describes Firehose 1.5.0. Opening Quick Open directly from **Search sessions...** on a phone was added after 1.5.0.
+This page describes Firehose 1.5.0 and later. Opening Quick Open directly from **Search sessions...** on a phone was added in Firehose 1.6.0.
 
 ## Before you begin
 
@@ -15,7 +15,7 @@ The keyboard shortcuts work when you use Firehose in a web browser on a computer
 
 Some shortcuts, such as Control+P, are also browser shortcuts. Firehose uses them instead of the browser while its page has focus.
 
-On phones with builds after 1.5.0, tap **Search sessions...** on the session list to open Quick Open with the keyboard ready. Tap **Back** to dismiss it and keep your place in the list.
+On a phone with Firehose 1.6.0 or later, tap **Search sessions...** on the session list to open Quick Open with the keyboard ready. Tap **Back** to dismiss it and keep your place in the list.
 
 ## Jump with Quick Open
 

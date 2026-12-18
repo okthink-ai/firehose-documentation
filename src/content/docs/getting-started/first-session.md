@@ -1,8 +1,8 @@
 ---
 title: "Start your first session"
 description: "Choose an existing project or a tiny practice project, start an agent, and check its answer."
-verified: "2026-12-16"
-evidence: ["launch", "settings", "chat", "diff", "example", "permissions", "project-creation", "layout", "gh-github-access", "gh-repo-clone", "guided-project"]
+verified: "2026-12-18"
+evidence: ["launch", "settings", "chat", "diff", "example", "permissions", "project-creation", "layout", "gh-github-access", "gh-repo-clone", "guided-project", "v160-release-notes"]
 ---
 
 Start an agent and ask it to explain a small piece of code. You’ll finish with an answer you can check against the file.
@@ -15,7 +15,7 @@ Start an agent and ask it to explain a small piece of code. You’ll finish with
 
 **Already have a Git repository on the server?** [Skip to choosing your workspace](#2-choose-where-the-agent-works). Use the [own-project adaptation](/guides/explain-code/#use-your-own-project) to choose a small file and a result you can verify. The practice route below also needs Git and Node.js on the server.
 
-**Starting with an idea?** On builds after Firehose 1.5.0, if you see **Create new project from a description**, try the [reading list walkthrough](/guides/create-project/) (requires a configured project directory and starts an unattended builder). The practice project below lets you choose permissions yourself.
+**Starting with an idea?** In Firehose 1.6.0 and later, if you see **Create new project from a description**, try the [reading list walkthrough](/guides/create-project/) (requires a configured project directory and starts an unattended builder). The practice project below lets you choose permissions yourself.
 
 ## 1. Prepare a practice project
 
