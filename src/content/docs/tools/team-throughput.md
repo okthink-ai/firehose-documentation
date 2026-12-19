@@ -1,14 +1,14 @@
 ---
 title: "Team Throughput"
 description: "Choose a GitHub organization, read eight weeks of issue and pull request activity, and investigate a busy week."
-verified: "2026-12-16"
-evidence: ["throughput-beta"]
+verified: "2026-12-18"
+evidence: ["throughput-beta", "v160-release-notes"]
 ---
 
 Use **Team Throughput** to see which issues a GitHub organization opened, which pull requests reached review, and which ones merged over the last eight weeks. You can narrow the dashboard to one repository and inspect the individual events behind any weekly count.
 
 :::note[Beta]
-**Team Throughput** is a beta feature added after Firehose 1.5.0 (not in the 1.5.0 release). It is off by default and may change or be removed in later builds.
+**Team Throughput** is a beta feature added in Firehose 1.6.0. It is off by default and may change or be removed in later releases.
 :::
 
 ## Before you begin
@@ -49,4 +49,4 @@ Suppose a teammate marks a pull request ready on Tuesday and two reviewers appro
 - **No organizations to show, or an organization is missing.** Confirm which account `gh auth status` reports on the Firehose computer, verify that account has active owner access to the organization, and authorize single sign-on (SSO) for that connection if the organization requires it. Then select **Recheck list** (or **Try again** when the list is empty).
 - **Recent changes aren’t showing.** Select the refresh icon (**Refresh from GitHub**) in the top-right header to request fresh activity for the selected organization, then recheck the coverage note.
 - **Warning banner such as “Some numbers are incomplete” or “Out of date: the last refresh from GitHub failed”.** Read the banner lines before comparing totals—partial metrics or GitHub rate limits can lower counts until a full refresh succeeds.
-- **No Team Throughput switch in Beta features.** Check your [Firehose version](/guides/update/) (Team Throughput was added after 1.5.0) and confirm you’re connected on the Firehose computer or over your tailnet rather than a public server address.
+- **No Team Throughput switch in Beta features.** Check your [Firehose version](/guides/update/) (Team Throughput was added in Firehose 1.6.0) and confirm you’re connected on the Firehose computer or over your tailnet rather than a public server address.

@@ -1,8 +1,8 @@
 ---
 title: "Read and annotate files"
 description: "Open project files in the File viewer, mark sentences or lines with comments, send those comments to the agent, and save files to your device."
-verified: "2026-12-16"
-evidence: ["vf-file-viewer", "vf-annotations", "vf-annotation-mode", "vf-file-download", "workspace-restore"]
+verified: "2026-12-18"
+evidence: ["vf-file-viewer", "vf-annotations", "vf-annotation-mode", "vf-file-download", "workspace-restore", "v160-release-notes", "v160b-files"]
 ---
 
 Read a file from the session’s project without leaving Firehose, point at the exact text you want changed, and send your comments to the agent in one message. When a file can’t be shown, save it to your device instead.
@@ -24,7 +24,7 @@ Use whichever route is closest:
 
 **Expected result:** the File viewer opens. On a wide screen, its header shows the file path with **Copy path**, **Reload file**, and **Close (Esc)**. On a phone, the header shows the file name and a back button labeled **Chat** (or **Diff**) to return.
 
-On builds after Firehose 1.5.0 with workspace document links, selecting a chat link to a specific line opens **Code** and highlights that line—even if your saved preference for Markdown files is **Rendered** (your preference for other files stays unchanged). Links to non-previewable workspace files such as PDFs open the **Download file** dialog, while links pointing outside the session workspace refuse to open (**This file link must point to a file in the session workspace.**). Try asking: “Link me to the line that trims the name in greeting.mjs.” In a browser, use **Back** to return to the Diff comparison you were reading and **Forward** to revisit the file.
+In Firehose 1.6.0 and later, selecting a chat link to a specific line opens **Code** and highlights that line—even if your saved preference for Markdown files is **Rendered** (your preference for other files stays unchanged). Links to non-previewable workspace files such as PDFs open the **Download file** dialog, while links pointing outside the session workspace refuse to open (**This file link must point to a file in the session workspace.**). Try asking: “Link me to the line that trims the name in greeting.mjs.” In a browser, use **Back** to return to the Diff comparison you were reading and **Forward** to revisit the file.
 
 ## Read the file
 
@@ -116,6 +116,35 @@ Some files can’t be shown in the viewer: archives, installers, PDFs, other bin
 **Expected result:** in the web app, your browser downloads the file. In the Android app, it goes to your Downloads folder.
 
 In [Diff](/tools/diff/), you can also save the version of a changed file shown by the current comparison: select the download icon labeled **Download comparison snapshot** in the file’s toolbar.
+
+### Download a file an agent offers in chat
+
+In Firehose 1.6.0 and later, an agent can put a download button in its reply, so you can save a file it made—such as a report or a build artifact—without opening it first. Agents don’t do this on their own, so ask for it. For example:
+
+```text
+Save the summary as artifacts/report.pdf and offer it to me as a Firehose download.
+```
+
+To show the button, the agent writes a `firehose-action` code block that holds one `download` line with a path relative to the session’s working directory:
+
+````text
+```firehose-action
+download artifacts/report.pdf
+```
+````
+
+1. In the reply, find the card with the **Download report.pdf** button. It first reads **Checking file…**, then shows the file’s size and type.
+2. Select **Download report.pdf**.
+
+**Expected result:** in the web app, the card reads **Download started.** and your browser downloads the file. In the Android app, it reads **Saved to Downloads.** On a Mac, a save panel opens; if you cancel it, the card returns to its ready state without an error.
+
+If the card shows an error and no button, read the message after the path:
+
+- **This path is outside the session's working directory.** Ask the agent to copy the file into the project and offer that path.
+- **Nothing to download at this path: the file is missing, is a folder or hidden file, or the session has ended.** Ask the agent to check the path. Folders and hidden files can’t be downloaded; ask for an archive or a visible copy instead.
+- **The server refused this download. Reconnect and try again.** Reconnect to your Firehose server, then reopen the session.
+
+Each block offers one file, so ask for one block per file. [Embedded chat](/guides/embedded-chat/) doesn’t offer this button.
 
 ## If something goes wrong
 

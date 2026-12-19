@@ -1,8 +1,8 @@
 ---
 title: "Find the right tool"
 description: "Choose a Firehose control by the result you want, from starting a session to reviewing changes."
-verified: "2026-12-16"
-evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-team-chat-panel", "auto-agent-skill-settings", "rv-tools-wf-beta", "guided-project", "embed-web", "throughput-beta", "team-chat-mobile"]
+verified: "2026-12-18"
+evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-team-chat-panel", "auto-agent-skill-settings", "rv-tools-wf-beta", "guided-project", "embed-web", "throughput-beta", "team-chat-mobile", "v160-release-notes"]
 ---
 
 Find the control you need for your next step. Firehose’s controls organize the work; the commands your agent can run also depend on its provider and permissions.
@@ -13,7 +13,7 @@ Find the control you need for your next step. Firehose’s controls organize the
 
 Have a configured provider and a project ready. [Start your first session](/getting-started/first-session/) or [choose a workspace](/guides/workspaces/) for a separate task.
 
-On builds after Firehose 1.5.0, if you have an idea for a new app, [create a project from a description](/guides/create-project/) (requires a configured project directory and an unattended-capable provider).
+In Firehose 1.6.0 and later, if you have an idea for a new app, [create a project from a description](/guides/create-project/) (requires a configured project directory and an unattended-capable provider).
 
 ## Chat: give direction
 
@@ -21,7 +21,7 @@ On builds after Firehose 1.5.0, if you have an idea for a new app, [create a pro
 
 Check the selected project and branch before sending. [Use Chat](/tools/chat/) to follow the work and understand delivery notices.
 
-On builds after Firehose 1.5.0, you can also [bring Chat into your local web page](/guides/embedded-chat/) to request changes while trying the app.
+In Firehose 1.6.0 and later, you can also [bring Chat into your local web page](/guides/embedded-chat/) to request changes while trying the app.
 
 ## Questions: clarify a decision
 
@@ -77,6 +77,6 @@ The prompt bar's **commit** button, shown when the branch has uncommitted change
 
 ## Team Chat and automation
 
-If you have access to [Team Chat](/tools/team-chat/), you can exchange messages with others in the shared channel. On builds after Firehose 1.5.0, GitHub organization owners can turn on **Show Team Throughput** in **Settings** → **Beta features** to follow issues, reviews, and merges in [Team Throughput](/tools/team-throughput/).
+If you have access to [Team Chat](/tools/team-chat/), you can exchange messages with others in the shared channel. In Firehose 1.6.0 and later, GitHub organization owners can turn on **Show Team Throughput** in **Settings** → **Beta features** to follow issues, reviews, and merges in [Team Throughput](/tools/team-throughput/).
 
 To let agents or scripts operate Firehose for you, [install the Firehose Agent skill or use the API](/guides/automate-firehose/).

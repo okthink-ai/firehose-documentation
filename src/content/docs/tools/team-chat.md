@@ -1,8 +1,8 @@
 ---
 title: "Team Chat"
 description: "Sign in with an emailed code and send short text messages to the people who have Team Chat access."
-verified: "2026-12-16"
-evidence: ["auto-team-chat-panel", "auto-team-chat-sign-in", "auto-team-chat-access", "team-chat-mobile", "feedback-account"]
+verified: "2026-12-18"
+evidence: ["auto-team-chat-panel", "auto-team-chat-sign-in", "auto-team-chat-access", "team-chat-mobile", "feedback-account", "v160-release-notes", "v160b-team-chat"]
 ---
 
 Use the shared Team Chat channel to coordinate with other people who have access. To contact the Firehose team about a bug or idea, [send feedback](/feedback/#send-feedback-about-firehose) instead.
@@ -27,13 +27,13 @@ If Team Chat says **Team features are unavailable because Firebase is not config
 
 1. Open the **Sessions** sidebar by selecting the speech-bubble icon at the top of the icon rail on the far left.
 2. At the top of the session list, find the **Team Chat** card. It shows the newest message, or **No messages yet**. A small dot next to **Team Chat** means there are messages you haven't seen.
-3. Select **Team Chat** or the message preview beneath it. On a phone (builds after 1.5.0), either opens the conversation in place of the session list.
+3. Select **Team Chat** or the message preview beneath it. On a phone (Firehose 1.6.0 and later), either opens the conversation in place of the session list.
 
 **Expected result:** Team Chat opens. Select **Back** to return to Sessions (on a phone, your device’s Back gesture or button also returns to Sessions; on desktop, selecting a session also closes Team Chat). Opening Team Chat keeps any unsent draft in your agent session intact—reopen that session to continue typing it.
 
 ## Sign in with an email code
 
-You can sign in directly inside Team Chat, or under **Settings** → **Account** (labeled **Team Chat** in Firehose 1.5.0). On builds after 1.5.0, **Settings** → **Account** accepts any activated Firehose account so customers can [send feedback](/feedback/#send-feedback-about-firehose), and Team Chat opens automatically if that account also has channel access.
+You can sign in directly inside Team Chat, or under **Settings** → **Account** (labeled **Team Chat** in Firehose 1.5.0). In Firehose 1.6.0 and later, **Settings** → **Account** accepts any activated Firehose account so customers can [send feedback](/feedback/#send-feedback-about-firehose), and Team Chat opens automatically if that account also has channel access.
 
 1. In **Email address**, enter the address that has Team Chat access, such as `alex@example.com`.
 2. Select **Send code**.
@@ -46,10 +46,12 @@ Use the latest sign-in code before the expiration time shown on screen (codes la
 
 Firehose remembers your sign-in on that browser or device. To sign out, open **Settings** > **Account** and select **Sign out**.
 
+In Firehose 1.6.0 and later, signing out or switching accounts clears the previous account’s Team Chat messages, draft, unread count, and Team Chat notifications from this device. The new account’s chat shows **Connecting…** until it loads.
+
 ## Send a message
 
 1. Select the message box at the bottom of the conversation, which shows **Message team… (Enter)** (accessible label **Message team**).
-2. Type your message and press Enter, or select **Send** (the **Send** button and **Sending…** state were added after 1.5.0). Wait for **Sending…** to finish.
+2. Type your message and press Enter, or select **Send** (the **Send** button and **Sending…** state were added in Firehose 1.6.0). Wait for **Sending…** to finish.
 
 ```text
 Heads up: I'm rebasing fix/blank-name onto main. Please hold merges for 10 minutes.
@@ -67,7 +69,7 @@ When a teammate sends a message while you're signed in and Firehose is open, you
 
 - Messages are plain text. You can't attach files, images, or sessions.
 - You can't edit or delete a message after you send it. Don't post secrets, tokens, or private customer data.
-- On builds after 1.5.0, Team Chat shows the newest 100 messages (Firehose 1.5.0 loaded up to 100 messages from the start of the channel). If you scroll up, new messages don’t pull you back to the bottom; select **New messages** to jump to the latest.
+- In Firehose 1.6.0 and later, Team Chat shows the newest 100 messages (Firehose 1.5.0 loaded up to 100 messages from the start of the channel). If you scroll up, new messages don’t pull you back to the bottom; select **New messages** to jump to the latest.
 - There's no online or offline indicator for teammates.
 - To slow down abuse, you must wait 60 seconds between code requests, and you can request up to five codes for one address in an hour. After five wrong codes, request a new one.
 

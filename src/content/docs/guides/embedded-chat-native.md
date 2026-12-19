@@ -1,18 +1,18 @@
 ---
 title: "Add Firehose chat to a React Native app"
 description: "Connect a private development screen to an existing Firehose session and check that messages reach the right agent."
-verified: "2026-12-16"
-evidence: ["embed-native"]
+verified: "2026-12-18"
+evidence: ["embed-native", "v160-release-notes"]
 ---
 
 Add a native chat screen inside a React Native development build so you can ask an agent for changes while testing the app on your phone. If you’re working on a website, use the [web page guide](/guides/embedded-chat/) instead.
 
-**Availability:** `@okthink-ai/firehose-chat` and its server routes were added after Firehose 1.5.0 and are not in the 1.5.0 release. The package has been verified in unit/component tests and an Android consumer build; it has not yet been tested on iOS.
+**Availability:** `@okthink-ai/firehose-chat` and its server routes were added in Firehose 1.6.0. They aren't available in Firehose 1.5.0. The package has been verified in unit/component tests and an Android consumer build; it has not yet been tested on iOS.
 
 ## Check what you need
 
 - React 19 or later and React Native 0.79 or later (Expo SDK 53 or later resolves the packed archive without extra Metro configuration).
-- A Firehose server with embedded chat, added after 1.5.0. Open the server’s HTTPS address on your phone first so you know the device can reach it. See [Connect from another device](/getting-started/connect/#open-firehose-from-your-other-devices).
+- A Firehose server running Firehose 1.6.0 or later. Open the server’s HTTPS address on your phone first so you know the device can reach it. See [Connect from another device](/getting-started/connect/#open-firehose-from-your-other-devices).
 - The Firehose chat package archive (`.tgz`). The package isn’t published on npm; obtain the archive from the Firehose build.
 
 Keep this screen out of public builds. It opens an existing agent session, including its conversation and the ability to send instructions with the agent’s permissions. This example assumes your device can already reach your Firehose server over your tailnet.

@@ -1,15 +1,15 @@
 ---
 title: "Ask clarifying questions"
 description: "Choose an interview depth, answer decisions, and send the answers to the session that should continue."
-verified: "2026-12-16"
-evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model", "conversation-activity", "codex-cards"]
+verified: "2026-12-18"
+evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model", "conversation-activity", "codex-cards", "v160-release-notes"]
 ---
 
 Answer a question directly in Chat when the agent asks. To gather several decisions before implementation, [start your own questionnaire](#before-you-begin).
 
 ## Answer a Codex question in Chat
 
-On builds after Firehose 1.5.0, an interactive Codex session started from Firehose (via **New session**, **New worktree**, **Create session to fix**, or switching an existing chat to Codex) can show a question card when the connected Codex runtime supports it. For example, Codex might ask what a greeting should say when the name is blank.
+In Firehose 1.6.0 and later, an interactive Codex session started from Firehose (via **New session**, **New worktree**, **Create session to fix**, or switching an existing chat to Codex) can show a question card when the connected Codex runtime supports it. For example, Codex might ask what a greeting should say when the name is blank.
 
 1. Choose one option for each question. When **Type your answer...** appears, you can enter your own response instead.
 2. Check every question. **Submit** stays disabled until every question has a nonempty answer.
@@ -21,7 +21,7 @@ Codex can still ask questions in an ordinary chat message—if it does, reply in
 
 ## Answer a Claude Code question in Chat
 
-When Claude Code shows its **Review your answers** card after a questionnaire, review your choices and select **Submit answers** to send them or **Cancel** to stop. (Builds after Firehose 1.5.0 recognize this review card with or without Claude Code’s “Ready to submit your answers?” line.) For a question written as an ordinary message, type your reply in Chat.
+When Claude Code shows its **Review your answers** card after a questionnaire, review your choices and select **Submit answers** to send them or **Cancel** to stop. (Firehose 1.6.0 and later recognize this review card with or without Claude Code’s “Ready to submit your answers?” line.) For a question written as an ordinary message, type your reply in Chat.
 
 ## Before you begin
 

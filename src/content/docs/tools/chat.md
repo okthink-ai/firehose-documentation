@@ -1,8 +1,8 @@
 ---
 title: "Chat and follow-ups"
 description: "Send useful requests, follow an agent\u2019s work, and decide when to send another message."
-verified: "2026-12-16"
-evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity", "codex-cards", "mobile-status"]
+verified: "2026-12-18"
+evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity", "codex-cards", "mobile-status", "v160-release-notes", "v160b-chat"]
 ---
 
 Give your agent a clear task, follow its response, and keep the conversation moving when more information is needed.
@@ -32,13 +32,21 @@ A session that stops showing activity may have finished its turn or need help. R
 
 To read earlier parts of a long conversation, scroll up. Earlier messages load automatically as you near the top; you can also select **Load earlier messages**. The button may include a count, such as **Load 50 earlier messages** or **Load earlier messages (35 more)**. Tables that the agent writes in Markdown appear as tables.
 
-On builds after 1.5.0, if Codex shows a [question card](/tools/questions/#answer-a-codex-question-in-chat), answer every question and select **Submit**. If it asks in a regular message, reply in the message box.
+In Firehose 1.6.0 and later, if Codex shows a [question card](/tools/questions/#answer-a-codex-question-in-chat), answer every question and select **Submit**. If it asks in a regular message, reply in the message box.
 
 ### What’s inside Work?
 
-On builds after 1.5.0, Codex replies and progress updates stay visible in the conversation instead of being folded away. Expand **Work** to inspect commands, file edits, and searches. A **FAILED** badge on a command inside **Work** can mean the agent tried an approach and recovered on a later step—read the following message to see whether you need to act.
+In Firehose 1.6.0 and later, Codex replies and progress updates stay visible in the conversation instead of being folded away. Expand **Work** to inspect commands, file edits, and searches. A **FAILED** badge on a command inside **Work** can mean the agent tried an approach and recovered on a later step—read the following message to see whether you need to act.
 
-In a long Claude Code conversation (builds after 1.5.0), select **Latest prompt** when it appears (it reads **Loading prompt...** while searching) to jump back to your most recent request. If Firehose can’t find your prompt in recent history, select **Load earlier messages** to keep looking.
+**Work** isn’t only for Codex. In Firehose 1.6.0 and later:
+
+- Codex subagent work joins the same **Work** summary as the main agent’s, in the order it happened. The summary names who did the work: **Main agent**, `Subagent ·` followed by the subagent’s name, a count such as **2 agents**, or **Multiple authors**.
+- Antigravity’s reasoning, tool calls, and results also group into **Work** within each reply.
+- The summary line shows counts such as **1 failed** or **2 cancelled**, and **Running** while steps are still in progress.
+
+Codex and Antigravity summaries stay closed until you open them, even when a step failed, so check the summary line for a failed count.
+
+In a long Claude Code conversation (Firehose 1.6.0 and later), select **Latest prompt** when it appears (it reads **Loading prompt...** while searching) to jump back to your most recent request. If Firehose can’t find your prompt in recent history, select **Load earlier messages** to keep looking.
 
 If you’re testing a local web app on a build with embedded chat, you can also [open this conversation inside your page](/guides/embedded-chat/).
 
@@ -47,7 +55,7 @@ If you’re testing a local web app on a build with embedded chat, you can also 
 | What you see | What to check next |
 | --- | --- |
 | Animated activity and the current action | Follow the work in Chat; a long command may need time |
-| An icon in place of the animated cube on Android | On builds after 1.5.0, a fallback icon can appear while the cube loads or recovers. Check the activity text and the latest reply before interrupting. |
+| An icon in place of the animated cube on Android | In Firehose 1.6.0 and later, a fallback icon can appear while the cube loads or recovers. Check the activity text and the latest reply before interrupting. |
 | **Idle** | Read the latest response: the turn may be finished or the agent may need information |
 | **Stopping...** | Firehose has received your stop action; wait for the state to settle before sending another interruption |
 | **Closing...** | A session close is in progress; follow the close or cleanup notice |

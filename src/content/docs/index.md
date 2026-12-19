@@ -1,8 +1,8 @@
 ---
 title: "Put your agents to work."
 description: "Start an agent, follow its work, and review the result with practical Firehose guides."
-verified: "2026-12-16"
-evidence: ["launch", "chat", "diff", "questions", "connection", "install", "wf-panel", "wf-generate", "gh-issues-panel", "guided-project", "embed-web", "throughput-beta"]
+verified: "2026-12-18"
+evidence: ["launch", "chat", "diff", "questions", "connection", "install", "wf-panel", "wf-generate", "gh-issues-panel", "guided-project", "embed-web", "throughput-beta", "v160-release-notes"]
 tableOfContents: false
 ---
 
@@ -21,9 +21,9 @@ Give a coding agent a task. Follow the conversation, answer its questions, and r
 - **[Review the result](/tools/diff/)**
   Read the changed lines and decide what needs another pass.
 
-## Try features added after 1.5.0
+## What's new in Firehose 1.6.0
 
-On builds after Firehose 1.5.0 (not in the 1.5.0 release), you can [create a project from a description](/guides/create-project/), [put an agent conversation beside your local web app](/guides/embedded-chat/), or turn on the [Team Throughput beta](/tools/team-throughput/) to review activity in a GitHub organization you own.
+In Firehose 1.6.0 and later, you can [create a project from a description](/guides/create-project/), [put an agent conversation beside your local web app](/guides/embedded-chat/), or turn on the [Team Throughput beta](/tools/team-throughput/) to review activity in a GitHub organization you own.
 
 ## Know where the work happens
 

@@ -1,8 +1,8 @@
 ---
 title: "Choose a provider and check usage"
 description: "Get a provider ready on the server, understand each provider’s launch controls, and distinguish usage indicators from billing."
-verified: "2026-12-16"
-evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout", "rv-providers-pi-error", "model-audio"]
+verified: "2026-12-18"
+evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout", "rv-providers-pi-error", "model-audio", "v160-providers"]
 ---
 
 Choose an agent provider that can do your task, get it ready on the server, and find where to check availability and usage.
@@ -17,7 +17,7 @@ Choose an available model, check [permissions](/reference/agent-permissions/), a
 
 ## Get each provider ready
 
-Firehose 1.5.0 can start sessions with these providers. The names match the provider buttons at **Choose an agent**. Run these commands in a terminal on the computer running Firehose.
+Firehose 1.5.0 and 1.6.0 can start sessions with these providers. The names match the provider buttons at **Choose an agent**. Run these commands in a terminal on the computer running Firehose.
 
 | Provider | What the server needs |
 | --- | --- |
@@ -72,12 +72,16 @@ Attachment handling also differs: an agent may receive native content or a stage
 
 ## Choose a Codex model for your next message
 
+In Firehose 1.6.0 and later, new Codex sessions and new Codex workflow steps default to **GPT-6.2 Sol**. (Firehose 1.5.0 defaulted to **GPT-5.6 Sol**.) If your Codex installation reports that it no longer offers the default, Firehose starts the model Codex lists instead.
+
 1. Select the model button below the message box to open **Model and effort**.
 2. Choose a model, then choose **Model default** to use its usual reasoning effort or pick a specific effort level.
-3. On builds after Firehose 1.5.0, check any replacement note shown for a retired model. Firehose moves existing sessions to a retired model’s listed replacement on their next turn and re-checks availability when you save.
+3. In Firehose 1.6.0 and later, check any replacement note shown for a retired model. Firehose re-checks availability when you save.
 4. Select **Confirm** (or **Cancel** to leave the setting unchanged).
 
 **Expected result:** the new model and effort apply to your next turn. If the model you picked was retired before confirmation, Firehose refreshes the options without saving so you can choose an available model.
+
+When Codex retires a model, a session that uses it moves to the replacement Codex names the next time the session starts or resumes a conversation thread or starts a new turn. A turn already in progress isn’t interrupted. The conversation shows a **Codex model replaced** notice that names the replacement and, when Codex reports one, the retirement date. Firehose 1.5.0 doesn’t move existing sessions this way.
 
 If an older installation offers only an **Effort** control, use it to change effort and start a new session to switch models. For [MP3 attachments](/tools/attachments/#send-an-mp3-to-codex), make sure the model handling your next message supports audio.
 

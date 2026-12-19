@@ -1,8 +1,8 @@
 ---
 title: "Give an agent a file or screenshot"
 description: "Attach relevant evidence, confirm upload and delivery, and understand the copy stored in the project."
-verified: "2026-12-16"
-evidence: ["attachments", "chat", "closing", "layout", "model-audio"]
+verified: "2026-12-18"
+evidence: ["attachments", "chat", "closing", "layout", "model-audio", "v160-release-notes", "v160b-attachments"]
 ---
 
 Add a screenshot or file to a request so the agent can use concrete evidence when investigating a task.
@@ -18,7 +18,7 @@ Attaching a file copies it to the server workspace. It does not replace an appli
 1. Select **Add attachment**, the **+** button at the left of the message box's lower row.
 2. Choose **Photos** or **Files** when that menu is offered. Some configurations open the file picker directly.
 3. Select the file. Check its preview or filename and upload status. If it shows progress, let that finish before sending. For an error, read the message and use **Retry** when offered.
-4. Add a request that explains what to inspect, then press Enter or select the round arrow button to send.
+4. Add a request that explains what to inspect, then select the round arrow button to send. In a web browser on a computer, you can also press Enter. In the Android app (Firehose 1.6.0 and later), Enter adds a new line, even on a physical keyboard.
 
 For example:
 
@@ -33,7 +33,7 @@ Treat the screenshot as evidence of the visible result, not proof of its cause.
 
 ## Send an MP3 to Codex
 
-On builds after Firehose 1.5.0 with native audio support, Codex can listen directly to an attached MP3 when the selected model accepts audio.
+In Firehose 1.6.0 and later, Codex can listen directly to an attached MP3 when the selected model accepts audio.
 
 1. [Choose an audio-capable Codex model](/reference/providers-and-usage/#choose-a-codex-model-for-your-next-message) before sending.
 2. Attach a nonempty `.mp3` file of 50 MB or less using **Add attachment**.

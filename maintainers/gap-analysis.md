@@ -12,6 +12,16 @@ verification described in [product-inventory.md](product-inventory.md) before it
 
 On December 8, 2026, every published-page fix and every new page in sections 1 and 2 was drafted from source inspection, except where a writer found the proposed content misleading (the public route and iOS sign-in in Connect). The [backlog](backlog.md) tracks live walkthroughs and the product decisions that remain.
 
+## Firehose 1.6.0
+
+On December 18, 2026, the 1.6.0 release notes were checked against the docs and against okthink-ai/firehose `main` at `0eca809`, where every listed pull request is merged.
+
+- **Already covered** by the post-1.5.0 docs update (#11): Team Throughput, embedded chat for web and React Native, creating a project from a description, Codex question cards, workflow **Merged** status, per-session Diff restore, workspace document links, mobile Quick Open from session search, Codex **Work** grouping, MP3 audio for Codex, the Codex model picker and retirement handling, Claude **Latest prompt**, Submit feedback sign-in, Team Chat mobile navigation and newest 100 messages, PID-reuse recovery, Android update reliability, and Claude Code **Review your answers** screens.
+- **Closed on December 18:** pages now name Firehose 1.6.0 instead of "builds after 1.5.0"; Workflows adds the 100-merged-pull-request window and that triggers treat a merged run as finished successfully; the Firehose API docs list `merged`; the providers page names **GPT-6.2 Sol** as the Codex default.
+- **Left out on purpose:** faster startup, bottom-sheet dialogs, Android status-bar icons, the thinking animation and Stop position, the daemon disconnect fix, and the Android toast crash fix change no user steps.
+- **Changes merged after the release notes (closed on December 18):** 19 more changes on `main` ship in 1.6.0. Docs now cover the 1.5.0-to-1.6.0 upgrade steps, `firehose update` refusing while the systemd service runs and `--stop-service`, the verified service restart and its new messages, the new `update`/`switch` output, the Network monitor, chat download cards, **Work** grouping for Codex subagents and Antigravity, embedded-chat send states, Android Enter adding a new line, Team Chat clearing on sign-out, **Latest Sol** and file-only workflow settings (**Review focus**, `requireValidation`), and `restartWithDefinition`. Fast Quality is a workflow file in Firehose's own repository, not a built-in, so it is not documented.
+- **Before publishing:** 1.6.0 was not tagged yet and `CHANGELOG.json` had no 1.6.0 entry. Publish these pages when the release ships. Install now links to the latest release's APK.
+
 ## Summary
 
 The guides were written against Firehose 1.0.1 and partly updated for 1.2.0.

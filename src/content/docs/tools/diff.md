@@ -1,8 +1,8 @@
 ---
 title: "Review changes with Diff"
 description: "Choose the right comparison, inspect changed lines, and decide what to fix next."
-verified: "2026-12-16"
-evidence: ["diff", "diff-comparisons", "git-refresh", "layout", "workspace-restore"]
+verified: "2026-12-18"
+evidence: ["diff", "diff-comparisons", "git-refresh", "layout", "workspace-restore", "v160-release-notes"]
 ---
 
 Inspect the changes in your session’s repository before accepting an agent’s result. Start by choosing the question you want the diff to answer.
@@ -50,7 +50,7 @@ Images, binary files, and files exceeding display limits may have a different pr
 
 ### Switch tasks without losing your place
 
-On builds after Firehose 1.5.0, each session remembers its open Diff file, view, and reading position when you switch sessions. Return to the original session to pick up where you left off. Closing the file clears that selection. If the file has disappeared, Firehose takes you back to **Changes**.
+In Firehose 1.6.0 and later, each session remembers its open Diff file, view, and reading position when you switch sessions. Return to the original session to pick up where you left off. Closing the file clears that selection. If the file has disappeared, Firehose takes you back to **Changes**.
 
 ## 3. Check commits and working edits separately
 

@@ -1,13 +1,13 @@
 ---
 title: "Prepare a project for an agent"
 description: "Check instructions, dependencies, configuration, and existing failures before asking for changes."
-verified: "2026-12-16"
-evidence: ["launch", "project-setup", "terminal", "example", "layout", "guided-project"]
+verified: "2026-12-18"
+evidence: ["launch", "project-setup", "terminal", "example", "layout", "guided-project", "v160-release-notes"]
 ---
 
 Give the agent a workspace where you can reproduce the problem and check its work. Finish this preparation before asking it to implement a change.
 
-On builds after Firehose 1.5.0, if you need a new folder and a first version of your app, [create a project from a description](/guides/create-project/) first.
+In Firehose 1.6.0 and later, if you need a new folder and a first version of your app, [create a project from a description](/guides/create-project/) first.
 
 ## Before you begin
 
