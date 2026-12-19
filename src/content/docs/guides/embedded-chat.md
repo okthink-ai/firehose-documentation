@@ -2,7 +2,7 @@
 title: "Add Firehose chat to a web page"
 description: "Open an existing agent conversation beside your local web app, send a test message, and request a change to a specific element."
 verified: "2026-12-18"
-evidence: ["embed-web", "v160-release-notes"]
+evidence: ["embed-web", "v160-release-notes", "v160b-embedded-chat"]
 ---
 
 Keep your local web app open while you ask the agent working on it for changes. A small chat button opens the same conversation you see in Firehose, and optional page annotations let you point at a specific element—such as a button in your reading list—and ask the agent to update it.
@@ -74,5 +74,9 @@ Each annotation includes the page path and details about the selected element or
 | The agent is still replying | Check **Send after current reply** when available so your follow-up queues until the current reply finishes. |
 | A question or approval appears | Read it carefully before choosing—an approval takes effect on the first press. If the card shows **Waiting for you in Firehose**, answer it in the Firehose tab instead. |
 | **Not sent** | Fix the cause and select **Retry**, or select **Dismiss** to unblock later messages (an earlier failed send holds newer messages behind it). If you’re unsure whether a message arrived, check the Firehose tab before retrying. |
+| **Waiting to send…**, **Sending…**, or **Queuing…** | Wait. Messages go out one at a time, in the order you sent them. **Queued** means the message will reach the agent after its current reply. |
+| **Blocked by an earlier send.** | An earlier message failed or couldn’t be confirmed. Resolve that message first, or select **Dismiss** on this one to drop it. |
+| **Delivery is unconfirmed. A matching message appears above.** | The message may already have arrived. Check the conversation and the Firehose tab. This row offers only **Dismiss**, not **Retry**, so you don’t send it twice. |
+| **Dismiss to resume sending waiting messages.** | Select **Dismiss** on that message to let the messages behind it send. |
 
 To remove embedded chat, delete the `<script>` tag and reload the page. To stop the agent too, [close the session in Firehose](/guides/finish-a-task/).

@@ -2,12 +2,12 @@
 title: "Keep Firehose up to date"
 description: "Notice when a new Firehose release is out, read what changed, install it from the terminal, and confirm the version you are running."
 verified: "2026-12-18"
-evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions", "mobile-status", "v160-release-notes"]
+evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions", "mobile-status", "v160-release-notes", "v160b-update-upgrade", "v160b-update-restart"]
 ---
 
 Install a new Firehose release when one comes out, and check which version your computer runs. You will see where Firehose tells you about an update, read what changed, run the update, and confirm the result.
 
-These steps cover Firehose 1.5.0 and later. The [Android update banner](#update-the-android-app) and [Android interface checks](#check-the-android-interface-after-an-update) describe changes added in Firehose 1.6.0.
+These steps cover Firehose 1.5.0 and later. If you run Firehose 1.5.0 now, read [Upgrade from Firehose 1.5.0](#upgrade-from-firehose-150) before you install 1.6.0. The [Android update banner](#update-the-android-app) and [Android interface checks](#check-the-android-interface-after-an-update) describe changes added in Firehose 1.6.0.
 
 ## Before you begin
 
@@ -17,21 +17,74 @@ You need:
 - A terminal on the computer that runs Firehose. Updates are installed from the terminal, not from the dashboard.
 - An internet connection on that computer. Firehose downloads releases from GitHub.
 
-Updating restarts the Firehose server. Your agent sessions keep running: they run in tmux and in the agent daemon, separately from the server. The dashboard loses its connection for a moment and then reconnects.
+Updating restarts the Firehose server. The dashboard loses its connection for a moment and then reconnects.
+
+What happens to running agent work depends on how Firehose runs:
+
+- **macOS login service, or a server you started yourself:** agent sessions keep running. They run in tmux and in the agent daemon, separately from the server.
+- **Linux login service (systemd):** the service must be stopped before an update, and stopping it also stops the agent daemon and the agent processes running inside the service. Let agent turns and child tasks finish before you update. Saved conversations can still be reopened afterward, even if a turn was interrupted.
+
+## Upgrade from Firehose 1.5.0
+
+Follow these steps once, when you move from Firehose 1.5.0 to 1.6.0. The `firehose update` command that ships with 1.5.0 can report `Now running` while the old server is still the one answering, so use the 1.6.0 installer for this upgrade instead. Later updates from 1.6.0 use `firehose update` as described in [Install the update](#install-the-update).
+
+1. Let running agent turns and child tasks finish, and don't start new work until the upgrade is done.
+2. Stop Firehose 1.5.0 if your setup needs it:
+   - **Linux with the login service (systemd):** in a terminal where you are logged in as yourself, not from an agent session inside Firehose, run:
+
+     ```sh
+     systemctl --user stop firehose.service
+     ```
+
+   - **A server you started with `firehose serve`:** press Control-C in the terminal running it.
+   - **macOS with the login service (launchd):** leave it running. The installer restarts it for you.
+3. Run the installer:
+
+   ```sh
+   curl -fsSL https://okthink.ai/install.sh | bash
+   ```
+
+   The installer keeps the port you chose before. If you installed Firehose in a folder other than `~/.firehose`, name it with `--dir`, replacing the placeholder path:
+
+   ```sh
+   curl -fsSL https://okthink.ai/install.sh | bash -s -- --dir /path/to/your/install
+   ```
+
+**Expected result:**
+
+- **Linux login service:** the installer switches to 1.6.0 and starts the stopped service again. It waits until the new server answers for this install before it reports success.
+- **macOS login service:** the installer restarts the service on 1.6.0 and checks that it answers. If 1.6.0 does not start, it switches back to 1.5.0 and restarts that.
+- **A server you started yourself:** the installer makes 1.6.0 current and says `Firehose was installed and left stopped`. Start it again with `firehose serve`, or with `firehose service install` to start it at login.
+
+Then [confirm the version you are running](#confirm-the-version-you-are-running). `firehose version` and the server's `"serverVersion"` should both say `1.6.0`, and the server's `"cwd"` should name your install folder (`~/.firehose` by default).
+
+**If it does not work:**
+
+- **`ERROR: Upgrade deferred: the systemd user service is active.`** The service is still running. Let agent work finish, run `systemctl --user stop firehose.service`, and run the installer again.
+- **`ERROR: Upgrade deferred: the systemd user service is failed.`** Confirm no agent work is still running, run `systemctl --user reset-failed firehose.service`, and run the installer again.
+- **`ERROR: Upgrade deferred: the systemd user service could not be checked.`** Run the installer from your own login session, where `systemctl --user` works, not from `sudo` or another user.
+- **The Linux service is still stopped after the installer finishes.** Check that nothing else uses port 4801 (or the port you chose), then run `systemctl --user start firehose.service`.
+- **The dashboard still shows 1.5.0.** Reload the page. If `"serverVersion"` is still `1.5.0`, stop that server as in step 2 and run the installer again.
 
 ## Notice that an update is available
 
 While Firehose runs, it checks for a new release about once a day. It also checks when you open the dashboard, if the last check was more than an hour ago. When a newer release exists, Firehose tells you in three places:
 
-- **A banner across the top of the dashboard**, such as `Firehose 1.5.1 is available (you have 1.5.0). Run firehose update in a terminal to install it.` Select **What's new** to open the release's page, or **Dismiss** to hide the banner. Dismissing hides it for that release only, in that browser; it appears again when the next release comes out.
+- **A banner across the top of the dashboard**, such as `Firehose 1.6.1 is available (you have 1.6.0). Run firehose update in a terminal to install it.` Select **What's new** to open the release's page, or **Dismiss** to hide the banner. Dismissing hides it for that release only, in that browser; it appears again when the next release comes out.
 - **The Local services menu.** Select the power icon labeled **Local services** in the bar along the bottom of the window. The menu shows **Update available** with the version and `run firehose update`.
 - **The terminal.** `firehose status` and `firehose version` end with a line such as:
 
   ```text
-  A new Firehose release is available: 1.5.1 (you have 1.5.0). Run `firehose update` to install it.
+  A new Firehose release is available: 1.6.1 (you have 1.6.0). Run `firehose update` to install it.
   ```
 
-The version numbers here are examples.
+In Firehose 1.6.0 and later, when the Linux login service (systemd) runs Firehose, all three places instead ask you to finish running agent turns and child tasks, and show a longer command to run in a login terminal outside the service. For the default install folder it looks like this, with your home folder in place of `/home/you`:
+
+```sh
+CM_HOME='/home/you/.firehose' CM_RUNTIME_ROOT='/home/you/.firehose' '/home/you/.firehose/current/bin/firehose' update --stop-service
+```
+
+Copy the command Firehose shows you, because it names your install folder. The version numbers here are examples.
 
 To check yourself at any time, run:
 
@@ -39,7 +92,7 @@ To check yourself at any time, run:
 firehose update --check
 ```
 
-It only reports; it changes nothing. Expect either `[update] Firehose 1.5.0 is up to date (latest 1.5.0)` or `[update] Firehose 1.5.1 is available (running 1.5.0)`.
+It only reports; it changes nothing. In Firehose 1.6.0, expect either `[update] Firehose CLI 1.6.0 is up to date (latest 1.6.0)` or `[update] Firehose 1.6.1 is available (selected 1.6.0)`. Firehose 1.5.0 prints `Firehose 1.5.0 is up to date (latest 1.5.0)` or `Firehose 1.6.0 is available (running 1.5.0)`.
 
 ## Read what changed
 
@@ -56,18 +109,34 @@ The Changelog comes with the version you run, so it shows a new release only aft
 
 ## Install the update
 
-1. Open a terminal on the computer that runs Firehose.
-2. Run:
+These steps apply once you run Firehose 1.6.0 or later. To leave 1.5.0, [upgrade from Firehose 1.5.0](#upgrade-from-firehose-150) first.
 
-   ```sh
-   firehose update
-   ```
+1. Open a terminal on the computer that runs Firehose. On Linux with the login service, use a terminal where you are logged in as yourself, not an agent session inside Firehose.
+2. If the Linux login service (systemd) runs Firehose, let running agent turns and child tasks finish.
+3. Run the command for your setup:
 
-3. Wait for it to finish. It downloads the release, checks its checksum, unpacks it, and switches to it. It ends with a line such as `[update] Now running 1.5.1`.
+   - **Linux with the login service (systemd):** the command from the update banner, which ends in `update --stop-service`. If you run `firehose` yourself, add `--stop-service`:
 
-If Firehose was running, the update starts the new version and keeps the previous one ready. If the new version does not start, Firehose switches back to the previous one so you are not left without a working server.
+     ```sh
+     firehose update --stop-service
+     ```
 
-If Firehose was not running and no login service is set up, the update only makes the new release the current one. It still ends with `Now running` and the new version, but no server starts. Start it with `firehose serve` or `firehose service install`. See the [command-line reference](/reference/cli/#firehose-service).
+   - **Everything else:**
+
+     ```sh
+     firehose update
+     ```
+
+4. Wait for it to finish. It downloads the release, checks its checksum and signature, unpacks it, and switches to it.
+
+**Expected result:** when a server was running, the update ends with a line such as `[update] Now running 1.6.1`. Firehose prints this only after the new server has answered for this install, with the new version, on several checks in a row.
+
+What the update does depends on how Firehose runs:
+
+- **Linux login service (systemd):** with `--stop-service`, the update stops the service after the download is verified, switches to the new release, and starts the service again. Without `--stop-service`, the update refuses to run while the service is active. If the new release does not start, Firehose switches the selection back to the previous release but leaves the service as it is; see [If something goes wrong](#if-something-goes-wrong).
+- **macOS login service (launchd):** the update restarts the service on the new release and checks it. If the check fails, Firehose switches back to the previous release, restarts the service, and checks it again.
+- **A server you started with `firehose serve`:** the update starts the new version and keeps the previous one ready. If the new version does not start, Firehose switches back to the previous one so you are not left without a working server.
+- **No server running and no login service:** the update only makes the new release current. It prints `Pointed current at` with the release folder, then `Installed 1.6.1 in` your install folder, and a reminder to check that the ports are free. No server starts. Start it with `firehose serve` or `firehose service install`. See the [command-line reference](/reference/cli/#firehose-service).
 
 Running the installer again, `curl -fsSL https://okthink.ai/install.sh | bash`, also upgrades Firehose and keeps the port you chose before.
 
@@ -107,7 +176,7 @@ You don't need this after `firehose update`, which restarts Firehose for you. Us
 
 An agent can also post a **Restart server** card in the conversation. Selecting it opens the same confirmation dialog.
 
-You can also restart from the terminal with `firehose restart`. When a login service runs Firehose, which is the usual setup, the command skips that check: it asks launchd or systemd to restart Firehose and waits for the server to answer. If the server doesn't come back, it reports that the service restarted Firehose but it did not answer on the port, and nothing switches back. See the [command-line reference](/reference/cli/#firehose-restart).
+You can also restart from the terminal with `firehose restart`. When a login service runs Firehose, which is the usual setup, the command skips the start check. In Firehose 1.6.0 and later, it first confirms that the server on the port belongs to this install, then asks launchd or systemd to restart Firehose. It waits until the server answers from this install, with the same build, and reports that its startup finished, on three checks in a row. If that doesn't happen in time, the command exits with an error and records the reason in `data/server-restart.log` inside the install folder, in a line such as `Could not verify the systemd restart on port 4801:` followed by the reason. Nothing switches back. See the [command-line reference](/reference/cli/#firehose-restart).
 
 ## Update the Android app
 
@@ -142,7 +211,20 @@ In Chat, look for the activity text beside **stop** while an agent works. A fall
 - **`firehose update` says `This is a source checkout`.** Your Firehose runs from source code. Update it with git, or [install a release](/getting-started/install/).
 - **`Release 1.5.1 has no build for this platform`.** The new release does not support your computer's system and processor yet. Stay on your current version.
 - **A download or checksum error.** Check the computer's internet connection, then run `firehose update` again. A failed download is not installed.
-- **The dashboard does not come back after an update or restart.** Wait a minute, then reload the page. If it still does not load, check the logs in `~/.firehose/logs` and run `firehose restart`. See [common problems](/troubleshooting/common-problems/).
+- **`Release identity mismatch: expected version …`.** The downloaded release is not the version, build, or platform the release list promised, so Firehose did not install it. Run `firehose update` again later. If you use a custom release list (`--index-url`), ask its publisher to fix it.
+- **`Upgrade deferred: the systemd user service is active.`** Run the update with `--stop-service`, or let agent work finish, run `systemctl --user stop firehose.service`, and retry.
+- **`Upgrade deferred: the systemd user service is failed.`** Confirm no agent work is still running, run `systemctl --user reset-failed firehose.service`, and retry.
+- **`Upgrade deferred: the systemd user service could not be checked.`** Run the command from your own login session, where `systemctl --user` works.
+- **`Run the update from a login terminal outside the Firehose service.`** You ran `--stop-service` from inside Firehose, for example from an agent session. Open a normal terminal and run it there.
+- **`Cannot stop firehose.service because this installation does not own it.`** `--stop-service` works only when this install's systemd login service runs Firehose. On macOS, or without a login service, run `firehose update` without it.
+- **`Cannot verify Firehose listener ownership on port 4801` or `Unable to verify listener ownership on port 4801 with lsof`.** Firehose could not confirm that the server on that port belongs to this install, so it did not touch it. Install `lsof` if it is missing. Otherwise check what is using the port, and leave servers that belong to another install alone.
+- **`Release 1.6.1 did not become healthy:` followed by a reason.** The new release did not finish starting. Firehose switches back to the previous release when it can. On Linux with the login service, Firehose then asks you to let agent work finish, stop the service, and run `systemctl --user start firehose.service` so the previous release loads. Check the logs in `~/.firehose/logs` (on Linux, also `journalctl --user -u firehose`) before you retry.
+- **The update stopped with an error and the Linux service is still stopped.** Fix the reported problem, then run `systemctl --user start firehose.service`.
+- **`Installed 1.6.1. Managed startup is unverified.`** The server answered with the expected version, but it did not report its build or whether its sessions finished restoring. Open the dashboard and check that your sessions are back.
+- **`Firehose 1.6.1 is already installed, but managed startup is degraded:` followed by a reason.** The version is current, but the server could not restore its managed agent sessions. Check the logs in `~/.firehose/logs`, including `daemon.log`. The server keeps retrying in the background.
+- **`Firehose 1.6.1 is selected, but the server is running 1.6.0`.** An earlier update switched releases, but the old server is still running. `firehose update` retries the switch, keeping the running release as the fallback.
+- **`Firehose CLI` followed by a version, `is current, but this installation is still serving` followed by a different version.** The running server is not the selected release. Restart Firehose the way it normally runs: with its login service (`firehose restart`) or by stopping and starting `firehose serve` in its terminal. Then check the version again.
+- **The dashboard does not come back after an update or restart.** Wait a minute, then reload the page. If it still does not load, check the logs in `~/.firehose/logs` and run `firehose restart`. If `data/server-restart.log` in the install folder says `Could not verify the systemd restart` (or `launchd`), the service restarted but the new server did not confirm it was ready; the reason follows the colon. See [common problems](/troubleshooting/common-problems/).
 
 ## Continue
 

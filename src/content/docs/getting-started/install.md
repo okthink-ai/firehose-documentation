@@ -1,13 +1,13 @@
 ---
 title: "Install Firehose"
 description: "Install Firehose on your Mac or Linux computer with the one-line installer and open the dashboard."
-verified: "2026-12-08"
-evidence: ["install", "tailscale-setup", "layout", "ops-cli"]
+verified: "2026-12-18"
+evidence: ["install", "tailscale-setup", "layout", "ops-cli", "v160b-install-apk"]
 ---
 
 Install Firehose on the computer where your repositories live. When you finish, Firehose is running on that computer and its dashboard is open in your browser, ready to [activate](/getting-started/activate/).
 
-To connect from Android, download the APK from the [Firehose 1.5.0 GitHub release](https://github.com/okthink-ai/firehose-releases/releases/tag/v1.5.0).
+To connect from Android, download the APK (`firehose-<version>-android.apk`) from the [latest Firehose release on GitHub](https://github.com/okthink-ai/firehose-releases/releases/latest).
 
 The server installation steps below were written for Firehose 1.2.0.
 

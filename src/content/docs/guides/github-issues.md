@@ -2,7 +2,7 @@
 title: "Work from GitHub issues"
 description: "Browse, refine, close, and fix a project's GitHub issues, or turn a problem report into an issue and a fix."
 verified: "2026-12-18"
-evidence: ["gh-github-access", "gh-issues-panel", "gh-issue-refinement", "gh-issue-sessions", "gh-fix-my-problem", "gh-investigate", "rv-ghissues-filing", "merged-workflow", "v160-release-notes"]
+evidence: ["gh-github-access", "gh-issues-panel", "gh-issue-refinement", "gh-issue-sessions", "gh-fix-my-problem", "gh-investigate", "rv-ghissues-filing", "merged-workflow", "v160-release-notes", "v160b-github-issues"]
 ---
 
 Read a project's GitHub issues inside Firehose, ask an agent to sharpen one, and start work on it. You can also describe a problem in plain words and let Firehose investigate it, file an issue, and hand the fix to an agent.
@@ -70,7 +70,7 @@ The conversation stays attached to the issue. Ask follow-up questions in its mes
 2. In **Create issue session**, choose a provider and model and check its permission setting. See [agent permissions](/reference/agent-permissions/).
 3. Select **Create session**.
 
-**Expected result:** Firehose creates a new [worktree](/guides/workspaces/), a separate working folder on its own branch, and starts the agent there with instructions to fix the issue. The issue's button changes to **View session** while the agent works.
+**Expected result:** Firehose creates a new [worktree](/guides/workspaces/), a separate working folder on its own branch, and starts the agent there with instructions to fix the issue. While the session starts, the issue's button reads **Creating…** (added in Firehose 1.6.0). It changes to **View session** while the agent works.
 
 If you turned on **Show Workflows** in **Settings** > **Beta features**, an issue also offers **Run workflow…**, and **Fix with** followed by a workflow name when the project has one chosen for issues. See [Workflows](/guides/workflows/).
 

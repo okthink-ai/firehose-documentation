@@ -2,7 +2,7 @@
 title: "Start your first session"
 description: "Choose an existing project or a tiny practice project, start an agent, and check its answer."
 verified: "2026-12-18"
-evidence: ["launch", "settings", "chat", "diff", "example", "permissions", "project-creation", "layout", "gh-github-access", "gh-repo-clone", "guided-project", "v160-release-notes"]
+evidence: ["launch", "settings", "chat", "diff", "example", "permissions", "project-creation", "layout", "gh-github-access", "gh-repo-clone", "guided-project", "v160-release-notes", "v160b-first-session"]
 ---
 
 Start an agent and ask it to explain a small piece of code. You’ll finish with an answer you can check against the file.
@@ -42,7 +42,7 @@ If the name already exists, choose that project or use another name. If creation
 1. Select **New session** (the **+** at the top of the **Sessions** sidebar) and choose your repository at **Pick a project**.
 2. Select **Next: Choose a workspace**.
 3. Choose **Current checkout** to use that directory. For a separate task directory, see [workspace choices](/guides/workspaces/).
-4. At **Choose an agent**, choose a provider and an available model.
+4. At **Choose an agent**, choose a provider and an available model. In Firehose 1.6.0 and later, you may see **High load may delay builds or tests.** under the heading when the server is busy. You can still start the session; the agent's commands may just take longer.
 5. Check the permission controls described below, then select **Start session**.
 
 <figure class="product-capture">

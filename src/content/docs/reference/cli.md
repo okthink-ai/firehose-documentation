@@ -1,13 +1,13 @@
 ---
 title: "Firehose command-line reference"
 description: "Look up every firehose command, its options, and what it changes on the computer that runs Firehose."
-verified: "2026-12-09"
-evidence: ["ops-cli", "ops-cli-access", "ops-cli-lifecycle", "rv-cli-restart-update-uninstall"]
+verified: "2026-12-18"
+evidence: ["ops-cli", "ops-cli-access", "ops-cli-lifecycle", "rv-cli-restart-update-uninstall", "v160b-cli-update"]
 ---
 
 Use this page to look up a `firehose` command before you run it: what it does, which options it takes, and what it changes on your computer. For the few commands most people need, see [Manage Firehose from the terminal](/getting-started/install/#manage-firehose-from-the-terminal).
 
-This page describes Firehose 1.5.0.
+This page describes Firehose 1.5.0 and later. Changes in Firehose 1.6.0 are marked.
 
 ## Before you begin
 
@@ -63,7 +63,7 @@ Restarts the Firehose server.
 firehose restart
 ```
 
-- If the [login service](#firehose-service) runs Firehose, the command asks launchd (macOS) or systemd (Linux) to restart it and waits for the server to answer. It does not check the new server first and does not switch back if it fails. If the server doesn't answer in time, it stops with an error such as `systemd restarted Firehose, but it did not answer on port 4801`.
+- If the [login service](#firehose-service) runs Firehose, the command asks launchd (macOS) or systemd (Linux) to restart it. It does not check the new server first and does not switch back if it fails. In Firehose 1.6.0 and later, it first confirms that the server on the port belongs to this install. After the restart, it waits until the server answers from this install, with the same build, and reports that its startup finished, on three checks in a row. If that doesn't happen in time, the command exits with an error status and records the reason in the restart log (below), in a line such as `Restart failed: Error: Could not verify the systemd restart on port 4801:` followed by the reason. If Firehose can't tell whether the login service belongs to this install, it refuses and records `Cannot verify login service ownership for` your install folder; check that the registered service points at this install folder before you retry.
 - Otherwise, it checks that a fresh server can start, replaces the running one, and goes back to the previous server if the new one fails.
 
 The dashboard's **Restart server** control always checks the new server before it restarts. See [Restart the server from the dashboard](/guides/update/#restart-the-server-from-the-dashboard).
@@ -199,9 +199,12 @@ If `public on` stops, read its message. Common reasons:
 
 ### firehose update
 
-Downloads the newest Firehose release, checks its checksum, and switches to it. If Firehose is running, it starts the new version and keeps the old one ready, so a new version that fails to start does not leave you without a working server.
+Downloads the newest Firehose release, checks its checksum and signature, and switches to it. When a server was running, it ends with `Now running` and the new version once the new server has answered for this install.
 
-If no server is running and no login service is set up, `update` only makes the new release the current one. It still prints `Now running` and the new version, but nothing starts. Start it with `firehose serve` or [`firehose service install`](#firehose-service).
+- **Linux login service (systemd):** in Firehose 1.6.0 and later, `update` refuses while the service is running, with `Upgrade deferred: the systemd user service is active.` and instructions. Let agent turns and child tasks finish, then run `firehose update --stop-service` from a login terminal outside Firehose. It stops the service after the download is verified and starts it again on the new release. If the new release doesn't start, Firehose selects the previous release again but does not restart the service.
+- **macOS login service (launchd):** `update` restarts the service on the new release and checks it. If the check fails, it switches back to the previous release and restarts the service.
+- **A server you started with `firehose serve`:** `update` starts the new version and keeps the old one ready, so a new version that fails to start does not leave you without a working server.
+- **No server running and no login service:** `update` only makes the new release the current one. It prints `Pointed current at` with the release folder and `Installed` with the version and install folder, then a reminder to check the ports. Nothing starts. Start it with `firehose serve` or [`firehose service install`](#firehose-service). (Firehose 1.5.0 prints `Now running` here even though nothing starts.)
 
 ```sh
 firehose update --check
@@ -211,10 +214,13 @@ firehose update --check
 | --- | --- |
 | `firehose update` | Installs the latest release if it is newer than yours |
 | `firehose update --check` | Only reports whether a newer release exists. Changes nothing |
+| `firehose update --stop-service` | Added in Firehose 1.6.0. Stops this install's systemd login service before installing, then starts it again. Linux only; run it outside Firehose |
 
-When you are up to date, it prints a line such as `[update] Firehose 1.5.0 is up to date (latest 1.5.0)`. When a newer release exists, it prints `[update] Firehose 1.5.1 is available (running 1.5.0)`, then the download and switch steps if you did not pass `--check`. The version numbers here are examples.
+When you are up to date, Firehose 1.6.0 prints a line such as `[update] Firehose CLI 1.6.0 is up to date (latest 1.6.0)`. When a newer release exists, it prints `[update] Firehose 1.6.1 is available (selected 1.6.0)`, then the download and switch steps if you did not pass `--check`. Firehose 1.5.0 prints `is up to date` without `CLI`, and `running` instead of `selected`. The version numbers here are examples.
 
-Running the installer again also upgrades Firehose. See [Keep Firehose up to date](/guides/update/) for the whole routine.
+If the selected release is current but the running server is a different version, `update` prints `Firehose CLI` with the version, `is current, but this installation is still serving` with the running version, and `Restart this installation through its existing service manager or foreground terminal.` It exits with an error status.
+
+Running the installer again also upgrades Firehose. To leave Firehose 1.5.0, use the installer rather than `firehose update`. See [Keep Firehose up to date](/guides/update/) for the whole routine, including [upgrading from Firehose 1.5.0](/guides/update/#upgrade-from-firehose-150) and error messages.
 
 ### firehose uninstall
 
@@ -250,7 +256,9 @@ Your repositories and agent tools are not part of the install folder, and `unins
 firehose switch ~/.firehose/releases/1.5.0
 ```
 
-It takes the folder of an unpacked release. If Firehose is running, it starts the new release and switches back if the new one does not start. If no server is running and no login service is set up, it only makes the release current and never starts a server; it prints `Current release:` with the folder and suggests `firehose serve` or `firehose service install`. The `--no-start` option is accepted but makes no practical difference.
+It takes the folder of an unpacked release. If Firehose is running, it starts the new release and switches back if the new one does not start. If no server is running and no login service is set up, it only makes the release current and never starts a server; it prints `Pointed current at` with the folder and a reminder to check the ports before you start Firehose with `firehose serve` or `firehose service install`.
+
+In Firehose 1.6.0 and later, `--no-start` changes only the `current` link: it starts and restarts nothing. With a Linux login service, the service must be stopped first, with or without `--no-start`.
 
 ### firehose migrate
 
@@ -303,6 +311,7 @@ Prints the list of commands.
 - **`Refusing to start: the release ... failed integrity verification`:** files in the installed release changed after install. Run `firehose update`, or run the [installer](/getting-started/install/) again.
 - **`... can only be installed from a bundled release, not a source checkout` or a similar message:** `service`, `tailnet`, `public`, `update`, and `uninstall` work only on a Firehose installed with the installer.
 - **A restart did not finish:** check `data/server-restart.log` and `logs/` in the install folder, then run `firehose restart` again.
+- **`Upgrade deferred: the systemd user service is` followed by a state, or another update error:** see [Keep Firehose up to date](/guides/update/#if-something-goes-wrong).
 
 ## Continue
 

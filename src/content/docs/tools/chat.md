@@ -2,7 +2,7 @@
 title: "Chat and follow-ups"
 description: "Send useful requests, follow an agent\u2019s work, and decide when to send another message."
 verified: "2026-12-18"
-evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity", "codex-cards", "mobile-status", "v160-release-notes"]
+evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity", "codex-cards", "mobile-status", "v160-release-notes", "v160b-chat"]
 ---
 
 Give your agent a clear task, follow its response, and keep the conversation moving when more information is needed.
@@ -37,6 +37,14 @@ In Firehose 1.6.0 and later, if Codex shows a [question card](/tools/questions/#
 ### What’s inside Work?
 
 In Firehose 1.6.0 and later, Codex replies and progress updates stay visible in the conversation instead of being folded away. Expand **Work** to inspect commands, file edits, and searches. A **FAILED** badge on a command inside **Work** can mean the agent tried an approach and recovered on a later step—read the following message to see whether you need to act.
+
+**Work** isn’t only for Codex. In Firehose 1.6.0 and later:
+
+- Codex subagent work joins the same **Work** summary as the main agent’s, in the order it happened. The summary names who did the work: **Main agent**, `Subagent ·` followed by the subagent’s name, a count such as **2 agents**, or **Multiple authors**.
+- Antigravity’s reasoning, tool calls, and results also group into **Work** within each reply.
+- The summary line shows counts such as **1 failed** or **2 cancelled**, and **Running** while steps are still in progress.
+
+Codex and Antigravity summaries stay closed until you open them, even when a step failed, so check the summary line for a failed count.
 
 In a long Claude Code conversation (Firehose 1.6.0 and later), select **Latest prompt** when it appears (it reads **Loading prompt...** while searching) to jump back to your most recent request. If Firehose can’t find your prompt in recent history, select **Load earlier messages** to keep looking.
 

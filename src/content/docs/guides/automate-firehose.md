@@ -2,7 +2,7 @@
 title: "Let agents and scripts operate Firehose"
 description: "Install the Firehose Agent skill so agents can start and steer sessions, and start workflow runs from scripts."
 verified: "2026-12-18"
-evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers", "rv-automate-skill", "rv-automate-api", "embed-web", "embed-native", "v160-automate"]
+evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers", "rv-automate-skill", "rv-automate-api", "embed-web", "embed-native", "v160-automate", "v160b-automate"]
 ---
 
 Ask an agent to start another session, send it a follow-up, or run a Smart Review for you. Or start a workflow run from a script. Both use the same local API, or HTTP interface, that the Firehose dashboard uses. You don't need to know how Firehose is built to use either one.
@@ -135,6 +135,43 @@ curl -s --get "$API/workflow-runs/run-a1b2c3d4e5" --data-urlencode "cwd=$CWD" \
 ```
 
 A run is finished when its status is `completed`, `merged`, or `cancelled`. In Firehose 1.6.0 and later, `merged` means Firehose matched a merged pull request to the revision the run worked on; it counts as a successful finish, like `completed`. A run that is `paused` or `blocked` is waiting for you, for example to confirm a step. `message` says why. Open the run in the Workflows panel to continue it.
+
+### Restart a run with the current definition
+
+Added in Firehose 1.6.0. If you changed a workflow while a run of it is `paused` or `blocked`, you can restart that run from its first stage using the workflow as it's saved now. The run keeps its ID and worktree, and a [**Latest Sol**](/guides/workflows/#let-firehose-pick-the-newest-sol-model) step keeps the model the run already picked.
+
+1. Read the run's current position, or *cursor*:
+
+   ```sh
+   curl -s --get "$API/workflow-runs/run-a1b2c3d4e5" --data-urlencode "cwd=$CWD" | jq '.run.cursor'
+   ```
+
+2. Read the saved workflow's `digest` and the ID of its first step. Use the run's own worktree as `CWD`:
+
+   ```sh
+   curl -s --get "$API/workflows" --data-urlencode "cwd=$CWD" \
+     | jq '.workflows[] | select(.id == "wf-k3j9x2") | {digest, firstStep: .steps[0].id}'
+   ```
+
+3. Send the restart, replacing the placeholders with the values from steps 1 and 2:
+
+   ```sh
+   curl -s -X POST "$API/workflow-runs/run-a1b2c3d4e5/actions" \
+     -H 'Content-Type: application/json' \
+     --data-binary @- <<JSON | jq '.run.status, .error'
+   {
+     "cwd": "$CWD",
+     "action": "restartWithDefinition",
+     "definitionDigest": "<digest>",
+     "stepId": "<first-step-id>",
+     "expectedCursor": <cursor>
+   }
+   JSON
+   ```
+
+**Expected result:** the status is `active`, and the run starts again from the first stage. The workflow's first step must be turned on.
+
+If the restart would repeat a **Push** or **Create or update PR** stage that already finished, Firehose answers `409 publication_confirmation_required`. Add `"confirmPublication": true` to send it anyway. If the workflow changed again after you read its `digest`, you get `409 definition_conflict` and the run is unchanged; read the `digest` again and retry. If the run moved on after you read its cursor, you get `409 cursor_conflict`; read the cursor again.
 
 ## Start runs automatically with a trigger
 

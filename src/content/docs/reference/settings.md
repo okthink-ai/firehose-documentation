@@ -2,7 +2,7 @@
 title: "Projects, agents, and settings"
 description: "Find each Settings section, from project directories and server connection to API keys, beta features, and debugging tools."
 verified: "2026-12-18"
-evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch", "rv-settings-connection-voice", "feedback-account", "throughput-beta", "v160-release-notes"]
+evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch", "rv-settings-connection-voice", "feedback-account", "throughput-beta", "v160-release-notes", "v160b-settings-network"]
 ---
 
 Use this page to find a setting, see what it changes, and decide whether you need it. Most everyday work doesn’t require changing anything here.
@@ -187,6 +187,18 @@ Tools for diagnosing Firehose itself, not your project. You usually only need th
 - **Render highlighting**: **Render heatmap** highlights recent screen updates. It appears only in builds that support it.
 - **Claude Code**: **Claude Code prompt detection** is on by default. While it’s on, Firehose shows prompt cards and delivery warnings for Claude, and blocks the composer while Claude needs input. Turning it off hides those cards and warnings; queued messages still wait until Claude is ready. Leave it on unless you’re troubleshooting.
 - **Network statistics**: **Collect network statistics** records the server’s network use. It’s a server-wide setting that anyone connected to this server can change.
+
+### Network monitor
+
+The **Network monitor** shows the network use that **Collect network statistics** records. To open it, select the network item in the bar along the bottom of the window. Its tooltip reads **Open Network monitor**, or **Turn on Network monitoring** while collection is off; in that case Firehose first asks you to select **Turn On**.
+
+The monitor has tabs such as **Overview**, **HTTP requests**, and **Connection health**. At the bottom:
+
+- **Stop Network Monitoring** turns off **Collect network statistics** for the whole server and closes the monitor.
+- **Save redacted report** downloads a report for the selected time window. It appears only when monitoring is supported on this server.
+- **Close** closes the monitor and leaves collection on.
+
+On a phone, the monitor opens as a sheet from the bottom of the screen.
 
 ## Agent and model
 

@@ -2028,6 +2028,170 @@
         "server/routes/providers.ts",
         "apps/expo/src/features/workflows/workflowDraft.ts"
       ]
+    },
+    "v160b-files": {
+      "scope": "Chat download action: firehose-action download <path> block, Download <file name> card, Checking file…, size and type, per-platform saved messages (Download started., Saved to Downloads., Saved.), macOS save panel cancel returns to ready, error messages for 403/404/401; embedded chat recognizes only OTA action commands, so no download button there. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "docs/chat-actions.md",
+        "apps/expo/src/features/fileDownloads/ChatDownloadAction.tsx",
+        "apps/expo/src/features/fileDownloads/downloadActionProbe.ts",
+        "server/embed-chat/chat-actions.js"
+      ]
+    },
+    "v160b-chat": {
+      "scope": "Work summaries group Codex main-agent and subagent work with author labels (Main agent, Subagent · <name>, N agents, Multiple authors), N failed, N cancelled, Running; Antigravity reasoning and tool calls group into Work; Codex and Antigravity summaries do not auto-open on failure. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "apps/expo/src/components/Message/WorkBox.tsx",
+        "apps/expo/src/components/Message/AntigravityWork.tsx",
+        "apps/expo/src/components/Message/workBoxUtils.ts",
+        "apps/expo/src/components/Message/messageListProgress.ts"
+      ]
+    },
+    "v160b-attachments": {
+      "scope": "Enter sends only with a desktop keyboard on web or macOS; Android composer uses native multiline so Enter inserts a newline; Send button still sends. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "apps/expo/src/components/ChatInput/keyRouting.ts",
+        "apps/expo/src/components/ChatInput/SessionComposerEditor.tsx"
+      ]
+    },
+    "v160b-embedded-chat": {
+      "scope": "Embedded chat outgoing status text (Waiting to send…, Blocked by an earlier send., Sending…, Queuing…, Queued, unconfirmed delivery, Dismiss to resume sending waiting messages.) and Retry only for failed, Dismiss for failed, unknown, or held rows. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "server/embed-chat/shared-outbox.js",
+        "server/embed-chat/shared-outgoing-history.js",
+        "server/embed-chat/chat-view.js"
+      ]
+    },
+    "v160b-team-chat": {
+      "scope": "Sign-out or account switch clears previous account's Team Chat messages, draft, unread count, and chat notifications; new account shows Connecting… until its chat loads. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "apps/expo/src/components/TeamChat/TeamChatView.tsx"
+      ]
+    },
+    "v160b-github-issues": {
+      "scope": "Create session to fix shows loading label Creating… while the issue session is being created. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "apps/expo/src/components/IssuesPanel/IssueDetail.tsx"
+      ]
+    },
+    "v160b-first-session": {
+      "scope": "Choose an agent step shows High load may delay builds or tests. under the step title when host pressure is not normal; it does not disable Start session. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "apps/expo/src/components/Sidebar/NewSessionMenu/ProviderStep.tsx",
+        "apps/expo/src/components/Sidebar/NewSessionMenu.tsx"
+      ]
+    },
+    "v160b-update-upgrade": {
+      "scope": "Upgrade from Firehose 1.5.0 (stop-first, installer), firehose update under systemd (deferral messages, --stop-service, start after switch, rollback without restart), launchd restart/verify/restore, stopped standalone output (Pointed current at, Installed ... in ...), update banner and terminal notice with the systemd command, update --check output, identity mismatch and startup errors. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "docs/releases.md",
+        "README.md",
+        "install.sh",
+        "server/cli/update.ts",
+        "server/cli/switch.ts",
+        "server/lib/service-manager.ts",
+        "server/cli/update-notice.ts",
+        "lib/firehose-update-instruction.ts",
+        "apps/expo/src/components/UpdateAvailableBanner/index.tsx",
+        "apps/expo/src/components/FooterMonitor/presenter.tsx",
+        "server/lib/restart-listeners.ts",
+        "server/lib/restart-listener-inspection.ts",
+        "server/lib/release-restart-listeners.ts"
+      ]
+    },
+    "v160b-update-restart": {
+      "scope": "firehose restart under a login service: listener ownership check, three-probe verification of install home, build and managed startup, failure recorded in data/server-restart.log as Could not verify the <manager> restart, ownership refusal; dashboard Restart server systemd release-switch refusal not reachable for installed releases (no worktrees). Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "server/lib/service-restart.ts",
+        "server/cli/installed-server.ts",
+        "server/daemon/restart-servers.ts",
+        "server/lib/service-manager.ts",
+        "server/routes/system.ts",
+        "server/lib/server-status.ts"
+      ]
+    },
+    "v160b-cli-update": {
+      "scope": "CLI reference for firehose restart, update (--check output, --stop-service, systemd deferral, running-version mismatch, stopped standalone output), and switch (Pointed current at, --no-start link-only with inactive systemd unit). Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "server/cli/update.ts",
+        "server/cli/switch.ts",
+        "server/lib/service-manager.ts",
+        "server/lib/service-restart.ts",
+        "server/cli/installed-server.ts",
+        "server/daemon/restart-servers.ts"
+      ]
+    },
+    "v160b-settings-network": {
+      "scope": "Network monitor opened from the footer network item (Open Network monitor / Turn on Network monitoring, Turn On dialog), tabs, Stop Network Monitoring, Save redacted report, Close, sheet presentation on phones. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "apps/expo/src/components/FooterMonitor/FooterNetworkGroup.tsx",
+        "apps/expo/src/components/NetworkMonitor/NetworkModal.tsx",
+        "apps/expo/src/components/NetworkMonitor/networkCopy.ts",
+        "apps/expo/src/components/ModalShell/StandardDialog.tsx"
+      ]
+    },
+    "v160b-workflows": {
+      "scope": "Workflows guide 1.6.0 additions: Latest Sol model choice for Codex steps (selection rule, saved per run, model/effort change refused, stops instead of switching when the model is gone), file-only Review focus and requireValidation settings, Wait for CI without an agent when tied to Validate, the 'Choose an earlier enabled Validate step' error, and troubleshooting messages for Sol catalog and validation/publication gates. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "apps/expo/src/features/workflows/WorkflowEditor/StepAgentField.tsx",
+        "apps/expo/src/features/workflows/WorkflowEditor/StepCard.tsx",
+        "apps/expo/src/features/workflows/workflowLabels.ts",
+        "apps/expo/src/features/workflows/workflowDraft.ts",
+        "lib/workflows.ts",
+        "lib/types/workflows.ts",
+        "server/lib/codex-catalog-policy.ts",
+        "server/lib/managed-runtime-control.ts",
+        "server/lib/workflows/agent-availability.ts",
+        "server/lib/workflows/compile.ts",
+        "server/lib/workflows/operations.ts",
+        "server/lib/workflows/validation.ts",
+        "server/lib/workflows/definition-store.ts",
+        "docs/workflows-api.md"
+      ]
+    },
+    "v160b-automate": {
+      "scope": "Automate guide: restartWithDefinition run action (paused or blocked run, first enabled stage, definitionDigest from GET /api/workflows, expectedCursor, confirmPublication, 409 definition_conflict / cursor_conflict / publication_confirmation_required, keeps run ID, target, and pinned Sol). Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "server/routes/workflows.ts",
+        "server/lib/workflows/service.ts",
+        "server/lib/workflows/run-actions.ts",
+        "lib/types/workflows.ts",
+        "docs/workflows-api.md"
+      ]
+    },
+    "v160b-install-apk": {
+      "scope": "Android APKs are attached to each okthink-ai/firehose-releases GitHub release as firehose-<version>-android.apk (v1.5.0 assets checked); Install links to the latest release so the link stays current after 1.6.0 ships.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "https://github.com/okthink-ai/firehose-releases/releases/tag/v1.5.0"
+      ]
     }
   },
   "runtimeObservations": [

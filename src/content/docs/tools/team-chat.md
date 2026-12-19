@@ -2,7 +2,7 @@
 title: "Team Chat"
 description: "Sign in with an emailed code and send short text messages to the people who have Team Chat access."
 verified: "2026-12-18"
-evidence: ["auto-team-chat-panel", "auto-team-chat-sign-in", "auto-team-chat-access", "team-chat-mobile", "feedback-account", "v160-release-notes"]
+evidence: ["auto-team-chat-panel", "auto-team-chat-sign-in", "auto-team-chat-access", "team-chat-mobile", "feedback-account", "v160-release-notes", "v160b-team-chat"]
 ---
 
 Use the shared Team Chat channel to coordinate with other people who have access. To contact the Firehose team about a bug or idea, [send feedback](/feedback/#send-feedback-about-firehose) instead.
@@ -45,6 +45,8 @@ You can sign in directly inside Team Chat, or under **Settings** → **Account**
 Use the latest sign-in code before the expiration time shown on screen (codes last ten minutes). An activation code won’t work here. Signing in to Firehose and having access to the Team Chat channel are separate steps.
 
 Firehose remembers your sign-in on that browser or device. To sign out, open **Settings** > **Account** and select **Sign out**.
+
+In Firehose 1.6.0 and later, signing out or switching accounts clears the previous account’s Team Chat messages, draft, unread count, and Team Chat notifications from this device. The new account’s chat shows **Connecting…** until it loads.
 
 ## Send a message
 
