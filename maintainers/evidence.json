@@ -2192,6 +2192,17 @@
       "paths": [
         "https://github.com/okthink-ai/firehose-releases/releases/tag/v1.5.0"
       ]
+    },
+    "v160b-update-macos": {
+      "scope": "Upgrading a launchd install from 1.5.0 follows Firehose docs/releases.md (stop every 1.5.0 instance through its service manager first; product owner chose this on 2026-12-18). The stop command matches serviceStopCommand (launchctl bootout gui/<uid>/ai.okthink.firehose, same label in 1.5.0); firehose service install boots out, bootstraps and kickstarts the agent. Source inspection; not a live walkthrough.",
+      "revision": "0eca80911d6138319d04213cc9e268e4f5892b74",
+      "verified": "2026-12-18",
+      "paths": [
+        "docs/releases.md",
+        "server/lib/service-manager.ts",
+        "server/lib/service-unit-file.ts",
+        "server/cli/service.ts"
+      ]
     }
   },
   "runtimeObservations": [

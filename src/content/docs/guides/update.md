@@ -2,7 +2,7 @@
 title: "Keep Firehose up to date"
 description: "Notice when a new Firehose release is out, read what changed, install it from the terminal, and confirm the version you are running."
 verified: "2026-12-18"
-evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions", "mobile-status", "v160-release-notes", "v160b-update-upgrade", "v160b-update-restart"]
+evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions", "mobile-status", "v160-release-notes", "v160b-update-upgrade", "v160b-update-restart", "v160b-update-macos"]
 ---
 
 Install a new Firehose release when one comes out, and check which version your computer runs. You will see where Firehose tells you about an update, read what changed, run the update, and confirm the result.
@@ -37,7 +37,12 @@ Follow these steps once, when you move from Firehose 1.5.0 to 1.6.0. The `fireho
      ```
 
    - **A server you started with `firehose serve`:** press Control-C in the terminal running it.
-   - **macOS with the login service (launchd):** leave it running. The installer restarts it for you.
+   - **macOS with the login service (launchd):** in Terminal, run:
+
+     ```sh
+     launchctl bootout gui/$(id -u)/ai.okthink.firehose
+     ```
+
 3. Run the installer:
 
    ```sh
@@ -53,7 +58,7 @@ Follow these steps once, when you move from Firehose 1.5.0 to 1.6.0. The `fireho
 **Expected result:**
 
 - **Linux login service:** the installer switches to 1.6.0 and starts the stopped service again. It waits until the new server answers for this install before it reports success.
-- **macOS login service:** the installer restarts the service on 1.6.0 and checks that it answers. If 1.6.0 does not start, it switches back to 1.5.0 and restarts that.
+- **macOS login service:** the installer makes 1.6.0 current. If Firehose doesn't answer at `http://localhost:4801` (or your port) when the installer finishes, run `firehose service install` to register the login service again and start 1.6.0.
 - **A server you started yourself:** the installer makes 1.6.0 current and says `Firehose was installed and left stopped`. Start it again with `firehose serve`, or with `firehose service install` to start it at login.
 
 Then [confirm the version you are running](#confirm-the-version-you-are-running). `firehose version` and the server's `"serverVersion"` should both say `1.6.0`, and the server's `"cwd"` should name your install folder (`~/.firehose` by default).
