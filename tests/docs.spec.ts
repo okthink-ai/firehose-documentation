@@ -63,6 +63,43 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
+test('the theme button changes the page and is remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/guides/explain-code/');
+  const html = page.locator('html');
+  const button = page.getByRole('button', { name: 'Dark mode', exact: true });
+  const heading = await page.locator('h1').innerHTML();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await button.click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  // The sweep takes the page apart to move it, and has to put it back.
+  await expect(html).not.toHaveAttribute('data-sweeping');
+  await expect(page.locator('[data-sweep], [data-word], [style*="view-transition"]')).toHaveCount(0);
+  expect(await page.locator('h1').innerHTML()).toBe(heading);
+  await page.goto('/');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await button.click();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await expect(html).not.toHaveAttribute('data-sweeping');
+});
+
+test('the page follows the device until a theme is chosen', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+});
+
 test('keyboard skip link reaches content', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
@@ -127,4 +164,30 @@ test('home offers clear starting routes without an article contents column', asy
   await page.locator('main').getByRole('link', { name: 'finish the task', exact: true }).click();
   await expect(page).toHaveURL('/guides/finish-a-task/');
   await expect(page.locator('main')).toContainText('Also delete the worktree');
+});
+
+test('visits are counted on the public address only', async ({ page }) => {
+  const asked: string[] = [];
+  // Nothing in this test may reach Google or the published site.
+  await page.route(/google/, (route) => {
+    asked.push(route.request().url());
+    return route.fulfill({ contentType: 'text/javascript', body: '' });
+  });
+  await page.route('https://docs.okthink.ai/**', async (route) => {
+    const { pathname } = new URL(route.request().url());
+    await route.fulfill({ response: await route.fetch({ url: `http://127.0.0.1:4322${pathname}` }) });
+  });
+
+  await page.goto('/reference/data-and-access/');
+  await page.waitForLoadState('networkidle');
+  expect(asked).toEqual([]);
+
+  await page.goto('https://docs.okthink.ai/reference/data-and-access/');
+  await expect.poll(() => asked).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-ZZHY4GL3BB']);
+  const commands = await page.evaluate(() => (window as unknown as { dataLayer: IArguments[] }).dataLayer.map((command) => [Object.prototype.toString.call(command), command[0]]));
+  expect(commands).toEqual([['[object Arguments]', 'js'], ['[object Arguments]', 'config']]);
+
+  await page.getByRole('link', { name: 'Privacy', exact: true }).click();
+  await expect(page).toHaveURL(/data-and-access\/#this-documentation-website$/);
+  await expect(page.getByRole('heading', { name: 'This documentation website' })).toBeInViewport();
 });

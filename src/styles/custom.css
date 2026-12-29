@@ -1,102 +1,218 @@
+/* The look of okthink.ai. The names and values in the first two blocks are the ones in
+   src/styles/global.css of the okthink-dot-co repository, so that they can be compared. */
 :root {
-  /* okthink.co palette (okthink-dot-co src/styles/global.css). Dark is the
-     brand's own theme: near-black ground, #8a6dd8 purple, cool greys. */
-  --ok-font-display: 'Spectral', Georgia, 'Times New Roman', serif;
-  --ok-logo-spectrum: linear-gradient(90deg, #f09040 0%, #e07060 17%, #c85888 33%, #a050b0 50%, #7050c8 67%, #4890a8 83%, #3878e8 100%);
-  --sl-font: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --sl-font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --sl-color-accent-low: #1e1638;
-  --sl-color-accent: #8a6dd8;
-  --sl-color-accent-high: #c9b8f2;
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #f0f0f5;
-  --sl-color-gray-2: #dcdce6;
-  --sl-color-gray-3: #a0a0b0;
-  --sl-color-gray-4: #6c6a7c;
-  --sl-color-gray-5: #2a2638;
-  --sl-color-gray-6: #13101e;
-  --sl-color-black: #08060f;
-  --sl-color-bg-nav: #0d0b16;
-  --sl-color-bg-sidebar: #08060f;
-  --sl-color-hairline: rgba(255, 255, 255, 0.06);
-  --sl-color-hairline-light: rgba(255, 255, 255, 0.1);
+  /* Dark mode, in the colors of Firehose Dark. */
+  --accent: #a9a1ff;
+  --accent-light: #c3bdff;
+  --accent-dark: #5546f5;
+  --accent-deep: #6b5dff;
+  --color-bg: #141130;
+  --color-bg-raised: #1b183a;
+  --color-bg-card: #1f1c41;
+  --color-wash: rgba(169, 161, 255, 0.16);
+  --color-bar: rgba(20, 17, 48, 0.86);
+  --color-heading: #fbfaff;
+  --color-text: #f1efff;
+  --color-text-dim: #b9b3dd;
+  --color-text-muted: #9f98c9;
+  --color-border: #332f63;
+  --color-border-subtle: #29264f;
+  --color-border-hover: #4b4690;
+  --box-shadow: 0 18px 50px rgba(4, 2, 18, 0.55);
+
+  /* The seven Firehose stripes, top to bottom. src/lib/stripes.ts has them for scripts. */
+  --stripe-1: #20d8ff;
+  --stripe-2: #3054f6;
+  --stripe-3: #4133e9;
+  --stripe-4: #8a18eb;
+  --stripe-5: #f72baa;
+  --stripe-6: #ff6768;
+  --stripe-7: #ffd846;
+  /* A hair of blending between two stripes, or their edges look jagged at an angle. */
+  --stripes: linear-gradient(
+    var(--stripe-1) 0% 14.04%, var(--stripe-2) 14.54% 28.32%, var(--stripe-3) 28.82% 42.61%, var(--stripe-4) 43.11% 56.89%,
+    var(--stripe-5) 57.39% 71.18%, var(--stripe-6) 71.68% 85.46%, var(--stripe-7) 85.96% 100%
+  );
+  --font-display: 'Fredoka', 'Arial Rounded MT Bold', sans-serif;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+:root[data-theme='light'] {
+  /* Firehose Light: ink for words, blue for anything you can press. */
+  --accent: #4133e9;
+  --accent-light: #5b4ff0;
+  --accent-dark: #4133e9;
+  --accent-deep: #2c1fc4;
+  --color-bg: #ffffff;
+  --color-bg-raised: #f6f4ff;
+  --color-bg-card: #ffffff;
+  --color-wash: rgba(65, 51, 233, 0.08);
+  --color-bar: rgba(255, 255, 255, 0.86);
+  --color-heading: #1e115f;
+  --color-text: #1e115f;
+  --color-text-dim: #564d85;
+  --color-text-muted: #6f679a;
+  --color-border: #e3def8;
+  --color-border-subtle: #ebe7fa;
+  --color-border-hover: #cbc3f0;
+  --box-shadow: 0 18px 50px rgba(30, 17, 95, 0.14);
+}
+
+/* What Starlight calls these things. Its grays run from the text to the background. */
+:root, :root[data-theme='light'] {
+  --sl-font: 'Rubik';
+  --sl-font-mono: 'JetBrains Mono';
+  --sl-color-white: var(--color-heading);
+  --sl-color-gray-1: var(--color-text);
+  --sl-color-gray-2: var(--color-text);
+  --sl-color-gray-3: var(--color-text-dim);
+  --sl-color-gray-4: var(--color-text-muted);
+  --sl-color-gray-5: var(--color-border);
+  --sl-color-gray-6: var(--color-bg-raised);
+  --sl-color-gray-7: var(--color-bg-raised);
+  --sl-color-black: var(--color-bg);
+  --sl-color-accent-low: var(--color-border-subtle);
+  --sl-color-accent: var(--accent-dark);
+  --sl-color-accent-high: var(--accent);
+  --sl-color-text-accent: var(--accent);
+  --sl-color-bg-nav: var(--color-bar);
+  --sl-color-bg-sidebar: var(--color-bg);
+  --sl-color-bg-inline-code: var(--color-wash);
+  --sl-color-hairline: var(--color-border-subtle);
+  --sl-color-hairline-light: var(--color-border-subtle);
+  --sl-color-hairline-shade: var(--color-border-subtle);
+  --sl-color-blue-low: var(--color-bg-raised);
+  --sl-color-blue: var(--accent);
+  --sl-color-blue-high: var(--accent);
+  --sl-shadow-md: none;
+  --sl-shadow-lg: var(--box-shadow);
   --sl-content-width: 46rem;
   --sl-text-body: 1.0625rem;
 }
-:root[data-theme='light'] {
-  /* The brand has no light theme; this keeps its purple at #7050c8, the stop
-     okthink.co picked because it clears AA on light grounds. */
-  --sl-color-accent-low: #ece6fa;
-  --sl-color-accent: #7050c8;
-  --sl-color-accent-high: #4a2f9c;
-  --sl-color-white: #13101e;
-  --sl-color-gray-1: #2a2638;
-  --sl-color-gray-2: #423e52;
-  --sl-color-gray-3: #635f73;
-  --sl-color-gray-4: #95919f;
-  --sl-color-gray-5: #e2dfea;
-  --sl-color-gray-6: #f5f3fa;
-  --sl-color-black: #fdfcff;
-  --sl-color-bg-nav: #fdfcff;
-  --sl-color-bg-sidebar: #fdfcff;
-  --sl-color-hairline: #e2dfea;
-  --sl-color-hairline-light: #ece9f2;
+
+/* ── Type ── The display face is for the two largest headings only, as on okthink.ai. */
+h1, .sl-markdown-content h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  font-synthesis-weight: none;
 }
-/* Display voice: Spectral italic on the two largest headings, as on okthink.co. */
-h1, .sl-markdown-content h2 { font-family: var(--ok-font-display); font-style: italic; }
-h1 { font-weight: 600; }
-.sl-markdown-content h2 { font-weight: 500; letter-spacing: -0.005em; }
-/* Italic headings overhang their box; give the anchor icon room. */
-.sl-markdown-content .sl-heading-wrapper.level-h2 { --sl-anchor-icon-gap: 0.45em; }
-/* okthink.co's primary button: solid #7050c8 with white text, in both themes. */
-nav.sidebar a[aria-current='page'], nav.sidebar a[aria-current='page']:hover { background: #7050c8; color: #ffffff; }
-.site-title { gap: 0.75rem; }
-.site-title img { height: 1.25rem; width: auto; }
-.site-title span { font-weight: 600; letter-spacing: -0.02em; color: var(--sl-color-white); }
-h1 { letter-spacing: -0.005em; line-height: 1.12; font-size: clamp(2rem, 3.5vw, 2.8rem); text-wrap: balance; }
-h3 { letter-spacing: -0.015em; }
+h1 { font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1.08; }
 .sl-markdown-content { line-height: 1.7; }
-.sl-markdown-content > p:first-child { font-size: 1.125rem; color: var(--sl-color-gray-2); }
-.sl-markdown-content h2 { font-size: 1.5rem; margin-top: 2.3rem; }
-.sl-markdown-content h3 { font-size: 1.15rem; margin-top: 1.7rem; }
+.sl-markdown-content > p:first-child { font-size: 1.1875rem; line-height: 1.6; color: var(--color-text-dim); }
+.sl-markdown-content h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); line-height: 1.15; margin-top: 2.75rem; }
+.sl-markdown-content h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; margin-top: 1.9rem; }
+.sl-markdown-content strong { font-weight: 600; color: var(--color-heading); }
 .sl-markdown-content li + li { margin-top: 0.55rem; }
 .sl-markdown-content a { text-underline-offset: 0.2em; }
+.sl-markdown-content a:hover { color: var(--accent-light); }
 .sl-markdown-content table { font-size: 0.95rem; }
+.sl-markdown-content code { border-radius: 4px; }
+.sl-markdown-content :not(a, pre, h2, h3) > code { color: var(--accent-light); }
 .sl-markdown-content pre { max-width: 100%; }
-.docs-footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--sl-color-gray-5); font-size: 0.875rem; }
-.docs-footer a { color: var(--sl-color-text-accent); text-underline-offset: 0.2em; }
-.docs-footer p { color: var(--sl-color-gray-2); }
-.docs-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.6rem; }
-:focus-visible { outline-offset: 4px; }
-.page-heading { position: relative; }
-.eyebrow { color: var(--sl-color-text-accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; }
-.markdown-link { display: inline-flex; gap: 0.4rem; align-items: center; padding-block: 0.6rem; margin-top: 0.5rem; font-size: 0.8rem; color: var(--sl-color-gray-2); text-underline-offset: 0.2em; }
-.home-heading h1 { max-width: 12ch; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 600; line-height: 1.08; }
-.home-heading { padding-top: 1rem; }
-.docs-home .sl-markdown-content > p:first-child { max-width: 46ch; font-size: 1.25rem; }
-.docs-home .sl-markdown-content > p:nth-of-type(2) { display: flex; align-items: center; flex-wrap: wrap; gap: 0.8rem; font-size: 0; }
-.docs-home .sl-markdown-content > p:nth-of-type(2) a { font-size: 0.875rem; }
-.docs-home .sl-markdown-content > p:nth-of-type(2) a:first-child { background: #7050c8; color: #ffffff; border-radius: 0.5rem; padding: 0.8rem 1.1rem; font-weight: 650; text-decoration: none; }
-.docs-home .sl-markdown-content > p:nth-of-type(3) { font-size: 0.875rem; padding: 1rem 1.2rem; border-inline-start: 2px solid var(--sl-color-accent); background: var(--sl-color-gray-6); border-radius: 0 0.5rem 0.5rem 0; }
-.docs-home .sl-markdown-content > ul:first-of-type { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
-.docs-home .sl-markdown-content > ul:first-of-type li { position: relative; margin: 0; padding: 1.15rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.65rem; font-size: 0.875rem; transition: border-color 120ms ease; }
-.docs-home .sl-markdown-content > ul:first-of-type strong { display: block; margin-bottom: 0.6rem; font-size: 1rem; }
-.docs-home .sl-markdown-content > ul:first-of-type a { color: var(--sl-color-white); text-decoration: none; }
-.docs-home .sl-markdown-content > ul:first-of-type a::after { content: ''; position: absolute; inset: 0; border-radius: 0.65rem; }
-.docs-home .sl-markdown-content > ul:first-of-type li:hover, .docs-home .sl-markdown-content > ul:first-of-type li:focus-within { border-color: var(--sl-color-text-accent); }
-.docs-home .sl-markdown-content > ol { list-style: none; padding: 0; counter-reset: work-location; border-top: 1px solid var(--sl-color-gray-5); }
-.docs-home .sl-markdown-content > ol li { counter-increment: work-location; position: relative; padding: 1rem 0 1rem 3rem; border-bottom: 1px solid var(--sl-color-gray-5); margin: 0; font-size: 0.9rem; }
-.docs-home .sl-markdown-content > ol li::before { content: '0' counter(work-location); position: absolute; left: 0; top: 1rem; color: var(--sl-color-text-accent); font-size: 0.85rem; font-weight: 700; }
-.docs-home .sl-markdown-content > ol strong { display: block; color: var(--sl-color-white); }
-@media (max-width: 50rem) {
-  .docs-home .sl-markdown-content > ul:first-of-type { grid-template-columns: 1fr; }
-  .docs-home .sl-markdown-content > ul:first-of-type li { padding: 1rem; }
-  .home-heading { padding-top: 0; }
+.starlight-aside { padding: 1.1rem 1.35rem; border: 0; border-radius: var(--radius-lg); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ── Header ── */
+.page > .header, mobile-starlight-toc nav {
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
+.site-title { gap: 0.75rem; }
+.site-title img { height: 1.25rem; width: auto; }
+.site-title span { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.02em; color: var(--color-heading); }
+/* The theme button is in the header at every width; Starlight has it in the menu on phones. */
+.header .right-group { display: flex; }
+.header .social-icons { display: none; }
+site-search button[data-open-modal] { border-radius: var(--radius-md); color: var(--color-text-dim); }
+site-search button[data-open-modal]:hover { border-color: var(--color-border-hover); color: var(--color-heading); }
+.sl-menu-button, .sl-menu-button:has(~ :popover-open), [data-theme='light'] .sl-menu-button { background: none; color: var(--color-heading); }
+.sl-menu-button svg { width: 1.5rem; height: 1.5rem; margin: -0.25rem; }
+@media (max-width: 49.99rem) {
+  .page > .header > .header { gap: 0.5rem; }
+  .title-wrapper { margin-inline-end: auto; }
+  .site-title { gap: 0.5rem; font-size: 1.125rem; }
+  .site-title img { height: 1rem; }
+}
+
+/* ── Sidebar ── The current page is marked like the current page in okthink.ai's menu:
+   stronger words and a line under them, with no box and no bar at the side. */
+nav.sidebar ul ul a { color: var(--color-text-dim); }
+nav.sidebar ul ul a:hover { color: var(--accent); }
+nav.sidebar a[aria-current='page'], nav.sidebar a[aria-current='page']:is(:hover, :focus) {
+  background: none;
+  color: var(--color-heading);
+  font-weight: 600;
+}
+nav.sidebar a[aria-current='page'] > span:first-child { position: relative; display: inline-block; }
+nav.sidebar a[aria-current='page'] > span:first-child::after { content: ''; position: absolute; inset: auto 0 -3px; height: 2px; background: var(--accent); }
+
+/* ── End of a page ── */
+.pagination-links a { border-radius: var(--radius-lg); color: var(--color-text-dim); }
+.pagination-links a:hover { border-color: var(--accent); }
+.pagination-links .link-title { font-size: 1.25rem; font-weight: 600; }
+.docs-footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border-subtle); font-size: 0.875rem; color: var(--color-text-dim); }
+.docs-footer a { color: var(--color-text-dim); text-decoration: none; }
+.docs-footer a:hover { color: var(--accent); }
+.docs-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.6rem; }
+.markdown-link { display: inline-flex; gap: 0.4rem; align-items: center; padding-block: 0.6rem; margin-top: 0.35rem; font-size: 0.875rem; color: var(--color-text-dim); text-underline-offset: 0.2em; }
+.markdown-link:hover { color: var(--accent); }
+
+/* ── Home ── */
+.home-heading { padding-top: 1.5rem; }
+.home-heading h1 { max-width: 12ch; font-size: clamp(2.75rem, 5.5vw, 4.5rem); line-height: 0.98; margin-inline-start: -0.035em; }
+.content-panel:has(.home-heading) { position: relative; overflow: clip; padding-bottom: 12rem; }
+.content-panel:has(.home-heading) + .content-panel { border-top: 0; }
+/* The band from the website, at rest. */
+.stripes { position: absolute; inset: auto -5% 2.75rem; height: 5.5rem; background: var(--stripes); transform: rotate(-3deg); }
+.docs-home .sl-markdown-content > p:first-child { max-width: 38rem; font-size: 1.25rem; color: var(--color-text); }
+.docs-home .sl-markdown-content > p:nth-of-type(2) a { display: inline-block; padding: 0.8rem 1.5rem; border-radius: var(--radius-md); background: var(--accent-dark); color: #ffffff; font-size: 1rem; font-weight: 700; line-height: 1.5; text-decoration: none; }
+.docs-home .sl-markdown-content > p:nth-of-type(2) a:hover { background: var(--accent-deep); }
+.docs-home .sl-markdown-content > p:nth-of-type(3) { font-size: 0.9375rem; color: var(--color-text-dim); }
+/* One stripe each, across the top. */
+.docs-home .sl-markdown-content > ul:first-of-type { list-style: none; padding: 0; margin-top: 1.75rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.docs-home .sl-markdown-content > ul:first-of-type li { position: relative; margin: 0; padding-top: 1.15rem; border-top: 12px solid var(--stripe-1); font-size: 0.9375rem; line-height: 1.55; color: var(--color-text-dim); }
+.docs-home .sl-markdown-content > ul:first-of-type li:nth-child(2) { border-color: var(--stripe-3); }
+.docs-home .sl-markdown-content > ul:first-of-type li:nth-child(3) { border-color: var(--stripe-5); }
+.docs-home .sl-markdown-content > ul:first-of-type strong { display: block; margin-bottom: 0.4rem; font-size: 1.1875rem; font-weight: 700; }
+.docs-home .sl-markdown-content > ul:first-of-type a { color: var(--color-heading); text-decoration: none; }
+.docs-home .sl-markdown-content > ul:first-of-type a::after { content: ''; position: absolute; inset: -12px 0 0; }
+.docs-home .sl-markdown-content > ul:first-of-type li:hover a { color: var(--accent); }
+/* And down the side. */
+.docs-home .sl-markdown-content > ol { list-style: none; padding: 0; margin-top: 1.75rem; }
+.docs-home .sl-markdown-content > ol li { margin: 0; padding: 0.85rem 0 0.85rem 1.5rem; border-inline-start: 12px solid var(--stripe-4); font-size: 1rem; line-height: 1.55; color: var(--color-text-dim); }
+.docs-home .sl-markdown-content > ol li + li { margin-top: 0.5rem; }
+.docs-home .sl-markdown-content > ol li:nth-child(2) { border-color: var(--stripe-6); }
+.docs-home .sl-markdown-content > ol li:nth-child(3) { border-color: var(--stripe-7); }
+.docs-home .sl-markdown-content > ol strong { display: block; font-size: 1.125rem; font-weight: 700; }
+@media (max-width: 50rem) {
+  .home-heading { padding-top: 0; }
+  .content-panel:has(.home-heading) { padding-bottom: 8.5rem; }
+  .stripes { bottom: 2rem; height: 4.5rem; }
+  .docs-home .sl-markdown-content > ul:first-of-type { grid-template-columns: 1fr; }
+}
+
+.product-capture { margin-block: 1.75rem; }
+/* As wide as its width attribute says, so a phone stays the size of a phone. */
+.product-capture img { display: block; max-width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.product-capture figcaption { margin-top: 0.65rem; color: var(--color-text-dim); font-size: 0.875rem; line-height: 1.6; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
 
-.product-capture { margin-block: 1.5rem; }
-.product-capture img { display: block; width: 100%; height: auto; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; }
-.product-capture figcaption { margin-top: 0.65rem; color: var(--sl-color-gray-2); font-size: 0.85rem; line-height: 1.6; }
+/* ── The sweep between light and dark (src/lib/theme-switch.ts) ── */
+[data-sweep] { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; pointer-events: none; view-transition-name: sweep-bars; }
+[data-sweeping] [data-theme-toggle] { view-transition-name: sweep-button; }
+/* A color that fades by itself would still be changing when its picture is taken. */
+[data-sweeping] :not([data-theme-toggle], [data-theme-toggle] *) { transition: none !important; }
+::view-transition { pointer-events: none; }
+/* The script says when each picture changes, so none of the browser's own fades. */
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+/* Does nothing but keep the show open until the last thing has settled. */
+[data-sweeping]::view-transition-group(root) { animation: sweep-hold var(--sweep) linear; }
+@keyframes sweep-hold { to { visibility: visible; } }
+::view-transition-group(sweep-bars) { z-index: 1; }
+::view-transition-group(sweep-button) { z-index: 2; }
+::view-transition-old(sweep-button) { display: none; }
