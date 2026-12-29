@@ -1,8 +1,8 @@
 ---
 title: "Use Firehose on mobile web"
 description: "Connect from your phone, read an agent\u2019s progress, and answer in the correct session."
-verified: "2026-12-18"
-evidence: ["tailnet-access", "tailscale-setup", "connection", "mobile", "chat", "git-refresh", "file-access", "layout", "session-search-phone", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["tailnet-access", "tailscale-setup", "connection", "mobile", "chat", "git-refresh", "file-access", "layout", "session-search-phone", "v160-release-notes", "v163-phone-search", "v163-composer-start"]
 ---
 
 Check an agent’s progress and respond from your phone while its work stays on your Firehose server.
@@ -21,13 +21,13 @@ Use the session list, the first screen on a phone, to open the task you want to 
 
 Read the latest response and visible activity. The workspace tabs can scroll on a narrow screen, so move along the tab row to find views such as **Diff** and **Ask me**.
 
-In Firehose 1.6.0 and later, tap **Search sessions...** on the session list to open full-screen Quick Open with the keyboard ready, then type part of a session or project name. Tap a result to open it, or tap **Back** to return to your place in the list. When several worktree entries share a project icon, check the branch name before sending.
+In Firehose 1.6.3 and later, tap **Search sessions** (the search icon) on the session list, or tap the project and branch in a session header. The **Search sessions** sheet opens with the keyboard ready. Type part of a session or project name, and use the **Sessions** and **Projects** tabs to change what you see. Tap a result to open it, or close the sheet or drag it down to stay where you were. When several worktree entries share a project icon, check the branch name before sending.
 
 ## Find a control on a narrow screen
 
 - Swipe horizontally along the workspace tab row to reach **Ask me** or **Diff**.
 - In **Diff**, select **Changes**, then the **⋮** button labeled **Diff filters** next to the search icon to reach **Compare**. A narrower layout may show one pane at a time; select **Back to file list** to return.
-- Tap the branch name in the prompt bar to refresh Git status. On desktop, hovering over it shows “Click to refresh Git status”; phones do not require hovering.
+- Tap the branch name below the message box to refresh Git status. On desktop, hovering over it shows “Click to refresh Git status”; phones do not require hovering.
 - Use the session header’s three-dot menu for **Interrupt**. Do not confuse it with the documentation site’s navigation menu.
 
 For the practice file, use the [operator-assisted file route](/getting-started/files-and-terminal/#ask-your-operator-to-place-the-file) if you do not have a terminal connection to the server.

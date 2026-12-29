@@ -2,12 +2,12 @@
 title: "Activate Firehose"
 description: "Activate a new Firehose installation with a code emailed to you, and subscribe if you need to, so you can start sessions."
 verified: "2026-12-29"
-evidence: ["activation", "layout", "fix-promo-codes", "v162-account-page"]
+evidence: ["activation", "layout", "fix-promo-codes", "v162-account-page", "v163-activation"]
 ---
 
 Activate Firehose on your computer so it can start agent sessions. Until you do, the dashboard shows an activation screen and nothing else works.
 
-This page describes Firehose 1.5.0. Activation by emailed code started in Firehose 1.1.0; if your dashboard shows **Activate this server** instead of an email field, [update Firehose](/getting-started/install/#manage-firehose-from-the-terminal) with `firehose update`.
+This page describes Firehose 1.6.3. Activation by emailed code started in Firehose 1.1.0; if your dashboard shows **Activate this server** instead of an email field, [update Firehose](/getting-started/install/#manage-firehose-from-the-terminal) with `firehose update`.
 
 ## Before you begin
 
@@ -94,7 +94,7 @@ If your address already has a subscription with a problem, usually a payment tha
 
 ## 4. Check the result
 
-Within a few seconds, the activation screen closes and Firehose opens with the **Sessions** sidebar. You do not need to reload. See [Find your way around Firehose](/getting-started/find-your-way/) for what you are looking at.
+Within a few seconds, the activation screen closes and Firehose opens with the sidebar headed **Firehose**. You do not need to reload. See [Find your way around Firehose](/getting-started/find-your-way/) for what you are looking at.
 
 Next, [connect to Firehose](/getting-started/connect/) and check that your agent is ready.
 

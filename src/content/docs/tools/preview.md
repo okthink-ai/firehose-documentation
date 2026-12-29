@@ -1,8 +1,8 @@
 ---
 title: "Preview your app"
 description: "Open a dev server running on the Firehose computer in the Preview tab, from any device, and recover when a page will not load."
-verified: "2026-12-09"
-evidence: ["pv-preview-tab", "pv-preview-proxy", "pv-preview-browser", "rv-preview-public"]
+verified: "2026-12-29"
+evidence: ["pv-preview-tab", "pv-preview-proxy", "pv-preview-browser", "rv-preview-public", "v163-tool-tabs"]
 ---
 
 See the app an agent is building without leaving Firehose. The **Preview** tab shows a web page beside the session. It is most useful for a dev server running on the Firehose computer, such as `localhost:3000`, and it works from your phone or another computer as well.

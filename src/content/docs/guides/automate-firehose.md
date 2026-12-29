@@ -1,8 +1,8 @@
 ---
 title: "Let agents and scripts operate Firehose"
 description: "Install the Firehose Agent skill so agents can start and steer sessions, and start workflow runs from scripts."
-verified: "2026-12-18"
-evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers", "rv-automate-skill", "rv-automate-api", "embed-web", "embed-native", "v160-automate", "v160b-automate"]
+verified: "2026-12-29"
+evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers", "rv-automate-skill", "rv-automate-api", "embed-web", "embed-native", "v160-automate", "v160b-automate", "v163-automate"]
 ---
 
 Ask an agent to start another session, send it a follow-up, or run a Smart Review for you. Or start a workflow run from a script. Both use the same local API, or HTTP interface, that the Firehose dashboard uses. You don't need to know how Firehose is built to use either one.
@@ -242,7 +242,8 @@ For a schedule, use `"kind": "schedule"` with a `config` such as `{ "schedule": 
 | `400` with `"code": "not_a_work_tree"` | `CWD` isn't inside a Git checkout. Use the project's folder on the Firehose computer. |
 | `404` with `"code": "not_found"` | The workflow ID doesn't exist in that project. List the workflows again and copy the `id`. |
 | `409` with `"code": "duplicate_run"` or `"claimed_elsewhere"` | That workflow is already running on that issue, here or on a teammate's computer. Check the existing run instead of starting another. |
-| `409` with `"code": "agent_unavailable"` | A step names an agent or model this computer can't start. Read `agentProblems` in the response, then fix the workflow or install the agent. |
+| `409` with `"code": "driven_by_other_server"` | Another Firehose server on the same computer is running workflows for this repository. The `error` message names its process, and usually its port and folder, and says what to do. |
+| `409` with `"code": "agent_unavailable"` | A step names an agent or model this computer can't start, and has no backup agent that can. Read `agentProblems` in the response, then fix the workflow or install the agent. |
 
 ## Continue
 

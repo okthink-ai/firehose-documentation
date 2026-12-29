@@ -1,8 +1,8 @@
 ---
 title: "Create a project from a description"
 description: "Describe a small app, check where its files will go, and start an agent to build it."
-verified: "2026-12-18"
-evidence: ["guided-project", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["guided-project", "v160-release-notes", "v163-create-project"]
 ---
 
 Start from an idea and let Firehose create a Git project and launch a builder agent for it. In this example, you’ll ask an agent to build a reading list app, checking the destination folder before Firehose creates anything.
@@ -16,7 +16,7 @@ Start from an idea and let Firehose create a Git project and launch a builder ag
 
 ## 1. Describe your app
 
-1. Select **New session** (**+**) above **Sessions**.
+1. Select **New session** at the top of the sidebar.
 2. At the top of **Pick a project**, select **Create new project from a description**.
 3. In the **Create new project** dialog, enter this request in **Project description**:
 

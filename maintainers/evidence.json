@@ -2343,6 +2343,543 @@
         "server/lib/session-cronjob-service.ts",
         "server/lib/auto-prompt-eligibility.ts"
       ]
+    },
+    "v163-sidebar": {
+      "scope": "The sidebar is headed Firehose and has labeled New session, Fix my problem, and Submit Firehose Feedback buttons, a search icon, Group by project and Sort by activity, a Waiting for you group, pins for single sessions, and two-line rows with no status while idle. The rail bottom holds Welcome, Changelog, and Settings. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/Sidebar/SessionActions.tsx",
+        "apps/expo/src/components/Sidebar/index.tsx",
+        "apps/expo/src/components/Sidebar/SidebarHeader.tsx",
+        "apps/expo/src/components/Sidebar/ActivityBar.tsx",
+        "apps/expo/src/components/SessionList/sessionListRows.ts",
+        "apps/expo/src/components/SessionList/SessionListControls.tsx",
+        "apps/expo/src/components/SessionItem/sessionItemUtils.ts"
+      ]
+    },
+    "v163-phone-search": {
+      "scope": "On phones the list search button and the session header project and branch open the Search sessions sheet, with Sessions and Projects tabs. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/MobileSessionSwitcherSheet/index.tsx",
+        "apps/expo/src/components/ChatView/ConnectedMobileSessionHeader.tsx",
+        "apps/expo/src/components/SessionList/SessionSearchField.tsx"
+      ]
+    },
+    "v163-composer-start": {
+      "scope": "Tools and commit sit on the line above the message box; project, pull request number, branch, and context are below it. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/PromptBar",
+        "apps/expo/src/components/ChatInput"
+      ]
+    },
+    "v163-welcome": {
+      "scope": "Welcome is finished once per Firehose server; themes are changed in Settings, Theme. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/WelcomeModal/index.tsx",
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx"
+      ]
+    },
+    "v163-default-session": {
+      "scope": "A wide window opens the first sidebar session when none is selected. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/hooks/useDefaultSession.ts",
+        "apps/expo/src/components/SessionContent/index.tsx"
+      ]
+    },
+    "v163-settings": {
+      "scope": "Settings has eight sections; Project directories is a list with Add folder and per-folder remove, saved at once. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx",
+        "apps/expo/src/components/SettingsPanel"
+      ]
+    },
+    "v163-new-session": {
+      "scope": "The new session dialog keeps its project, workspace, and agent steps, New git project, and the high load notice. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/Sidebar/NewSessionMenu/ProjectStep.tsx",
+        "apps/expo/src/components/Sidebar/NewSessionMenu/ProviderStep.tsx"
+      ]
+    },
+    "v163-beta-switches": {
+      "scope": "The beta switches are labeled Show Workflows and Show Team Throughput. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel"
+      ]
+    },
+    "v163-host-monitor": {
+      "scope": "The footer shows CPU, RAM, and free disk; CPU is measured use. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/hostSystemMetrics.ts",
+        "apps/expo/src/components/FooterMonitor"
+      ]
+    },
+    "v163-feedback-entry": {
+      "scope": "Feedback opens from the Submit Firehose Feedback button at the top of the sidebar. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/Sidebar/SessionActions.tsx",
+        "apps/expo/src/features/feedback"
+      ]
+    },
+    "v163-remote-access": {
+      "scope": "Connection strings for local and tailnet access; tailnet access admits only the owner. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel",
+        "apps/expo/src/components/ServerConnectionScreen/ServerConnectionForm.tsx"
+      ]
+    },
+    "v163-installer": {
+      "scope": "install.sh is identical to the 1.6.2 script. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "install.sh"
+      ]
+    },
+    "v163-activation": {
+      "scope": "The in-app emailed code and subscribe screens keep their labels. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/serverConnection/EmailActivation.tsx",
+        "apps/expo/src/serverConnection/LicenseGate.tsx"
+      ]
+    },
+    "v163-upgrade": {
+      "scope": "The update command, installer handoff, and Android update code have no non-test changes since 1.6.2. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/cli",
+        "install.sh",
+        "apps/expo/src/features/localUpdates"
+      ]
+    },
+    "v163-old-hooks": {
+      "scope": "A banner offers Remove hooks or Keep for hooks an older Firehose wrote to Claude Code settings files. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ChatView/OldCompactionHooksBanner.tsx"
+      ]
+    },
+    "v163-claude-update": {
+      "scope": "A banner appears when Claude Code is older than supported and shows the command to run. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ClaudeUpdateBanner/index.tsx",
+        "apps/expo/src/components/ClaudeUpdateBanner/message.ts"
+      ]
+    },
+    "v163-claude-ended": {
+      "scope": "A Claude Code session that ended by itself while observed shows Claude has ended and a Resume button. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/PausedSessions/ClaudeEndedRow.tsx",
+        "apps/expo/src/store/pausedSessions.ts"
+      ]
+    },
+    "v163-delivery-notice": {
+      "scope": "Claude Code delivery problems show under the message with Open Claude Code, Retry or Check delivery, and Discard. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/Message/DeliveryStatusBadge.tsx",
+        "server/lib/agent-manager.ts"
+      ]
+    },
+    "v163-chat": {
+      "scope": "Live answers, running-steps box, session row states, queued follow-up providers, stop button, crash-loop notice and delivery notices. Source inspection of Firehose main as 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/Message/LiveWorkBox.tsx",
+        "apps/expo/src/components/Message/claudeWork.ts",
+        "apps/expo/src/components/Message/DeliveryStatusBadge.tsx",
+        "apps/expo/src/components/SessionItem/SessionItemView.tsx",
+        "apps/expo/src/components/ChatInput/queueFollowUp.ts",
+        "apps/expo/src/components/ThinkingIndicator/ThinkingIndicatorStatus.tsx",
+        "server/lib/provider-capabilities.ts",
+        "server/lib/claude-hook-events.ts",
+        "server/lib/runtime-crash-loop.ts"
+      ]
+    },
+    "v163-waiting-prompts": {
+      "scope": "Claude Code permission, plan and trust cards, waiting notices, the Waiting for you group, and copying commands that start with !. Source inspection of Firehose main as 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ClaudeInteractionCard/PermissionCard.tsx",
+        "apps/expo/src/components/ClaudeInteractionCard/PermissionRequestDetail.tsx",
+        "apps/expo/src/components/SessionList/WaitingHeaderRow.tsx",
+        "apps/expo/src/store/waitingPrompts/slice.ts",
+        "apps/expo/src/components/formatText/components.tsx"
+      ]
+    },
+    "v163-composer-tools": {
+      "scope": "Composer layout: project, branch and Git status below the message box; attach, queue and send controls. Source inspection of Firehose main as 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ChatInput/index.tsx",
+        "apps/expo/src/components/ChatInput/ChatInputView.tsx",
+        "apps/expo/src/components/ChatInput/ComposerFooters.tsx",
+        "apps/expo/src/components/ChatInput/ComposerActions.tsx",
+        "apps/expo/src/components/PromptBar/PromptBarView.tsx"
+      ]
+    },
+    "v163-tools-menu": {
+      "scope": "The tools menu (Auto prompt, Smart review, Make PR, Rebase, Ask me questions, Talk-back) and the session row menu. Source inspection of Firehose main as 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/PromptBar/ToolsButton.tsx",
+        "apps/expo/src/components/SessionItem/sessionActions.tsx"
+      ]
+    },
+    "v163-tool-tabs": {
+      "scope": "Session tab names and visibility; no user-facing label changes found since 1.6.2 in the Timeline, Context, File viewer, Preview, Simulator and Team Throughput components. Source inspection of Firehose main as 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ChatView/ChatTabs.tsx",
+        "apps/expo/src/components/ContextPanel",
+        "apps/expo/src/components/TimelinePanel",
+        "apps/expo/src/components/SimulatorMirror",
+        "apps/expo/src/features/teamThroughput/TeamThroughputWorkspace.tsx",
+        "apps/expo/src/components/FileViewer",
+        "apps/expo/src/components/PreviewUrlModal"
+      ]
+    },
+    "v163-voice-settings": {
+      "scope": "Talk-back under tools, notification sounds, mute all, the waiting switch, and which of them the server stores. Source inspection of Firehose main as 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/PromptBar/ToolsButton.tsx",
+        "apps/expo/src/components/SettingsPanel/AudioSettingsSection.tsx",
+        "apps/expo/src/store/notificationSettingsSlice.ts",
+        "apps/expo/src/store/clientPreferences.ts"
+      ]
+    },
+    "v163-terminal": {
+      "scope": "Terminal color buttons and the message and Retry button after an unconfirmed shell open. Source inspection of Firehose main as 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/Terminal/TerminalColorSwitch.tsx",
+        "apps/expo/src/components/ChatView/ConnectedTerminalPanel.tsx",
+        "apps/expo/src/store/terminalSlice.ts"
+      ]
+    },
+    "v163-embed-widget": {
+      "scope": "The embedded web chat, its new chat page, page notes, pictures and delivery messages. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/embed-chat/chat-widget.js",
+        "server/embed-chat/chat-page-inspector.js",
+        "server/embed-chat/shared-outbox.js",
+        "server/embed-chat/shared-model.js",
+        "docs/embed-chat-widget.md",
+        "server/routes/embed-chat.ts"
+      ]
+    },
+    "v163-embed-domains": {
+      "scope": "Settings controls which domains can embed the chat, who can change the list, and its limits. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/lib/embed-domains.ts",
+        "server/routes/embed-domains.ts",
+        "apps/expo/src/components/SettingsPanel/EmbedDomainsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx"
+      ]
+    },
+    "v163-embed-native": {
+      "scope": "The React Native embedded chat package: name, build, pictures, rendering and agent switching. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "packages/firehose-embedded-chat/README.md",
+        "packages/firehose-embedded-chat/package.json",
+        "packages/firehose-embedded-chat/examples/sparkle/DevelopmentAgentChat.tsx"
+      ]
+    },
+    "v163-session-screen": {
+      "scope": "The session screen puts tools and commit above the message box and the project and branch below it; New session and Fix my problem are labeled buttons in the sidebar; idle rows show no status and row menus appear on hover or touch. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ChatInput/ComposerFooters.tsx",
+        "apps/expo/src/components/PromptBar/PromptBarView.tsx",
+        "apps/expo/src/components/PromptBar/ToolsButton.tsx",
+        "apps/expo/src/components/Sidebar/SessionActions.tsx",
+        "apps/expo/src/components/SessionItem/sessionItemUtils.ts",
+        "apps/expo/src/components/SessionItem/CompactSessionItem/compactMetadata.tsx",
+        "apps/expo/src/components/shared/RowMenu.tsx"
+      ]
+    },
+    "v163-close-session": {
+      "scope": "The close session dialog and its worktree option, blocked reasons and pull request summary. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/CloseSessionModal/summary.ts",
+        "apps/expo/src/components/SessionItem/sessionActions.tsx"
+      ]
+    },
+    "v163-feature-pr": {
+      "scope": "Make PR, Rebase and the pull request badge menu on the session screen. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/PromptBar/ToolsButton.tsx",
+        "apps/expo/src/components/shared/PromptPrBadge.tsx",
+        "apps/expo/src/components/shared/useCommitMenu.ts"
+      ]
+    },
+    "v163-automate": {
+      "scope": "The Firehose Agent skill and its settings, the Workflows API, the refusal while another server drives a repository, and the comment-command trigger rule. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        ".agents/skills/firehose-agent/SKILL.md",
+        "apps/expo/src/components/SettingsPanel/FirehoseAgentSkillSettingsSection.tsx",
+        "server/routes/workflows.ts",
+        "lib/workflow-other-server.ts",
+        "server/lib/workflows/triggers/github-poller.ts"
+      ]
+    },
+    "v163-create-project": {
+      "scope": "Creating a project from a description: the entry in New session, dialog labels and unattended provider rule. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/Sidebar/NewSessionMenu/ProjectStep.tsx",
+        "apps/expo/src/features/createProject/CreateProjectModal.tsx",
+        "apps/expo/src/lib/providerUiConfig.ts"
+      ]
+    },
+    "v163-workflows": {
+      "scope": "Backup agents on workflow steps, pause and cancel stopping validation checks, and the refusal while another server drives a repository. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/features/workflows/WorkflowEditor/StepCard.tsx",
+        "apps/expo/src/features/workflows/WorkflowEditor/StepAgentField.tsx",
+        "apps/expo/src/features/workflows/workflowLabels.ts",
+        "server/lib/workflows/agent-availability.ts",
+        "server/lib/workflows/run-actions.ts",
+        "lib/workflow-other-server.ts"
+      ]
+    },
+    "v163-generate": {
+      "scope": "Workflow generation compared with 1.6.2; the changes do not affect the steps the guide describes. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/prompts/templates/workflow-generation.v1.md",
+        "apps/expo/src/features/workflows/useWorkflowGeneration.ts",
+        "server/lib/workflows/validation.ts"
+      ]
+    },
+    "v163-github-issues": {
+      "scope": "The Issues panel, issue sessions, Fix my problem and Investigate entry points. Source inspection of Firehose 1.6.3; not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/IssuesPanel/index.tsx",
+        "apps/expo/src/components/Sidebar/SessionActions.tsx",
+        "apps/expo/src/components/FixProblem/FixProblemIntakeForm.tsx",
+        "apps/expo/src/components/ProjectMenu.tsx",
+        "apps/expo/src/features/investigations/investigationEntryPoint.ts"
+      ]
+    },
+    "v163-reference-search-sheet": {
+      "scope": "On phones the sidebar search, the chat header, the overflow menu Quick Open and Ctrl/Cmd+P open one Search sessions sheet with Sessions and Projects views. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/MobileSessionSwitcherSheet/index.tsx",
+        "apps/expo/src/components/MobileSessionSwitcherSheet/SwitcherResultList.tsx",
+        "apps/expo/src/components/SessionList/SessionSearchField.tsx",
+        "apps/expo/src/components/BottomSheet/useFixedSheetLayout.ts"
+      ]
+    },
+    "v163-reference-shortcuts": {
+      "scope": "Quick Open, message search, terminal drawer, message box, Smart Review and Diff keys. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/hooks/useQuickOpen.ts",
+        "apps/expo/src/components/ChatInput/keyRouting.ts",
+        "apps/expo/src/components/ReviewPanel/useReviewKeyboardShortcuts.ts",
+        "apps/expo/src/components/DiffWorkspace/changes/changesNavigatorKeyboard.ts"
+      ]
+    },
+    "v163-reference-permission-card": {
+      "scope": "The Claude permission card shows the whole request, the reason, a countdown when Claude Code will block it, and One-time or Persists this session tags. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ClaudeInteractionCard/PermissionCard.tsx",
+        "apps/expo/src/components/ClaudeInteractionCard/PermissionRequestDetail.tsx",
+        "apps/expo/src/components/ClaudeInteractionCard/RequestBox.tsx",
+        "apps/expo/src/components/ClaudeInteractionCard/AutoBlockCountdown.tsx"
+      ]
+    },
+    "v163-reference-new-session": {
+      "scope": "New session is a labeled button at the top of the sidebar. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/Sidebar/SessionActions.tsx"
+      ]
+    },
+    "v163-reference-providers": {
+      "scope": "Startable providers, their labels and the Codex default model. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "lib/provider-catalog.ts",
+        "lib/codex-models.ts"
+      ]
+    },
+    "v163-reference-claude-update": {
+      "scope": "A dismissible notice appears when Claude Code is older than the versions of the last three months. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/lib/claude-version-status.ts",
+        "apps/expo/src/components/ClaudeUpdateBanner/index.tsx",
+        "apps/expo/src/components/ClaudeUpdateBanner/message.ts"
+      ]
+    },
+    "v163-reference-antigravity-usage": {
+      "scope": "Antigravity limits are read once per account, after a turn or a page connection, at most every 15 minutes; expired windows show as reset and failed reads as stale. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/lib/antigravity-account-status.ts",
+        "server/lib/provider-limits.ts",
+        "server/lib/provider-limits-service.ts",
+        "apps/expo/src/components/FooterMonitor/presenter.tsx"
+      ]
+    },
+    "v163-reference-settings-layout": {
+      "scope": "Settings section order and the groups shown on a public connection. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/settingsSections.tsx"
+      ]
+    },
+    "v163-reference-theme": {
+      "scope": "Theme section with cards and accessibility filters; the chosen theme name is stored on the server. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/ThemeSettingsSection.tsx",
+        "apps/expo/src/components/Theme/ThemeChoiceList.tsx",
+        "server/routes/client-preferences.ts",
+        "apps/expo/src/store/clientPreferences.ts"
+      ]
+    },
+    "v163-reference-project-folders": {
+      "scope": "Project directories is a folder list that saves on each add and remove. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/ProjectDirectoriesSection.tsx"
+      ]
+    },
+    "v163-reference-license": {
+      "scope": "License states and actions, including sign-in on source builds. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/LicenseSettingsSection.tsx"
+      ]
+    },
+    "v163-reference-connection": {
+      "scope": "Tailscale HTTPS purpose, when it is hidden, and its buttons. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/DeviceAccessSettingsSection.tsx",
+        "apps/expo/src/components/SettingsPanel/TailscaleHttpsSection.tsx"
+      ]
+    },
+    "v163-reference-embed-domains": {
+      "scope": "Owner-only list of up to 50 websites that may embed the chat, read conversations and send messages. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/EmbedDomainsSection.tsx",
+        "server/lib/embed-domains.ts",
+        "server/routes/embed-domains.ts"
+      ]
+    },
+    "v163-reference-sounds": {
+      "scope": "Waiting notice switch (per device), mute all, per-provider sounds; sounds and mute stored on the server. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SettingsPanel/AudioSettingsSection.tsx",
+        "apps/expo/src/store/notificationSettingsSlice.ts",
+        "apps/expo/src/store/notificationSettingsPersistence.ts",
+        "apps/expo/src/store/waitingPrompts/slice.ts",
+        "apps/expo/src/platform/promptNotifications.ts"
+      ]
+    },
+    "v163-reference-network-access": {
+      "scope": "Only this computer connects by default; CM_TERMINAL_ALLOW_LAN and CM_ALLOW_ALL_NETWORKS widen it; public access keeps it local. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/lib/network-access.ts"
+      ]
+    },
+    "v163-reference-glossary": {
+      "scope": "The questionnaire is answered in the Ask me tab. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ChatView/ChatTabs.tsx",
+        "apps/expo/src/components/UserQuestionsPanel/index.tsx"
+      ]
+    },
+    "v163-reference-cli": {
+      "scope": "The command list matches the usage text, and command source is unchanged from 1.6.2 apart from tests. Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "38c31cbda28f11bef19c9e71e7d13fab46293de6",
+      "verified": "2026-12-29",
+      "paths": [
+        "bin/cm.ts",
+        "server/cli/main.ts"
+      ]
     }
   },
   "runtimeObservations": [

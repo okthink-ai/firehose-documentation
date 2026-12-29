@@ -2,14 +2,14 @@
 title: "Choose agent permissions"
 description: "Understand the permission controls for Claude, Codex, Antigravity, Grok, Kiro, OpenCode, and Pi before starting a session."
 verified: "2026-12-29"
-evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default", "v162-codex-permissions"]
+evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default", "v162-codex-permissions", "v163-reference-permission-card", "v163-reference-new-session"]
 ---
 
 Decide what a new agent session may do before you start it. Permissions affect file changes and commands; they are separate from which model you choose. See [data and access](/reference/data-and-access/) for where task material is used and what cleanup actions affect.
 
 ## Before you begin
 
-Select **New session** (the **+** at the top of the **Sessions** sidebar), pick a project and workspace, and at **Choose an agent**, select your provider and model. For every provider that offers an unrestricted mode, the setting starts turned on when Firehose loads. After that, the wizard usually keeps your last choice until you reload the page, and starting a session from an existing worktree turns it back on. Check its current value each time you launch.
+Select **New session** at the top of the sidebar, pick a project and workspace, and at **Choose an agent**, select your provider and model. For every provider that offers an unrestricted mode, the setting starts turned on when Firehose loads. After that, the wizard usually keeps your last choice until you reload the page, and starting a session from an existing worktree turns it back on. Check its current value each time you launch.
 
 Your provider must already be usable on the server. Seeing its name in Firehose does not install it, authenticate your account, or grant model access.
 
@@ -86,7 +86,7 @@ If you stop an OpenCode turn while an approval card is waiting, Firehose decline
 
 ## Pi
 
-Pi (listed as **Pi Agent**) shows **Full Auto**. Pi starts the same way whether **Full Auto** is on or off, so don’t rely on this checkbox to limit what Pi can do. Pi’s own configuration on the server decides which actions it asks about. Ask the person who set up Pi how it’s configured before using it for a task that depends on approval boundaries.
+**Pi acts without asking**, unless you set up Pi itself to ask, for example with a Pi extension. Firehose doesn’t change that. If you see a **Full Auto** checkbox for **Pi Agent**, it has no effect, whether it’s checked or not. Before you use Pi for a task that depends on approvals, ask the person who set up Pi how it’s configured.
 
 ## Respond to an approval request
 
@@ -112,7 +112,13 @@ This example explains the implemented card and request contract; it is not a rec
 
 ### Claude example
 
-A **Permission requested** card shows Claude’s actual parsed options. Selecting an available option submits it immediately; a **Persists this session** badge identifies wording about a lasting choice. If an explanation field is available, type your response there and select **Submit**.
+In Firehose 1.6.3 and later, a **Permission requested** card shows the whole command, file change, or web address that Claude wants to use, followed by the reason when Claude Code gives one. A long command or change opens at its end, and a line such as `↑ 12 more lines` tells you how much is above. Scroll up and read it before you answer.
+
+Some requests are blocked by Claude Code itself when nobody answers in time. The card then counts down, for example `Blocks in 1:30`.
+
+Each option is marked **One-time** or **Persists this session**. Selecting an available option submits it immediately. If an explanation field is available, you can type your response there and select **Submit**.
+
+If the card says part of the request is missing, or `Firehose can’t tell what this is for`, select **Open Claude Code** and read it there before you answer.
 
 If the card says the permission can only be answered in the terminal, select **Open Claude Code** and answer the current prompt there. Do not look for an invented universal Allow button. Check the response afterward before repeating your decision.
 

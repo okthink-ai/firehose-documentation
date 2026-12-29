@@ -1,8 +1,8 @@
 ---
 title: "Run a check in the terminal"
 description: "Open a server shell in the intended workspace and distinguish it from an agent's live terminal."
-verified: "2026-12-09"
-evidence: ["terminal", "file-access", "example", "layout", "fix-terminal-limits", "rv-terminal-https"]
+verified: "2026-12-29"
+evidence: ["terminal", "file-access", "example", "layout", "fix-terminal-limits", "rv-terminal-https", "v163-terminal"]
 ---
 
 Run a project command yourself and inspect its output in Firehose's **Terminal** tab or terminal drawer.
@@ -29,6 +29,10 @@ For extra shells or another directory, use the terminal drawer:
 
 The plus button labeled **New shell** opens a shell directly; do not assume its initial directory matches the selected agent's worktree. If the directory you need is unavailable, use the [external terminal route](/getting-started/files-and-terminal/).
 
+### Change the terminal's colors
+
+In Firehose 1.6.3 and later, when your theme has its own terminal colors, the top of the terminal has three **Terminal colors** buttons: **Original colors**, **Light colors**, and **Dark colors**. Your choice is saved on this device.
+
 ## Run and interpret a check
 
 For the completed greeting example, run:
@@ -48,6 +52,8 @@ Expect four passing cases. A missing file usually means you need to check the wo
 Disconnected terminals can be cleaned up by the server, so use the project's normal process management for work that must survive your departure. See [Leave and return](/guides/return-to-work/) before relying on a terminal command to keep running.
 
 If **Terminal needs authorization** appears, read the error and select **Retry** after checking your connection. If it still fails, check that Firehose is running by opening `http://localhost:4801` (or your port) on the Firehose computer. If it doesn't load, try `https://localhost:4801` (or your port); Firehose answers only over HTTPS after you set up HTTPS in Settings. Use the manual **Authorize** field only with a terminal key from a source you trust; keep that key out of Chat and public reports.
+
+If the server doesn't confirm that a shell opened, for example after a dropped connection, the **Terminal** tab says **The server did not confirm the shell opened. Press Retry to reconnect to it.** Select **Retry**.
 
 ## If a terminal fails to open
 

@@ -2,7 +2,7 @@
 title: "Keep Firehose up to date"
 description: "Notice when a new Firehose release is out, read what changed, install it from the terminal, and confirm the version you are running."
 verified: "2026-12-29"
-evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions", "mobile-status", "v160-release-notes", "v160b-update-upgrade", "v160b-update-restart", "v160b-update-macos", "v162-update-handoff"]
+evidence: ["ops-update-notice", "ops-update-command", "ops-changelog", "ops-server-restart", "ops-version-check", "ops-android-updates", "rv-update-restart-https", "android-update-actions", "mobile-status", "v160-release-notes", "v160b-update-upgrade", "v160b-update-restart", "v160b-update-macos", "v162-update-handoff", "v163-upgrade", "v163-old-hooks"]
 ---
 
 Install a new Firehose release when one comes out, and check which version your computer runs. You will see where Firehose tells you about an update, read what changed, run the update, and confirm the result.
@@ -26,7 +26,7 @@ What happens to running agent work depends on how Firehose runs:
 
 ## Upgrade from Firehose 1.5.0
 
-Follow these steps once, when you leave Firehose 1.5.0. You get the latest release, which is 1.6.2 on December 29, 2026. The `firehose update` command that ships with 1.5.0 can report `Now running` while the old server is still the one answering, so use the installer for this upgrade instead. Later updates use `firehose update` as described in [Install the update](#install-the-update).
+Follow these steps once, when you leave Firehose 1.5.0. You get the latest release, such as 1.6.3. The `firehose update` command that ships with 1.5.0 can report `Now running` while the old server is still the one answering, so use the installer for this upgrade instead. Later updates use `firehose update` as described in [Install the update](#install-the-update).
 
 1. Let running agent turns and child tasks finish, and don't start new work until the upgrade is done.
 2. Stop Firehose 1.5.0 if your setup needs it:
@@ -61,7 +61,7 @@ Follow these steps once, when you leave Firehose 1.5.0. You get the latest relea
 - **macOS login service:** the installer makes the latest release current. If Firehose doesn't answer at `http://localhost:4801` (or your port) when the installer finishes, run `firehose service install` to register the login service again and start it.
 - **A server you started yourself:** the installer makes the latest release current and says `Firehose was installed and left stopped`. Start it again with `firehose serve`, or with `firehose service install` to start it at login.
 
-Then [confirm the version you are running](#confirm-the-version-you-are-running). `firehose version` and the server's `"serverVersion"` should both name the latest release, such as `1.6.2`, and the server's `"cwd"` should name your install folder (`~/.firehose` by default).
+Then [confirm the version you are running](#confirm-the-version-you-are-running). `firehose version` and the server's `"serverVersion"` should both name the latest release, such as `1.6.3`, and the server's `"cwd"` should name your install folder (`~/.firehose` by default).
 
 **If it does not work:**
 
@@ -168,6 +168,8 @@ curl -sk https://localhost:4801/api/status
 ```
 
 The reply is one long line of JSON. Look for `"serverVersion":"1.5.1"`. If you installed with `--port`, use that port instead of 4801. If an update is still available, the reply also has an `"update"` entry naming the newer version; otherwise that entry is `null`.
+
+In Firehose 1.6.3 and later, you may see a yellow banner that says an older Firehose left hooks in one or more Claude Code settings files. Select **Remove hooks** to take out those entries, or **Keep** to leave them and stop the question. Nothing changes unless you choose.
 
 ## Restart the server from the dashboard
 

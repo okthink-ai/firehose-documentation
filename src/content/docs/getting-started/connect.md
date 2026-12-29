@@ -1,13 +1,13 @@
 ---
 title: "Connect to Firehose"
 description: "Open Firehose on your computer or from your other devices, and check that your agent is ready."
-verified: "2026-12-09"
-evidence: ["hosted-connection", "tailnet-access", "tailscale-setup", "connection", "settings", "launch", "layout", "fix-settings-connection", "rv-connect-https-switch"]
+verified: "2026-12-29"
+evidence: ["hosted-connection", "tailnet-access", "tailscale-setup", "connection", "settings", "launch", "layout", "fix-settings-connection", "rv-connect-https-switch", "v163-sidebar", "v163-remote-access"]
 ---
 
 Open Firehose on the computer where you installed it, or from your phone or another computer. Then check that your agent can start a session.
 
-This page describes Firehose 1.5.0.
+This page describes Firehose 1.6.3.
 
 ## Before you begin
 
@@ -86,7 +86,7 @@ To turn tailnet access off, run `firehose tailnet off` or turn off **Allow my ot
 
 ## Check that your provider is ready
 
-Select **New session**, the **+** button at the top right of the **Sessions** sidebar. In the **New agent session** dialog, confirm that your project appears at **Pick a project**, choose its workspace, and select the provider you installed. Its model choices should load. After you choose an available model and check permissions, **Start session** should open a session in that workspace.
+Select **New session** at the top of the **Sessions** sidebar. In the **New agent session** dialog, confirm that your project appears at **Pick a project**, choose its workspace, and select the provider you installed. Its model choices should load. After you choose an available model and check permissions, **Start session** should open a session in that workspace.
 
 <figure class="product-capture">
   <img src="/images/ui/new-session-agent.png" width="704" height="584" loading="lazy" alt="The Choose an agent step of the New agent session dialog for hello-firehose. It shows the workspace path, provider choices Claude Code (selected), Codex, Antigravity, Grok Build, Pi Agent, and OpenCode, a Model row with Default (recommended) selected, a checked --dangerously-skip-permissions box, and the Start session button.">

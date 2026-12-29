@@ -1,8 +1,8 @@
 ---
 title: "Ask clarifying questions"
 description: "Choose an interview depth, answer decisions, and send the answers to the session that should continue."
-verified: "2026-12-18"
-evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model", "conversation-activity", "codex-cards", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["questions", "question-details", "example", "layout", "fix-review-start", "fix-askme-model", "conversation-activity", "codex-cards", "v160-release-notes", "v163-tools-menu"]
 ---
 
 Answer a question directly in Chat when the agent asks. To gather several decisions before implementation, [start your own questionnaire](#before-you-begin).

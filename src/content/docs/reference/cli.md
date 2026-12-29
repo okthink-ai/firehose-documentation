@@ -2,12 +2,12 @@
 title: "Firehose command-line reference"
 description: "Look up every firehose command, its options, and what it changes on the computer that runs Firehose."
 verified: "2026-12-29"
-evidence: ["ops-cli", "ops-cli-access", "ops-cli-lifecycle", "rv-cli-restart-update-uninstall", "v160b-cli-update", "v162-update-handoff"]
+evidence: ["ops-cli", "ops-cli-access", "ops-cli-lifecycle", "rv-cli-restart-update-uninstall", "v160b-cli-update", "v162-update-handoff", "v163-reference-cli"]
 ---
 
 Use this page to look up a `firehose` command before you run it: what it does, which options it takes, and what it changes on your computer. For the few commands most people need, see [Manage Firehose from the terminal](/getting-started/install/#manage-firehose-from-the-terminal).
 
-This page describes Firehose 1.5.0 and later. Changes in Firehose 1.6.0 are marked.
+This page describes Firehose 1.6.3. Changes made in Firehose 1.6.0 and 1.6.2 are marked.
 
 ## Before you begin
 

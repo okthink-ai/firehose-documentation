@@ -1,8 +1,8 @@
 ---
 title: "Read and annotate files"
 description: "Open project files in the File viewer, mark sentences or lines with comments, send those comments to the agent, and save files to your device."
-verified: "2026-12-18"
-evidence: ["vf-file-viewer", "vf-annotations", "vf-annotation-mode", "vf-file-download", "workspace-restore", "v160-release-notes", "v160b-files"]
+verified: "2026-12-29"
+evidence: ["vf-file-viewer", "vf-annotations", "vf-annotation-mode", "vf-file-download", "workspace-restore", "v160-release-notes", "v160b-files", "v163-tool-tabs"]
 ---
 
 Read a file from the session’s project without leaving Firehose, point at the exact text you want changed, and send your comments to the agent in one message. When a file can’t be shown, save it to your device instead.

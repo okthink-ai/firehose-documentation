@@ -1,8 +1,8 @@
 ---
 title: "Help improve these guides"
 description: "Prepare a useful documentation correction or a request for a missing example."
-verified: "2026-12-18"
-evidence: ["editorial", "fix-feedback", "feedback-account", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["editorial", "fix-feedback", "feedback-account", "v160-release-notes", "v163-feedback-entry"]
 ---
 
 Help the next reader by describing a confusing instruction, a broken example, or a missing topic.
@@ -36,15 +36,15 @@ Share your report through the channel where you received these docs, or give it 
 
 ## Send feedback about Firehose
 
-Use **Submit feedback** in Firehose to send a bug report, an idea, or another message straight to the Firehose team. This is separate from feedback on these guides.
+Use **Submit Firehose Feedback** in Firehose to send a bug report, an idea, or another message straight to the Firehose team. This is separate from feedback on these guides.
 
 **Before you begin:** you need to be signed in with your Firehose account.
 
 Open **Settings** → **Account** (or select **Open account settings** if the feedback dialog says **A Firehose account is required to send feedback.**). Enter the email address you used to activate Firehose, select **Send code**, enter the six-digit **Verification code** from your email, and select **Verify code**. If you see **No Firehose account uses this email address. Use the address you activated Firehose with.**, double-check the address you used to activate Firehose.
 
-Once you are signed in, return to the status bar to send your feedback:
+Once you are signed in, return to the sidebar to send your feedback:
 
-1. Select **Submit feedback** in the status bar at the bottom of the window.
+1. Select **Submit Firehose Feedback** near the top of the sidebar. On a phone, it is at the top of the session list.
 2. In **Send feedback**, choose a **Type**: **Bug**, **Idea**, or **Other**.
 3. Write your **Message**, up to 4,000 characters. For a bug, say what happened and what you expected instead.
 4. Optionally, turn on **Include app diagnostics**. Select **Preview what's sent** to see exactly what is included. Diagnostics cover the app version, the current screen, connection status, counts, and non-secret preferences. They never include messages, drafts, files, credentials, or server addresses.

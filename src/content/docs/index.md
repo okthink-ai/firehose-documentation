@@ -2,8 +2,8 @@
 title: "Put your agents to work."
 searchTitle: "Firehose documentation: run Claude Code and Codex agents"
 description: "Start an agent, follow its work, and review the result with practical Firehose guides."
-verified: "2026-12-18"
-evidence: ["launch", "chat", "diff", "questions", "connection", "install", "wf-panel", "wf-generate", "gh-issues-panel", "guided-project", "embed-web", "throughput-beta", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["launch", "chat", "diff", "questions", "connection", "install", "wf-panel", "wf-generate", "gh-issues-panel", "guided-project", "embed-web", "throughput-beta", "v160-release-notes", "v163-sidebar", "v163-phone-search", "v163-delivery-notice"]
 tableOfContents: false
 ---
 
@@ -22,9 +22,11 @@ Give a coding agent a task. Follow the conversation, answer its questions, and r
 - **[Review the result](/tools/diff/)**
   Read the changed lines and decide what needs another pass.
 
-## What's new in Firehose 1.6.0
+## What's new in Firehose 1.6.3
 
-In Firehose 1.6.0 and later, you can [create a project from a description](/guides/create-project/), [put an agent conversation beside your local web app](/guides/embedded-chat/), or turn on the [Team Throughput beta](/tools/team-throughput/) to review activity in a GitHub organization you own.
+- **A calmer sidebar.** **New session** is now a labeled button, sessions that need your answer are listed at the top, and you can pin a single session. See [Find your way around Firehose](/getting-started/find-your-way/).
+- **One search on your phone.** **Search sessions** finds sessions and projects in one place. See [Use Firehose on mobile web](/guides/mobile/).
+- **Clearer delivery notices.** When Firehose can't confirm that Claude Code got your message, the message itself offers what to do next. See [My message didn’t reach the agent](/troubleshooting/common-problems/#my-message-didnt-reach-the-agent).
 
 ## Know where the work happens
 

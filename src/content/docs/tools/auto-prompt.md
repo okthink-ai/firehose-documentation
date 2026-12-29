@@ -2,7 +2,7 @@
 title: "Repeat a prompt with Auto prompt"
 description: "Send the same prompt to a Claude Code or Codex session on a schedule, follow the runs, and stop them."
 verified: "2026-12-29"
-evidence: ["v162-auto-prompt"]
+evidence: ["v162-auto-prompt", "v163-tools-menu"]
 ---
 
 Keep an agent going on a long task without sending the next message yourself. **Auto prompt** sends the same prompt to one session again and again, at the interval and for the number of runs you choose.

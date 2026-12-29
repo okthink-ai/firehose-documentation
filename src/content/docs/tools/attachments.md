@@ -1,8 +1,8 @@
 ---
 title: "Give an agent a file or screenshot"
 description: "Attach relevant evidence, confirm upload and delivery, and understand the copy stored in the project."
-verified: "2026-12-18"
-evidence: ["attachments", "chat", "closing", "layout", "model-audio", "v160-release-notes", "v160b-attachments"]
+verified: "2026-12-29"
+evidence: ["attachments", "chat", "closing", "layout", "model-audio", "v160-release-notes", "v160b-attachments", "v163-composer-tools"]
 ---
 
 Add a screenshot or file to a request so the agent can use concrete evidence when investigating a task.

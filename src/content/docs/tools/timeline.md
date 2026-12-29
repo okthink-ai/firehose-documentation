@@ -2,7 +2,7 @@
 title: "Look back through a conversation with Timeline"
 description: "Scan every message you sent in a session, see how the agent began each reply, and jump back to that point in Chat."
 verified: "2026-12-29"
-evidence: ["ins-timeline-tab", "ins-tab-visibility", "rv-timeline-preview", "v162-timeline-window"]
+evidence: ["ins-timeline-tab", "ins-tab-visibility", "rv-timeline-preview", "v162-timeline-window", "v163-tool-tabs"]
 ---
 
 Find an earlier request in a long session without scrolling through every agent reply. The **Timeline** tab lists the messages you sent that are loaded in Chat, with the start of the agent's answer, so you can jump back to the moment you gave an instruction.

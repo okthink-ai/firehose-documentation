@@ -1,8 +1,8 @@
 ---
 title: "Leave and return to work"
 description: "Record a useful stopping point and distinguish reconnecting, restoring an agent, and finding retained files."
-verified: "2026-12-18"
-evidence: ["connection", "session-signals", "closing", "persistence", "terminal", "layout", "fix-paused-sessions", "workspace-restore", "restart-recovery", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["connection", "session-signals", "closing", "persistence", "terminal", "layout", "fix-paused-sessions", "workspace-restore", "restart-recovery", "v160-release-notes", "v163-claude-ended", "v163-sidebar"]
 ---
 
 Leave a clear stopping point and check the actual state when you return. Your browser connection, agent process, conversation, and repository files have separate lifetimes.
@@ -39,6 +39,8 @@ To bring a paused session back:
 3. Send your next message. Sending reconnects the session with the permissions it had. While it reconnects, you see **Reconnecting…**.
 
 **Expected result:** the session reconnects, appears in the **Sessions** sidebar again, and answers your message.
+
+If Claude Code ended by itself while Firehose was watching, for example after `/exit`, the chat says **Claude has ended.** Select **Resume** to reconnect without sending a message.
 
 Beside the send button, a hint says what reconnecting will cost, such as **Reconnect · rereads 80k tokens from cache** or **Reconnect · starts from a summary**. Until the session reconnects, the model and effort pickers, **Smart Review**, **Ask me**, and the **stop** button are hidden. The **Terminal** tab still opens a shell in the session's folder.
 

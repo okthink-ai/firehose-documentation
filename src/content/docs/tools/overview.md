@@ -2,7 +2,7 @@
 title: "Find the right tool"
 description: "Choose a Firehose control by the result you want, from starting a session to reviewing changes."
 verified: "2026-12-29"
-evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-agent-skill-settings", "rv-tools-wf-beta", "guided-project", "embed-web", "throughput-beta", "team-chat-mobile", "v160-release-notes", "v162-timeline-window", "v162-auto-prompt"]
+evidence: ["launch", "chat", "diff", "questions", "review", "review-actions", "review-scope", "terminal", "attachments", "commit-action", "layout", "wf-panel", "wf-generate", "gh-issues-panel", "pv-preview-tab", "pv-simulator-setting", "ins-xray-tab", "ins-timeline-tab", "ins-context-tab", "vf-file-viewer", "vf-voice-settings", "ops-quick-open", "auto-agent-skill-settings", "rv-tools-wf-beta", "guided-project", "embed-web", "throughput-beta", "team-chat-mobile", "v160-release-notes", "v162-timeline-window", "v162-auto-prompt", "v163-tools-menu"]
 ---
 
 Find the control you need for your next step. Firehose’s controls organize the work; the commands your agent can run also depend on its provider and permissions.
@@ -52,6 +52,8 @@ Start one from **tools → Smart review** on the prompt bar, and read it in the 
 ## Commit: record reviewed work
 
 The prompt bar's **commit** button, shown when the branch has uncommitted changes, opens a list grouped as **Staged**, **Unstaged**, and **Untracked**. Selecting **Commit** requests agent work; the list is not a per-file selection interface. For mixed edits, give explicit scope in Chat and verify the resulting commit. Follow [the local commit walkthrough](/guides/project-workflow/#4-request-and-inspect-a-local-commit).
+
+The **tools** button on the prompt bar has **Make PR** when your branch has no pull request. It asks the agent to commit, push, and open one. **Rebase** appears there when the branch is behind its base.
 
 ## Preview: check your app in Firehose
 

@@ -1,8 +1,8 @@
 ---
 title: "Use Smart Review"
 description: "Choose review actions, dispatch work to your session, and verify the resulting changes."
-verified: "2026-12-08"
-evidence: ["review", "review-actions", "diff", "context-actions", "review-scope", "layout", "fix-review-start", "fix-review-prompts"]
+verified: "2026-12-29"
+evidence: ["review", "review-actions", "diff", "context-actions", "review-scope", "layout", "fix-review-start", "fix-review-prompts", "v163-tools-menu"]
 ---
 
 Get an agent’s assessment of branch changes, choose how to handle each finding, and send those decisions back for action.

@@ -2,12 +2,12 @@
 title: "Take a feature from plan to merge"
 description: "Plan a feature in Firehose or start from a GitHub issue, clarify it, build it in a worktree, review it with Smart Review and X-Ray, test it, and open a pull request."
 verified: "2026-12-29"
-evidence: ["feature-workflow", "v162-issue-plan", "v162-auto-prompt"]
+evidence: ["feature-workflow", "v162-issue-plan", "v162-auto-prompt", "v163-session-screen", "v163-close-session", "v163-feature-pr"]
 ---
 
 Take one feature all the way through Firehose: plan it, build it in its own worktree, review it two ways, test it, and hand it off as a pull request. You can start from an idea and shape the plan inside Firehose, or start from a GitHub issue.
 
-This article describes Firehose 1.2.3. It links to the tool guides for detail; read [Find your way around Firehose](/getting-started/find-your-way/) first if the layout is new to you.
+This article describes Firehose 1.6.3. It links to the tool guides for detail; read [Find your way around Firehose](/getting-started/find-your-way/) first if the layout is new to you.
 
 ## The flow at a glance
 
@@ -36,7 +36,7 @@ Use this route when the feature is not written down yet, or when you want to agr
 
 ### 1. Start a session in its own worktree
 
-Select **New session** (the **+** at the top of the **Sessions** sidebar), pick the project, select **Next: Choose a workspace**, and choose **New worktree**. Name it after the feature, such as `greet-blank-names`, and start the session. A worktree keeps the feature's files and branch separate from everything else; see [Choose a workspace](/guides/workspaces/).
+Select **New session** at the top of the sidebar, pick the project, select **Next: Choose a workspace**, and choose **New worktree**. Name it after the feature, such as `greet-blank-names`, and start the session. A worktree keeps the feature's files and branch separate from everything else; see [Choose a workspace](/guides/workspaces/).
 
 Smart Review only runs on a branch other than `main` or `master`, so a new worktree also makes the later review steps available.
 
@@ -44,7 +44,7 @@ Smart Review only runs on a branch other than `main` or `master`, so a new workt
 
 Before asking for a plan, let the agent find the decisions you have not made yet.
 
-1. On the prompt bar above the message box, select **tools**, then **Ask me questions**.
+1. Above the message box, select **tools**, then **Ask me questions**.
 2. In **Ask me clarifying questions**, describe the feature, for example: `Greet blank names as guest: fallback text, trimming, tests`.
 3. Choose an **Interview depth**: **Quick** (3 questions), **Standard** (5), or **Thorough** (10). Use **Thorough** for a feature with many open decisions.
 4. Select **Ask questions**.
@@ -120,7 +120,7 @@ Follow the work in the conversation and answer what it asks:
 
 - Questions and choices appear in the conversation; answer them in the message box. See [Chat with an agent and send follow-ups](/tools/chat/).
 - Approval requests appear as cards above the message box. See [Choose agent permissions](/reference/agent-permissions/).
-- To stop the agent, press Escape in the message box, or select the red **Stop (interrupt)** button above it.
+- To stop the agent, press Escape in the message box, or select the **Stop (interrupt)** button above it.
 
 For long work, [Auto prompt](/tools/auto-prompt/) can send a prompt again on a schedule, in Claude Code and Codex sessions.
 
@@ -146,7 +146,7 @@ Select the issue to open its details: labels, body, and **Open on GitHub**. Then
   <figcaption>An issue's details, with <strong>Create session to fix</strong>. Sample issue.</figcaption>
 </figure>
 
-In **Choose the agent for issue #42**, pick the provider, model, and permission settings, then select **Create session**. Firehose creates a new worktree on a branch that starts with the issue number, such as `42-greet-blank-names`, and starts the agent there.
+In **Create issue session**, pick the provider, model, and permission settings, then select **Create session**. Firehose creates a new worktree on a branch that starts with the issue number, such as `42-greet-blank-names`, and starts the agent there.
 
 <figure class="product-capture">
   <img src="/images/help/issue-session-modal.png" width="704" height="584" loading="lazy" alt="The Create issue session dialog titled Choose the agent for issue #42, explaining that Firehose will create a new worktree and start the agent there, with provider choices, a Model row, the permission checkbox, and Cancel and Create session buttons.">
@@ -170,7 +170,7 @@ Smart Review asks a reviewing agent to read the whole change and report findings
 
 ### 1. Start a review
 
-1. On the prompt bar, select **tools**, then **Smart review**, then **run review**.
+1. Above the message box, select **tools**, then **Smart review**, then **run review**.
 2. In **Areas of Focus**, describe what to look at hardest, such as `tests, blank and whitespace-only names, error handling`, or leave it blank for a general review. **Save as prompt** keeps a focus you reuse; manage saved ones in **Settings → Smart Review prompts**.
 3. Select **Start Review**.
 
@@ -251,16 +251,16 @@ If a check fails, give the agent the exact input, expected result, and actual re
 
 ## Hand it off
 
-1. **Commit.** If anything is uncommitted, select **commit** on the prompt bar. It lists **Staged**, **Unstaged**, and **Untracked** files; selecting **Commit** asks the agent for one local commit. It does not push.
-2. **Open a pull request.** Select **make-pr** on the prompt bar. The agent commits anything outstanding, pushes the branch, and creates a pull request with a summary of the change. Sessions started from an issue with Claude Code may already have one.
-3. **Keep the pull request current.** Once it exists, a badge such as **#43** replaces **make-pr**. Its menu has **View PR**, **Commit and update the PR**, and **Just update PR description**. The badge in the sidebar shows the pull request's checks. If the branch falls behind its base, a rebase button appears on the prompt bar.
+1. **Commit.** If anything is uncommitted, select **commit** above the message box. It lists **Staged**, **Unstaged**, and **Untracked** files; selecting **Commit** asks the agent for one local commit. It does not push.
+2. **Open a pull request.** Above the message box, select **tools**, then **Make PR**. The agent commits anything outstanding, pushes the branch, and creates a pull request with a summary of the change. Sessions started from an issue with Claude Code may already have one.
+3. **Keep the pull request current.** Once it exists, a badge such as **#43** appears below the message box, between the project and the branch, and **Make PR** leaves the **tools** menu. The badge's menu has **View PR**. While the pull request is open, it also has **Commit and update the PR** and **Just update PR description**. The session's sidebar row shows the pull request's number and state. If the branch falls behind its base, **Rebase** appears in the **tools** menu.
 
    <figure class="product-capture">
      <img src="/images/help/pr-menu.png" width="780" height="340" loading="lazy" alt="The prompt bar with a #43 pull request badge and its menu open, listing View PR, Commit and update the PR, and Just update PR description.">
      <figcaption>The pull request badge menu on the prompt bar. Sample pull request.</figcaption>
    </figure>
 
-4. **Close the session.** When the pull request is merged, select the session row's **⋮** (**Session options**) in the **Sessions** sidebar, then **Close**. To remove the worktree too, check **Also delete the worktree** and select **Close and delete**. Firehose asks before it closes a worktree session, also after the merge.
+4. **Close the session.** When the pull request is merged, point at the session's row in the **Sessions** sidebar, select **⋮** (**Session options**), then **Close**. To remove the worktree too, check **Also delete the worktree** and select **Close and delete**. Firehose asks before it closes a worktree session, also after the merge.
 
 <figure class="product-capture">
   <img src="/images/help/close-session-modal.png" width="464" height="308" loading="lazy" alt="The Close this session dialog for the 42-greet-blank-names worktree, showing PR #43 open, a checked Also delete the worktree box with the worktree path, and Cancel and Close and delete buttons.">

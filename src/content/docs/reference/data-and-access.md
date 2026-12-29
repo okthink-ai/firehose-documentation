@@ -2,7 +2,7 @@
 title: "Understand data and access"
 description: "Know where task material is used and what closing, clearing, and forgetting actually affect."
 verified: "2026-12-29"
-evidence: ["connection", "attachments", "context-actions", "closing", "persistence", "terminal", "provider-usage", "layout", "v162-conversation-names", "v162-voice-data"]
+evidence: ["connection", "attachments", "context-actions", "closing", "persistence", "terminal", "provider-usage", "layout", "v162-conversation-names", "v162-voice-data", "v163-reference-network-access", "v163-reference-embed-domains"]
 ---
 
 Decide what material to give an agent by understanding the browser, server workspace, and provider involved in your task.
@@ -24,6 +24,15 @@ The server location of your repository does not establish that its contents stay
 ## Who can act on the workspace
 
 Confirm with the operator who can access your server and connected application. Do not assume a separate conversation or worktree creates a separate user-access boundary. Sessions sharing a directory can affect the same files.
+
+By default, only the computer running Firehose can connect to it. To use it from your other devices, turn on [Open from your other devices](/reference/settings/#open-from-your-other-devices) or [public access](/reference/cli/#reach-firehose-from-other-devices). A website you add under [Allow these domains to embed chat](/reference/settings/#allow-these-domains-to-embed-chat) can also read your conversations and send messages to your agents.
+
+In Firehose 1.6.3 and later, two server settings open the ports further. Anyone they let in can control your agents and may open a terminal:
+
+- `CM_TERMINAL_ALLOW_LAN=1` lets in devices on your Tailscale network.
+- `CM_ALLOW_ALL_NETWORKS=1` lets in every network the computer joins, including Wi-Fi, without signing in. Don't set it unless you need that.
+
+With public access on, Firehose ignores both.
 
 Agent permissions control the provider's allowed actions. The in-app terminal is a server shell with the rights of the server account. Review its access warning before enabling it. Keep credentials out of prompts, attachments, screenshots, and public diagnostic reports; use the project's established configuration process instead.
 

@@ -1,8 +1,8 @@
 ---
 title: "Check how full the agent's context is"
 description: "Use the Context tab to see how much of a Claude session's context window is used, what fills it, and when to compact or clear."
-verified: "2026-12-08"
-evidence: ["ins-context-tab", "ins-tab-visibility"]
+verified: "2026-12-29"
+evidence: ["ins-context-tab", "ins-tab-visibility", "v163-tool-tabs"]
 ---
 
 Find out how close a Claude session is to running out of room, and what is taking up that room. The **Context** tab breaks down the agent's context window, so you can decide whether to keep going, compact the conversation, or start fresh.

@@ -1,8 +1,8 @@
 ---
 title: "Team Throughput"
 description: "Choose a GitHub organization, read eight weeks of issue and pull request activity, and investigate a busy week."
-verified: "2026-12-18"
-evidence: ["throughput-beta", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["throughput-beta", "v160-release-notes", "v163-tool-tabs"]
 ---
 
 Use **Team Throughput** to see which issues a GitHub organization opened, which pull requests reached review, and which ones merged over the last eight weeks. You can narrow the dashboard to one repository and inspect the individual events behind any weekly count.

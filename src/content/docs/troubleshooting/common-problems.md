@@ -4,7 +4,7 @@ sidebar:
   label: "Get unstuck"
 description: "Follow concrete checks for activation, connection, project creation, startup, message delivery, disk space, and missing changes."
 verified: "2026-12-29"
-evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder", "guided-project", "model-audio", "v160-release-notes", "v162-restart"]
+evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder", "guided-project", "model-audio", "v160-release-notes", "v162-restart", "v163-settings", "v163-sidebar", "v163-composer-start", "v163-delivery-notice", "v163-claude-update", "v163-host-monitor"]
 ---
 
 Find the symptom you recognize and work through its checks in order. Keep the exact error text so you can report what failed.
@@ -52,9 +52,9 @@ Return to [Connect to Firehose](/getting-started/connect/) once the check passes
 ## My project isn’t listed
 
 1. Check that the repository exists on the server, not only on your browser device.
-2. Open **Settings** (the gear icon at the bottom of the icon rail on the far left) and find **Project directories**. The parent directory containing the repository should be in the comma-separated list.
-3. Preserve other entries, add the missing parent if needed, and select **Save**. Look for **Saved**.
-4. Select **New session** (the **+** at the top of the **Sessions** sidebar) again and find the project at **Pick a project**.
+2. Open **Settings** (the gear icon at the bottom of the icon rail on the far left) and find **Project directories**. The parent directory containing the repository should be in the list.
+3. If it is missing, enter it in the field that shows **Add a folder, such as ~/projects** and select the **+** button (**Add folder**). It saves right away.
+4. Select **New session** at the top of the **Sessions** sidebar again and find the project at **Pick a project**.
 
 If refresh reports an error, record it and check the server connection. If you need a new repository, use [New git project](/getting-started/first-session/#1-prepare-a-practice-project).
 
@@ -64,7 +64,7 @@ If you used **Create new project from a description** and the folder already exi
 
 If the error says the name already exists, select that existing project or choose a different name. Firehose does not overwrite an existing directory through Create.
 
-If no project directories are configured, add a parent in **Settings → General → Project directories**, save it, and retry. **Location** must be one of those configured roots.
+If no project directories are configured, add a parent in **Settings → General → Project directories** with **Add folder**, and retry. **Location** must be one of those configured roots.
 
 If the project was created without an initial commit, configure your normal Git identity in a terminal on the server, then commit the generated README. The repository still exists; you do not need to create it again.
 
@@ -83,6 +83,10 @@ Read the explanation beside the model and choose an available option. The start 
 For a new worktree, select **New worktree** at **Choose a workspace** and enter a **Task or branch name**. If the branch already exists, use **Existing branch** or choose a different name for new work.
 
 After **Start session**, read the launch error. If it concerns installation, authentication, or model access, give the provider, model, and error text to the server operator. Ask the operator to confirm a successful launch with that provider/model on the server, then retry **Start session**. Success means the session opens in the intended workspace. If it still fails, include the new error and the operator’s last successful check in your report.
+
+### A banner says Claude Code needs an update
+
+Since Firehose 1.6.3, a yellow banner appears when Claude Code on the Firehose computer is older than Firehose supports. Firehose supports versions from the last three months. Run the command the banner shows in a terminal on that computer. Then restart any open sessions the banner mentions. A session keeps the version it started with.
 
 ### The session folder no longer exists
 
@@ -116,22 +120,30 @@ Both end the running agent, including a command it's in the middle of. Files tha
 
 ## My message didn’t reach the agent
 
-1. Read the delivery notice and confirm the selected session.
+1. Read the notice under your message and confirm the selected session.
 2. Check the conversation for your message before resending.
 3. If you chose **Queue after current turn**, wait for that turn to finish.
 4. If delivery failed because an attachment is unavailable, [attach the file again](/tools/attachments/) before resending.
 
-**Delivery could not be confirmed** means Firehose cannot establish whether the message arrived. Follow the notice’s terminal-opening control and check whether the message is still in the input box or already in the conversation. If you cannot check, ask the operator rather than repeatedly sending a potentially duplicated request.
+For Claude Code, the notice appears under the message:
 
-If the notice reports that the agent exited or restarted, check whether the selected session still accepts input. If not, open a new session in the intended workspace and explain the unfinished task there. If it reports rejected or partial input, use the terminal-opening control to inspect that input before retrying. A network reconnection does not prove an earlier message was delivered.
+| Notice | What to do |
+| --- | --- |
+| **Your message is still in Claude Code’s input. Press Enter there to send it.** | Select **Open Claude Code** and press Enter there. |
+| **Claude Code’s input could not be confirmed empty. Check the input before sending again.** | Select **Open Claude Code** and check the input before you send anything. |
+| **Delivery unconfirmed.** | Firehose cannot tell whether the message arrived. Select **Check delivery**. |
+
+Depending on the notice, you can also select **Retry** to send the message again, or **Discard** to drop it. A network reconnection does not prove an earlier message was delivered.
+
+With other providers, the conversation may say **Delivery could not be confirmed:** followed by a reason. Check the session before you send the message again. If it says **Message was not sent:**, read the reason, fix it, and resend.
 
 ### Example: delivery could not be confirmed
 
-Suppose you sent “Run the greeting tests,” then saw **Delivery could not be confirmed**. This is an illustrative incident, not a guarantee of a particular provider response.
+Suppose you sent “Run the greeting tests” to Claude Code, then saw **Delivery unconfirmed.** This is an illustrative incident, not a guarantee of a particular provider response.
 
 1. Look for that request and a response in the selected conversation. If a test result is already present, do not send the request again.
-2. For a Claude session, select **Open Claude Code** when offered. If the request remains unsent in its input box, complete or correct that existing input there; do not also send a second copy from Firehose.
-3. If the message is absent and you can establish it was not sent, resend it once. If you cannot determine the outcome, ask the operator to inspect it, including the notice text and task name.
+2. Select **Check delivery**. If the notice offers **Open Claude Code**, select it. If the request remains unsent in its input box, complete or correct that existing input there; do not also send a second copy from Firehose.
+3. If the message is absent and you can establish it was not sent, select **Retry** if offered, or resend it once. If you cannot determine the outcome, ask the operator to inspect it, including the notice text and task name.
 4. Check the actual test output after delivery. A disappeared notice alone is not evidence that tests ran.
 
 ## Codex didn't hear my MP3
@@ -148,9 +160,9 @@ Attach the MP3 again and send a new message—changing the model does not resend
 
 ## The agent looks inactive
 
-Read the latest response alongside the [session signals](/tools/chat/#read-the-session-signals). **Idle** is not proof the task succeeded. Answer an ordinary question in the message box, or use the **Ask me** tab for a questionnaire.
+Read the latest response alongside the [session signals](/tools/chat/#read-the-session-signals). A session row with no status is idle, which is not proof the task succeeded. Answer an ordinary question in the message box, or use the **Ask me** tab for a questionnaire.
 
-For **Stopping...**, check whether it changes to **Idle** and whether the latest response acknowledges interruption. If it remains unchanged and you cannot read progress, report that state instead of sending repeated interrupts. For **Transcript unavailable**, check the server connection and share the status with the operator if it persists. Repeated interruption does not repair unavailable conversation data.
+For **Stopping...**, check whether it clears and whether the latest response acknowledges interruption. If it remains unchanged and you cannot read progress, report that state instead of sending repeated interrupts. For **Transcript unavailable**, check the server connection and share the status with the operator if it persists. Repeated interruption does not repair unavailable conversation data.
 
 ## Questions are still waiting or won’t submit
 
@@ -175,7 +187,7 @@ Before deleting a worktree, check that its work is committed or no longer needed
 1. Check the selected session’s project and branch.
 2. Select the **Diff** tab, then **Changes**, then **Diff filters** (the **⋮** next to the search icon). Under **Compare**, select **All changes** for the broad comparison, **Working changes** for uncommitted edits, or **Branch changes** for branch commits.
 3. Clear search, status, and annotation filters that could exclude the file. A new file may still be untracked.
-4. Click or tap the branch name on the prompt bar to refresh Git status. Check for **Refreshing…**, then the updated list. If **Retry** appears after a loading error, select it once and read the resulting list or error.
+4. Click or tap the branch name below the message box to refresh Git status. Check for **Refreshing…**, then the updated list. If **Retry** appears after a loading error, select it once and read the resulting list or error.
 
 A committed change no longer appears in Working changes unless it has further edits. If a file shows a size or format limitation, read that message; a missing text preview does not establish that the file is unchanged.
 
