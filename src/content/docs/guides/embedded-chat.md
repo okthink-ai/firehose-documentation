@@ -1,13 +1,13 @@
 ---
 title: "Add Firehose chat to a web page"
 description: "Open an existing agent conversation beside your local web app, send a test message, and request a change to a specific element."
-verified: "2026-12-18"
-evidence: ["embed-web", "v160-release-notes", "v160b-embedded-chat"]
+verified: "2026-12-29"
+evidence: ["embed-web", "v160-release-notes", "v160b-embedded-chat", "v163-embed-widget", "v163-embed-domains"]
 ---
 
 Keep your local web app open while you ask the agent working on it for changes. A small chat button opens the same conversation you see in Firehose, and optional page annotations let you point at a specific element—such as a button in your reading list—and ask the agent to update it.
 
-**Availability:** Embedded chat was added in Firehose 1.6.0. It isn't available in Firehose 1.5.0. For a React Native app, see [Add Firehose chat to a React Native app](/guides/embedded-chat-native/).
+**Availability:** Embedded chat was added in Firehose 1.6.0. This page describes Firehose 1.6.3. For a React Native app, see [Add Firehose chat to a React Native app](/guides/embedded-chat-native/).
 
 ## Before you begin
 
@@ -52,18 +52,32 @@ Save the file and reload your app.
 
 Select **Close chat** (or select the floating button again) to hide the panel. Your session keeps running in Firehose.
 
-To dock the conversation along the right edge instead of floating, add `data-layout="sidebar"` to the script tag. Add `data-initially-open="true"` to open it when the page loads. In sidebar layout, select the **×** button in the upper-right corner to close the panel.
+To dock the conversation along the right edge instead of floating, add `data-layout="sidebar"` to the script tag. Add `data-initially-open="true"` to open it when the page loads. In sidebar layout, select the **×** button in the upper-right corner to close the panel. In Firehose 1.6.3 and later, you can also drag the sidebar's left edge to change its width. Double-click the edge to reset it.
+
+## Try the new chat page
+
+Firehose 1.6.3 includes a second, newer chat page. To use it, add `data-chat="next"` to the same `<script>` tag and reload. It uses the same session ID and keeps your unsent annotations.
+
+It adds these:
+
+- The header shows the conversation's topic, with the agent's model and effort.
+- You can highlight text in a message, press **X** or select **Annotate**, and write a note about it.
+- A message can carry up to ten pictures. You can paste them or pick files, and **Draw** on one before you send it.
+
+The new page doesn't take screenshots that come with a page annotation.
 
 ## Ask for a change on the page
 
 To point directly at an element or text passage on your page, add `data-page-annotations="true"` to the same `<script>` tag and reload.
 
 1. Hold **Alt** (Windows or Linux) or **Option** (Mac) and move the pointer over the element you want to change. Check the outline around it. While holding the key, press **↑** or **↓** to move the outline to a parent or child element, or select text first to capture a specific passage.
-2. Click while holding **Alt** or **Option**. In the **Feedback** box (`What change do you want?`), enter a note such as: `Change Add to Add book so readers know what this button does.`
-3. Select **Request change** (or **Cancel** to discard). The note is added to your chat draft and the chat panel opens. You can annotate more elements or remove a queued note before sending.
+2. Click while holding **Alt** or **Option**. In the **Note** field, enter something such as: `Change Add to Add book so readers know what this button does.`
+3. Select **Add to draft**, or press **Ctrl+Enter** (**Cmd+Enter** on Mac). Select **Discard** to drop the note. The note is added to your chat draft and the chat panel opens. You can annotate more elements or remove a note from the draft before sending.
 4. Review your draft, then select **Send**. Check the updated page and [review the edits in Diff](/tools/diff/).
 
-Each annotation includes the page path and details about the selected element or text. Avoid annotating private information.
+In Firehose 1.6.3 and later, you can also press **A** outside a text field to keep selecting without holding a key. Press **A** again or **Escape** to stop. On a touch screen, select **Annotations** in the lower-left corner, then **Select on page**, and tap the element.
+
+Each annotation includes the selected text, or the visible text of the element. The editor shows it under **Sent to the agent with your note**. Avoid annotating private information.
 
 ## If you get stuck
 
@@ -76,7 +90,20 @@ Each annotation includes the page path and details about the selected element or
 | **Not sent** | Fix the cause and select **Retry**, or select **Dismiss** to unblock later messages (an earlier failed send holds newer messages behind it). If you’re unsure whether a message arrived, check the Firehose tab before retrying. |
 | **Waiting to send…**, **Sending…**, or **Queuing…** | Wait. Messages go out one at a time, in the order you sent them. **Queued** means the message will reach the agent after its current reply. |
 | **Blocked by an earlier send.** | An earlier message failed or couldn’t be confirmed. Resolve that message first, or select **Dismiss** on this one to drop it. |
-| **Delivery is unconfirmed. A matching message appears above.** | The message may already have arrived. Check the conversation and the Firehose tab. This row offers only **Dismiss**, not **Retry**, so you don’t send it twice. |
+| **Checking delivery…** | Wait. The message may have arrived, so the chat looks for it and doesn't send it again. Later messages wait up to 30 seconds. |
+| **Message delivery could not be confirmed.** | Check the session in Firehose before you send the message again. This row offers only **Dismiss**, not **Retry**, so you don’t send it twice. |
 | **Dismiss to resume sending waiting messages.** | Select **Dismiss** on that message to let the messages behind it send. |
+
+## Let another website use the chat
+
+The script above needs no extra setting. A website that connects to your Firehose directly, such as one built with the [chat package](/guides/embedded-chat-native/), has to be allowed first. In Firehose 1.6.3 and later:
+
+1. Open **Settings → Connection** and find **Allow these domains to embed chat**.
+2. Enter a domain such as `notes.example.com`, or paste a page's address.
+3. Select **Add domain**. It works right away. To take access away, select **Remove** beside the domain.
+
+An address needs HTTPS unless it is on this computer (`localhost`), and `*` doesn't work. You can add up to 50. Only you can see or change the list, on the Firehose computer or from your own device over Tailscale.
+
+**Add only websites you trust.** When you open one of them on your own devices, it can read every conversation and send messages to your agents, which can run commands.
 
 To remove embedded chat, delete the `<script>` tag and reload the page. To stop the agent too, [close the session in Firehose](/guides/finish-a-task/).

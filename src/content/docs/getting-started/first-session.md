@@ -1,8 +1,8 @@
 ---
 title: "Start your first session"
 description: "Choose an existing project or a tiny practice project, start an agent, and check its answer."
-verified: "2026-12-18"
-evidence: ["launch", "settings", "chat", "diff", "example", "permissions", "project-creation", "layout", "gh-github-access", "gh-repo-clone", "guided-project", "v160-release-notes", "v160b-first-session"]
+verified: "2026-12-29"
+evidence: ["launch", "settings", "chat", "diff", "example", "permissions", "project-creation", "layout", "gh-github-access", "gh-repo-clone", "guided-project", "v160-release-notes", "v160b-first-session", "v163-sidebar", "v163-settings", "v163-new-session"]
 ---
 
 Start an agent and ask it to explain a small piece of code. You’ll finish with an answer you can check against the file.
@@ -21,32 +21,32 @@ Start an agent and ask it to explain a small piece of code. You’ll finish with
 
 In Firehose:
 
-1. Select **New session**, the **+** button at the top right of the **Sessions** sidebar. The **New agent session** dialog opens at **Pick a project**.
+1. Select **New session** at the top of the **Sessions** sidebar. The **New agent session** dialog opens at **Pick a project**.
 2. Below the project list, select **New git project**.
 3. Enter `hello-firehose` in the name field, which shows `new-project-name` when empty. If you see **Location**, choose the parent directory first; with one project directory, Firehose shows where it will create the project instead.
 4. Select **Create**.
 
 <figure class="product-capture">
-  <img src="/images/ui/new-session-project.png" width="704" height="584" loading="lazy" alt="The New agent session dialog at Pick a project with no projects listed yet (No matching projects). The name field below the list contains hello-firehose, beside the Create button, with the hint git init in /home/you/projects/hello-firehose.">
+  <img src="/images/ui/new-session-project.png" width="704" height="584" loading="lazy" alt="The New agent session dialog at Pick a project. Below a Create new project from a description button and a Search projects box, it says: No git repos found in your project directories. Change them in Settings → General → Project directories. The name field contains hello-firehose, beside the Create button, with the hint git init in /home/you/projects/hello-firehose.">
   <figcaption>Creating the practice project. The folder in the hint is an example; Firehose uses your project directory.</figcaption>
 </figure>
 
 **Expected result:** Firehose creates a Git repository with a README and attempts an initial commit. You add the example file in step 3, once a session is open.
 
-If Firehose says **No project directories configured — add one in Settings first.**, open **Settings** (the gear icon at the bottom of the icon rail on the far left). Under **Project directories**, add your projects directory to the comma-separated list and select **Save**. These are paths on the server. Preserve existing entries.
+If Firehose says **No project directories configured — add one in Settings first.**, open **Settings** (the gear icon at the bottom of the icon rail on the far left). Under **Project directories**, enter your projects directory in the field that shows **Add a folder, such as ~/projects**, then select the **+** button (**Add folder**). It saves right away. These are paths on the server.
 
 If the name already exists, choose that project or use another name. If creation reports no initial commit, configure your usual Git name and email on the server, then commit the README before using branch or worktree workflows.
 
 ## 2. Choose where the agent works
 
-1. Select **New session** (the **+** at the top of the **Sessions** sidebar) and choose your repository at **Pick a project**.
+1. Select **New session** at the top of the **Sessions** sidebar and choose your repository at **Pick a project**.
 2. Select **Next: Choose a workspace**.
 3. Choose **Current checkout** to use that directory. For a separate task directory, see [workspace choices](/guides/workspaces/).
 4. At **Choose an agent**, choose a provider and an available model. In Firehose 1.6.0 and later, you may see **High load may delay builds or tests.** under the heading when the server is busy. You can still start the session; the agent's commands may just take longer.
 5. Check the permission controls described below, then select **Start session**.
 
 <figure class="product-capture">
-  <img src="/images/ui/new-session-agent.png" width="704" height="584" loading="lazy" alt="The Choose an agent step of the New agent session dialog for hello-firehose. It shows the workspace path, provider choices Claude Code (selected), Codex, Antigravity, Grok Build, Pi Agent, and OpenCode, a Model row with Default (recommended) selected, a checked --dangerously-skip-permissions box, and the Start session button.">
+  <img src="/images/ui/new-session-agent.png" width="704" height="584" loading="lazy" alt="The Choose an agent step of the New agent session dialog for hello-firehose. It shows the main branch under the project name, provider choices Claude Code (selected), Codex, Antigravity, Grok Build, Pi Agent, OpenCode, and Kiro CLI, a Model row with Default (recommended) selected, a Reasoning effort row set to Default, a checked --dangerously-skip-permissions box, and the Start session button.">
   <figcaption><strong>Choose an agent</strong>. Model choices depend on your provider and account. Sample project.</figcaption>
 </figure>
 
@@ -66,7 +66,7 @@ If a repository is missing, it may already be cloned (it then appears among your
 
 ### Check what the agent can do
 
-The wizard starts with autonomy enabled. For Claude, the checkbox is **--dangerously-skip-permissions**. For Codex, **Full Auto** enables actions without approval requests and removes the workspace sandbox restrictions.
+The wizard starts with autonomy enabled. For Claude, the checkbox is `--dangerously-skip-permissions`. For Codex, **Full Auto** enables actions without approval requests and removes the workspace sandbox restrictions.
 
 Turning Codex’s **Full Auto** off uses workspace restrictions and the provider’s on-request approval policy. It does not mean every command asks for approval. Claude and other providers have different controls; read [agent permissions](/reference/agent-permissions/) for the exact distinctions.
 
@@ -81,14 +81,14 @@ Skip this step if you are using your own repository.
 1. Select the **Terminal** tab at the top of the session. The first time, read **Live shell access** and select **I understand**. The shell opens in the project folder.
 
    <figure class="product-capture">
-     <img src="/images/ui/terminal-first-use.png" width="1120" height="520" loading="lazy" alt="The Terminal tab selected in a session, showing the Live shell access notice: Opening a terminal gives anyone who can reach this page full shell access as the user running the server. Only proceed if you trust this machine and its network. Below it is the I understand button.">
+     <img src="/images/ui/terminal-first-use.png" width="1120" height="560" loading="lazy" alt="The Terminal tab selected in a session, showing the Live shell access notice: Opening a terminal gives anyone who can reach this page full shell access as the user running the server. Only proceed if you trust this machine and its network. Below it is the I understand button.">
      <figcaption>The <strong>Terminal</strong> tab the first time you open it. Sample session.</figcaption>
    </figure>
 
 2. Run these commands to download `greeting.mjs`, commit it, and check it:
 
    ```sh
-   curl -fsSL https://firehose-docs.web.app/examples/hello-firehose/greeting.mjs -o greeting.mjs
+   curl -fsSL https://docs.okthink.ai/examples/hello-firehose/greeting.mjs -o greeting.mjs
    git add greeting.mjs
    git commit -m "Add greeting example"
    node --input-type=module -e "import { greet } from './greeting.mjs'; console.log(greet(' Ada '));"

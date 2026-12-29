@@ -1,8 +1,8 @@
 ---
 title: "Automate work with Workflows"
 description: "Chain agent steps such as review, fix, check, and commit into one run that Firehose drives for you, and follow or control each run."
-verified: "2026-12-18"
-evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run", "merged-workflow", "v160-workflows", "v160b-workflows"]
+verified: "2026-12-29"
+evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run", "merged-workflow", "v160-workflows", "v160b-workflows", "v162-workflow-permissions", "v163-workflows"]
 ---
 
 Use a workflow when you repeat the same sequence of agent work on every change. Examples: "review the branch, fix the findings, run the tests, commit", or "investigate this issue, implement a fix, open a pull request". A workflow is an ordered list of steps. When you run it, Firehose sends each step to an agent, waits for that step to finish, and moves on. You follow the run and step in only when it needs you.
@@ -50,7 +50,9 @@ You have two choices. In **Definitions**, select **Create a new workflow**, then
 For steps that do agent work, **Agent** chooses who does it:
 
 - **The run's session, as it is**: the step uses whichever session the run already has.
-- **Claude Code** or **Codex**, with a model, an effort level, and **No permission prompts**: Firehose starts that agent in the same checkout before the step, unless the session already matches.
+- **Claude Code** or **Codex**, with a model, an effort level, and **No permission prompts**: Firehose starts that agent in the same checkout before the step, unless the session already matches. **No permission prompts** is checked from the start, so the agent runs commands without asking. Uncheck it if the agent should ask first.
+
+In Firehose 1.6.3 and later, a step that names Claude Code or Codex can also have backup agents. Choose one under **Backup agent 1**, and another slot appears. A run moves to the next agent if the current one isn't installed, isn't signed in, or fails to start, or if Firehose can prove the prompt never reached it. An agent that got the prompt keeps the step, even if it fails later. The run shows which backup took over the step, and why.
 
 ### Let Firehose pick the newest Sol model
 
@@ -77,7 +79,7 @@ If someone else (or the generation agent) saves the same workflow while you're e
 | **Smart Review** | Starts a [Smart Review](/tools/smart-review/) with a saved focus preset and waits for findings. |
 | **Review more** | Runs another review pass on the branch's latest review, with fresh context. |
 | **Simplification prompt** | Runs `/create-simplification-prompt`, then has the agent carry it out. |
-| **Validate** | Runs the checks you select under **Checks, run one at a time**. These are fixed `pnpm` commands, such as `pnpm exec tsgo --noEmit`, `pnpm exec vitest run`, and `pnpm run lint`, so they suit projects that use pnpm and Vitest. Each Validate step also runs a native-module smoke test and `git diff --check` first. For other projects, ask an agent to run your own checks in an **Agent prompt** step. Validate needs a clean worktree and a `main` or `master` base. |
+| **Validate** | Runs the checks you select under **Checks, run one at a time**. These are fixed `pnpm` commands, such as `pnpm exec tsgo --noEmit`, `pnpm exec vitest run`, and `pnpm run lint`, so they suit projects that use pnpm and Vitest. Each Validate step also runs a native-module smoke test and `git diff --check` first. If you select a test check, Firehose adds the type check, lint, and the tests for the files you changed. If a check fails, the agent gets up to two tries to repair it. For other projects, ask an agent to run your own checks in an **Agent prompt** step. Validate needs a clean worktree and a `main` or `master` base. |
 | **Wait for idle** | Waits until the agent is no longer working. |
 | **Confirm** | Pauses the run and shows your **Message** until you choose **Continue**. |
 | **Rebase** | Runs the agent's rebase action onto the base branch. |
@@ -110,7 +112,7 @@ You can start a run from several places:
 
 - In **Definitions**, open a workflow's menu and select **Run…**.
 - In the editor, select **Run…**.
-- In a session's menu, or from **tools** on the prompt bar, select **Run workflow…**.
+- In a session's menu, or from **tools** above the message box, select **Run workflow…**.
 - On a GitHub issue in the **GitHub Issues** panel, select **Run workflow…**. See [Work from GitHub issues](/guides/github-issues/).
 
 The **Run workflow** dialog asks:
@@ -162,7 +164,7 @@ In **Runs**, you can select a stage of a run that is **Paused** or **Needs you**
 
 ### Cancel a run
 
-Select **Cancel run**, then confirm with **Cancel run** (or keep it with **Keep running**). The step in progress returns to **Not started**. Cancelling doesn't undo commits or pushes that earlier steps already made.
+Select **Cancel run**, then confirm with **Cancel run** (or keep it with **Keep running**). The step in progress returns to **Not started**. Pausing or cancelling also stops the checks a **Validate** step is running, and **Resume** starts them again. Cancelling doesn't undo commits or pushes that earlier steps already made.
 
 ## Start runs automatically
 
@@ -183,7 +185,8 @@ Triggers are set up through the Firehose API; there is no screen for them in the
 | No **Workflows** icon | Turn on **Show Workflows** under **Settings** > **Beta features**. |
 | **Choose a project** in Definitions | Choose a single project under **Project**; **All projects** has no definitions. |
 | A run won't start because the session is busy | Another open run already uses that session or worktree. Finish or cancel it, or run in a new worktree. |
-| A step names an agent this computer can't start | A teammate's workflow may name a provider or model you don't have. Edit the step's **Agent**, or install that provider. |
+| A step names an agent this computer can't start | A teammate's workflow may name a provider or model you don't have. Edit the step's **Agent**, add a **Backup agent**, or install that provider. |
+| "Another Firehose server on this computer is driving this repository's workflows (…)" | A second Firehose on the same computer has this project's runs, so you can't start or resume one here. The message names that server and says what to do. **Pause** and **Cancel run** still work here. |
 | **Needs you** after a failure | Read the run's message, fix the cause in the session, then select **Retry**, or **Skip step**. |
 | A file in `.firehose/workflows/` is listed with an error | The file is invalid. Fix or remove it; Firehose names the reason. |
 | "Installed Codex offers no stable Sol with the requested effort settings (…)" | No installed Sol model supports every effort level your **Latest Sol** steps use. Update Codex, or change those steps' effort. |

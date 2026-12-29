@@ -1,8 +1,8 @@
 ---
 title: "Prepare a project for an agent"
 description: "Check instructions, dependencies, configuration, and existing failures before asking for changes."
-verified: "2026-12-18"
-evidence: ["launch", "project-setup", "terminal", "example", "layout", "guided-project", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["launch", "project-setup", "terminal", "example", "layout", "guided-project", "v160-release-notes", "v163-session-screen"]
 ---
 
 Give the agent a workspace where you can reproduce the problem and check its work. Finish this preparation before asking it to implement a change.
@@ -15,7 +15,7 @@ Choose a repository already on the server and confirm you can use its developmen
 
 ## 1. Establish the starting point
 
-Select **New session** (the **+** at the top of the **Sessions** sidebar), pick the project, and choose a [workspace](/guides/workspaces/). In the session's **Terminal** tab or another [server terminal](/tools/terminal/), run:
+Select **New session** at the top of the sidebar, pick the project, and choose a [workspace](/guides/workspaces/). In the session's **Terminal** tab or another [server terminal](/tools/terminal/), run:
 
 ```sh
 pwd

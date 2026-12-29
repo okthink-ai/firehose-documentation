@@ -1,21 +1,21 @@
 ---
 title: "Choose agent permissions"
 description: "Understand the permission controls for Claude, Codex, Antigravity, Grok, Kiro, OpenCode, and Pi before starting a session."
-verified: "2026-12-09"
-evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default"]
+verified: "2026-12-29"
+evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default", "v162-codex-permissions", "v163-reference-permission-card", "v163-reference-new-session", "v163-reference-pi-permissions"]
 ---
 
 Decide what a new agent session may do before you start it. Permissions affect file changes and commands; they are separate from which model you choose. See [data and access](/reference/data-and-access/) for where task material is used and what cleanup actions affect.
 
 ## Before you begin
 
-Select **New session** (the **+** at the top of the **Sessions** sidebar), pick a project and workspace, and at **Choose an agent**, select your provider and model. For every provider that offers an unrestricted mode, the setting starts turned on when Firehose loads. After that, the wizard usually keeps your last choice until you reload the page, and starting a session from an existing worktree turns it back on. Check its current value each time you launch.
+Select **New session** at the top of the sidebar, pick a project and workspace, and at **Choose an agent**, select your provider and model. For every provider that offers an unrestricted mode, the setting starts turned on when Firehose loads. After that, the wizard usually keeps your last choice until you reload the page, and starting a session from an existing worktree turns it back on. Check its current value each time you launch.
 
 Your provider must already be usable on the server. Seeing its name in Firehose does not install it, authenticate your account, or grant model access.
 
 ## Claude
 
-**--dangerously-skip-permissions** passes Claude’s permission-bypass option when enabled. Turning it off launches without that option and leaves approval behavior to Claude’s normal configuration.
+`--dangerously-skip-permissions` passes Claude’s permission-bypass option when enabled. Turning it off launches without that option and leaves approval behavior to Claude’s normal configuration.
 
 Do not assume turning it off makes every operation require approval. The provider’s configuration also matters.
 
@@ -23,8 +23,8 @@ Do not assume turning it off makes every operation require approval. The provide
 
 <figure class="product-capture">
   <picture>
-    <source media="(max-width: 40rem)" srcset="/images/codex-launch-mobile.png" width="324" height="359">
-    <img src="/images/codex-launch-desktop.png" width="646" height="238" loading="lazy" alt="Codex selected in the launch panel. Model and reasoning effort choices appear above the checked Full Auto checkbox.">
+    <source media="(max-width: 40rem)" srcset="/images/codex-launch-mobile.png" width="332" height="474">
+    <img src="/images/codex-launch-desktop.png" width="646" height="338" loading="lazy" alt="Codex selected in the launch panel. Model and reasoning effort choices appear above the checked Full Auto checkbox.">
   </picture>
   <figcaption>Check Full Auto at the bottom of the provider controls before starting. This capture shows it enabled. Model choices vary by installation.</figcaption>
 </figure>
@@ -35,6 +35,15 @@ Do not assume turning it off makes every operation require approval. The provide
 | Disabled | The provider limits file writes to its allowed workspace area. Its **on-request** policy lets it ask for permission when needed; this is not a prompt before every command. Firehose also requests network access to be disabled for the turn. |
 
 The **workspace sandbox** is the provider’s set of restrictions on where commands can write and what they can access. Network restrictions can matter for tasks such as downloading dependencies; read the actual provider message rather than assuming every failure is a permission problem.
+
+### Change it during a session
+
+You can change a Codex session without starting a new one:
+
+1. Open **More actions** (the **⋮** at the right end of the workspace tabs), or the session row's **⋮** in the **Sessions** sidebar.
+2. Select **Enable Full Auto** or **Require Approvals**. The menu shows the one that isn't active.
+
+**Expected result:** a notice such as **Approval mode enabled for future turns.** The change starts with the next turn, so it doesn't stop what Codex is doing now. If Codex is waiting for an approval, answer that first.
 
 These controls change the provider’s permissions, not the operating system permissions of the account running it. A prompt asking for a read-only explanation does not itself switch the sandbox or approval policy.
 
@@ -77,7 +86,7 @@ If you stop an OpenCode turn while an approval card is waiting, Firehose decline
 
 ## Pi
 
-Pi (listed as **Pi Agent**) shows **Full Auto**. In Firehose 1.5.0, Pi starts the same way whether **Full Auto** is on or off, so don’t rely on this checkbox to limit what Pi can do. Pi’s own configuration on the server decides which actions it asks about. Ask the person who set up Pi how it’s configured before using it for a task that depends on approval boundaries.
+**Pi acts without asking**, unless you set up Pi itself to ask, for example with a Pi extension. Firehose doesn’t change that. In Firehose 1.6.3 and later, the launch controls say so. Earlier versions show a **Full Auto** checkbox for **Pi Agent**, which has no effect, whether it’s checked or not. Before you use Pi for a task that depends on approvals, ask the person who set up Pi how it’s configured.
 
 ## Respond to an approval request
 
@@ -103,7 +112,13 @@ This example explains the implemented card and request contract; it is not a rec
 
 ### Claude example
 
-A **Permission requested** card shows Claude’s actual parsed options. Selecting an available option submits it immediately; a **Persists this session** badge identifies wording about a lasting choice. If an explanation field is available, type your response there and select **Submit**.
+In Firehose 1.6.3 and later, a **Permission requested** card shows the whole command, file change, or web address that Claude wants to use, followed by the reason when Claude Code gives one. A long command or change opens at its end, and a line such as `↑ 12 more lines` tells you how much is above. Scroll up and read it before you answer.
+
+Some requests are blocked by Claude Code itself when nobody answers in time. The card then counts down, for example `Blocks in 1:30`.
+
+Each option is marked **One-time** or **Persists this session**. Selecting an available option submits it immediately. If an explanation field is available, you can type your response there and select **Submit**.
+
+If the card says part of the request is missing, or `Firehose can’t tell what this is for`, select **Open Claude Code** and read it there before you answer.
 
 If the card says the permission can only be answered in the terminal, select **Open Claude Code** and answer the current prompt there. Do not look for an invented universal Allow button. Check the response afterward before repeating your decision.
 

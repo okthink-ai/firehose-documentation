@@ -1,8 +1,8 @@
 ---
 title: "Choose a provider and check usage"
 description: "Get a provider ready on the server, understand each provider’s launch controls, and distinguish usage indicators from billing."
-verified: "2026-12-18"
-evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout", "rv-providers-pi-error", "model-audio", "v160-providers"]
+verified: "2026-12-29"
+evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout", "rv-providers-pi-error", "model-audio", "v160-providers", "v163-reference-providers", "v163-reference-claude-update", "v163-reference-antigravity-usage", "v163-reference-pi-permissions"]
 ---
 
 Choose an agent provider that can do your task, get it ready on the server, and find where to check availability and usage.
@@ -17,7 +17,7 @@ Choose an available model, check [permissions](/reference/agent-permissions/), a
 
 ## Get each provider ready
 
-Firehose 1.5.0 and 1.6.0 can start sessions with these providers. The names match the provider buttons at **Choose an agent**. Run these commands in a terminal on the computer running Firehose.
+Firehose 1.6.3 can start sessions with these providers. The names match the provider buttons at **Choose an agent**. Run these commands in a terminal on the computer running Firehose.
 
 | Provider | What the server needs |
 | --- | --- |
@@ -30,6 +30,10 @@ Firehose 1.5.0 and 1.6.0 can start sessions with these providers. The names matc
 | **Pi Agent** | The `pi` command. By default, Pi runs a local model through Ollama, so Ollama and the selected model (**Gemma 4 E2B** or **Gemma 4B**) must also be installed. |
 
 When a provider is missing or not signed in, starting a session shows an error. For most providers, the error names the command to run. For Pi Agent, the error may only say **Pi runtime did not provide a pid**; check that `pi` runs in a terminal on the Firehose computer and that Ollama is running with the selected model. If Firehose still can’t find a command you just installed, restart Firehose so it picks up the new command.
+
+### When Claude Code needs an update
+
+In Firehose 1.6.3 and later, a notice tells you when Claude Code on that computer is older than Firehose supports. Firehose supports versions from the last three months. Do what the notice says: run the command it shows in a terminal on that computer, or restart the open sessions that still run an old version. Nothing is locked, and you can dismiss the notice.
 
 ### Use an API key for Grok
 
@@ -54,13 +58,13 @@ The saved key applies to the next Grok session. If the key’s status reads **Se
 
 | Provider | Model choices | Other launch controls |
 | --- | --- | --- |
-| **Claude Code** | Models from your installation | **Reasoning effort** when the model offers it; **--dangerously-skip-permissions** |
+| **Claude Code** | Models from your installation | **Reasoning effort** when the model offers it; `--dangerously-skip-permissions` |
 | **Codex** | Models from your installation | **Reasoning effort**; **Full Auto** |
 | **Antigravity** | Models from your installation, grouped | **Full Auto** |
 | **Grok Build** | Models your Grok installation and account report | **Full Auto** |
 | **Kiro CLI** | **Auto** by default, which lets Kiro choose, followed by specific models | **Trust all tools** and **Reasoning effort**, shown above the model list |
 | **OpenCode** | **OpenCode default**, plus models OpenCode lists for this project | None; OpenCode asks before tool actions |
-| **Pi Agent** | **Gemma 4 E2B** or **Gemma 4B** | **Full Auto** |
+| **Pi Agent** | **Gemma 4 E2B** or **Gemma 4B** | None; Pi acts without asking, unless you set up Pi itself to ask |
 
 During a session with Claude Code (tmux sessions), Codex, Antigravity, or Grok Build (when Grok reports models), you can change the model and reasoning effort from the model button below the message box (it shows the current model and effort, or **Model and effort**). Kiro’s model and effort apply only when the session starts.
 
@@ -94,6 +98,8 @@ When a provider reports limit data, the status bar along the bottom of the Fireh
 | **Claude Code**, **Codex**, **Antigravity** | A status bar entry; select it to open a detail menu |
 | **Grok Build** | A status bar entry when Grok reports limits, without a detail menu |
 | **Kiro CLI**, **OpenCode**, **Pi Agent** | No usage indicator in Firehose |
+
+Antigravity’s limits belong to the account, so all its sessions share one reading. In Firehose 1.6.3 and later, Firehose reads them again only after an Antigravity turn or when you open or reload Firehose, and only when at least 15 minutes have passed since the last try. Use outside Firehose doesn’t show until the next reading. A time window whose reset time has passed shows 0% used. If a reading fails, the menu marks the last one `stale (last known good)`.
 
 Not every provider or account supplies the same data. Missing or unknown usage is not zero usage. For providers without an indicator, check usage with the provider directly.
 

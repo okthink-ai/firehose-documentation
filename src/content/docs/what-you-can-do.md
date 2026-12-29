@@ -1,8 +1,8 @@
 ---
 title: "What you can do"
 description: "Choose a practical Firehose workflow for understanding code, making changes, or reviewing work."
-verified: "2026-12-18"
-evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab", "rv-wycd-wf-beta", "guided-project", "embed-web", "throughput-beta", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["launch", "chat", "diff", "questions", "review", "connection", "tailnet-access", "layout", "wf-panel", "wf-generate", "gh-fix-my-problem", "pv-preview-tab", "rv-wycd-wf-beta", "guided-project", "embed-web", "throughput-beta", "v160-release-notes", "v163-sidebar", "v163-beta-switches"]
 ---
 
 Choose a workflow that matches the result you want, then use the linked guide to complete it.

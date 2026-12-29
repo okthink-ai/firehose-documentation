@@ -1,8 +1,8 @@
 ---
 title: "Work from GitHub issues"
 description: "Browse, refine, close, and fix a project's GitHub issues, or turn a problem report into an issue and a fix."
-verified: "2026-12-18"
-evidence: ["gh-github-access", "gh-issues-panel", "gh-issue-refinement", "gh-issue-sessions", "gh-fix-my-problem", "gh-investigate", "rv-ghissues-filing", "merged-workflow", "v160-release-notes", "v160b-github-issues"]
+verified: "2026-12-29"
+evidence: ["gh-github-access", "gh-issues-panel", "gh-issue-refinement", "gh-issue-sessions", "gh-fix-my-problem", "gh-investigate", "rv-ghissues-filing", "merged-workflow", "v160-release-notes", "v160b-github-issues", "v163-github-issues"]
 ---
 
 Read a project's GitHub issues inside Firehose, ask an agent to sharpen one, and start work on it. You can also describe a problem in plain words and let Firehose investigate it, file an issue, and hand the fix to an agent.
@@ -87,7 +87,7 @@ Nothing merges automatically.
 
 ### Start a report
 
-1. In the **Sessions** sidebar, select **Fix my problem**, the button beside **New session** (**+**).
+1. In the **Sessions** sidebar, select **Fix my problem**, below **New session**.
 2. In **What is going wrong?**, describe what you expected and what happened. For example:
 
    ```text
@@ -127,7 +127,7 @@ You need Codex available on the server, and a session in a Git repository.
 1. Open **Investigate…** from any of these places:
    - the session's **⋮** menu in the sidebar
    - **Project menu** (**⋮**) on a project header in the sidebar
-   - **tools** on the prompt bar above the message box
+   - **tools** above the message box
 2. In **Investigate** followed by your project's name, describe what happened and what should change.
 3. Read the **Runs without asking for approval** notice, then select **Start investigation**.
 

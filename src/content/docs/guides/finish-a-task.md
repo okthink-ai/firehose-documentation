@@ -1,15 +1,15 @@
 ---
 title: "Finish and close a task"
 description: "Verify the result, hand off changes, and choose whether to retain or delete a session’s worktree."
-verified: "2026-12-09"
-evidence: ["closing", "chat", "diff", "review-actions", "example", "file-access", "layout", "fix-commit-hook", "rv-finish-commit-scope"]
+verified: "2026-12-29"
+evidence: ["closing", "chat", "diff", "review-actions", "example", "file-access", "layout", "fix-commit-hook", "rv-finish-commit-scope", "v163-session-screen", "v163-close-session"]
 ---
 
 Check the result, hand off the changes, and close the session with a deliberate choice about its files.
 
 ## Before you begin
 
-Select the intended session in the **Sessions** sidebar and check its project and branch on the prompt bar above the message box. An **Idle** session, shown on its sidebar row, may have finished its turn or need input. Read its last response before deciding the task is complete.
+Select the intended session in the **Sessions** sidebar and check its project and branch below the message box. An idle session’s sidebar row shows its project and branch with no activity status. It may have finished its turn or need input. Read its last response before deciding the task is complete.
 
 **Example starting state:** the greeting fallback and four test cases have been implemented in the task workspace. Changes may still be uncommitted. If the task is unfinished or checks fail, continue the same session rather than treating this checklist as an automatic close instruction.
 
@@ -38,7 +38,7 @@ Closing a Firehose session does not itself commit, push, merge, or approve its c
 
 ### Commit with the commit button
 
-When your project's process allows a local commit, you can use the **commit** button on the prompt bar. It appears when the branch has uncommitted changes.
+When your project's process allows a local commit, you can use the **commit** button above the message box. It appears when the branch has uncommitted changes. You can also select the Git change counts beside the branch, below the message box.
 
 1. Select **commit**. A list shows the **Staged**, **Unstaged**, and **Untracked** files.
 2. Check that every listed file belongs in the commit, then select **Commit**.
@@ -75,14 +75,12 @@ If a test failed or could not run, replace “4 tests passed” with that failur
 
 ## 3. Choose what to keep
 
-When you are ready to end the session: In the **Sessions** sidebar, select the session row's **⋮** (**Session options**), then **Close**. The **Close this session?** dialog shows the branch, pull-request information, and worktree path.
+When you are ready to end the session: In the **Sessions** sidebar, point at the session’s row, select **⋮** (**Session options**), then **Close**. On a phone or touch screen, the **⋮** is always showing. The **Close this session?** dialog shows the branch, pull-request information, and worktree path. If it says that Firehose could not check whether your commits were pushed, check that yourself before you close the session.
 
 <figure class="product-capture">
-  <img src="/images/ui/session-options.png" width="720" height="520" loading="lazy" alt="The Sessions sidebar with the session options menu open beside the main session row. The menu lists Pin to top, Hide, Start agent session, Name conversation, and Close.">
+  <img src="/images/ui/session-options.png" width="720" height="520" loading="lazy" alt="The Sessions sidebar with the session options menu open beside the main session row. The menu lists Pin to top, Hide, Start agent session, Name conversation, Investigate…, Auto Prompt, and Close.">
   <figcaption>A session row's <strong>⋮</strong> menu, with <strong>Close</strong> at the bottom. Sample project and messages.</figcaption>
 </figure>
-
- An unknown check is not confirmation that your work has been pushed.
 
 For a worktree, the dialog may offer **Also delete the worktree**. It starts unchecked:
 
@@ -98,7 +96,7 @@ Keep the worktree if you still need its files. Removing a worktree removes that 
 
 Before closing, record the full workspace path and branch. The path appears under **Also delete the worktree** in the close dialog; you can also open **More actions** (the **⋮** at the right end of the workspace tabs), select **Session details**, and read **Directory**. If you leave deletion unchecked, the close handler retains the worktree. On the server, open that recorded directory and use `pwd`, `git status --short`, and `git branch --show-current` to confirm the files and branch are the ones you kept.
 
-To continue in Firehose, select **New session** (the **+** at the top of the **Sessions** sidebar), choose the same project, select **Next: Choose a workspace**, then **Existing branch**. Search the recorded branch; the result should read **Open existing checkout · &lt;path&gt;** with your recorded path. This starts a session for the retained work; it does not promise restoration of the old conversation. If no result appears, give the saved path and branch to your operator. Do not create a replacement directory and assume it contains the old files.
+To continue in Firehose, select **New session** at the top of the sidebar, choose the same project, select **Next: Choose a workspace**, then **Existing branch**. Search the recorded branch; the result should read **Open existing checkout · &lt;path&gt;** with your recorded path. This starts a session for the retained work; it does not promise restoration of the old conversation. If no result appears, give the saved path and branch to your operator. Do not create a replacement directory and assume it contains the old files.
 
 ## Check the outcome
 
@@ -106,4 +104,4 @@ Follow the close or cleanup notice. Cleanup can continue after the session close
 
 Deletion may be unavailable because Firehose is running from that worktree, another agent is still working there, or the main repository could not be located. Read the stated reason. Ask the server operator for help when the server’s own checkout needs to move.
 
-Stopping an active turn is separate: press Escape in the message box or select the red **Stop (interrupt)** button above it, or **Interrupt** in the session header's **⋮** menu on a phone. It does not undo edits or replace the handoff and cleanup steps above. See [session activity](/tools/chat/#read-the-session-signals) when you only need to change direction.
+Stopping an active turn is separate: press Escape in the message box or select the **Stop (interrupt)** button above it, or **Interrupt** in the session header's **⋮** menu on a phone. It does not undo edits or replace the handoff and cleanup steps above. See [session activity](/tools/chat/#read-the-session-signals) when you only need to change direction.

@@ -1,8 +1,8 @@
 ---
 title: "Complete a browser task"
 description: "Reproduce a visible bug, request a focused fix, check it in a browser, and review a local commit."
-verified: "2026-12-08"
-evidence: ["launch", "chat", "diff", "commit-action", "browser-example", "layout", "pv-preview-tab"]
+verified: "2026-12-29"
+evidence: ["launch", "chat", "diff", "commit-action", "browser-example", "layout", "pv-preview-tab", "v163-session-screen"]
 ---
 
 Fix a small greeting form and finish with a local commit you have inspected. This example adds a visible browser check to the earlier function exercise.
@@ -20,7 +20,7 @@ git add index.html
 git commit -m "Add greeting form baseline"
 ```
 
-Start a Firehose session in this project's **Current checkout**: select **New session**, pick `hello-form`, select **Next: Choose a workspace**, then **Current checkout**. The standalone example can be completed with Diff; it has no remote review base by default.
+Start a Firehose session in this project's **Current checkout**: select **New session** at the top of the sidebar, pick `hello-form`, select **Next: Choose a workspace**, then **Current checkout**. The standalone example can be completed with Diff; it has no remote review base by default.
 
 ## 1. Reproduce the problem
 

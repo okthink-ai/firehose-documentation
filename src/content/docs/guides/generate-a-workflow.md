@@ -1,8 +1,8 @@
 ---
 title: "Generate a workflow for your project"
 description: "Have an agent inspect your repository and draft a workflow that uses your project's own tools and checks, then review, revise, and share it."
-verified: "2026-12-09"
-evidence: ["wf-generate", "wf-generate-rules", "wf-panel", "rv-genwf-revise", "rv-genwf-validate"]
+verified: "2026-12-29"
+evidence: ["wf-generate", "wf-generate-rules", "wf-panel", "rv-genwf-revise", "rv-genwf-validate", "v163-generate"]
 ---
 
 Ask an agent to read your project and write a workflow for it. The agent looks at your repository's instructions, scripts, CI configuration, and contribution conventions, then writes one workflow definition: an ordered list of steps such as Smart Review, fixing what the review found, running checks, and committing. When it finishes, you review the steps, change anything you disagree with, and run it.

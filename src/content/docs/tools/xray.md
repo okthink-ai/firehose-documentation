@@ -1,8 +1,8 @@
 ---
 title: "Map a branch's changes with X-Ray"
 description: "See which files an agent changed, how they depend on each other, and a suggested order for reviewing them."
-verified: "2026-12-09"
-evidence: ["ins-xray-tab", "ins-tab-visibility", "rv-xray-base-branch"]
+verified: "2026-12-29"
+evidence: ["ins-xray-tab", "ins-tab-visibility", "rv-xray-base-branch", "v163-tool-tabs"]
 ---
 
 Get an overview of everything an agent changed on its branch before you read individual files. The **X-Ray** tab draws the changed files as cards grouped by folder, connects files that import each other, flags files that may need attention, and suggests a reading order.

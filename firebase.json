@@ -7,6 +7,9 @@
       "ignore": ["firebase.json", "**/.*"],
       "cleanUrls": false,
       "trailingSlash": true,
+      "redirects": [
+        { "source": "/tools/team-chat{,/}", "destination": "/feedback/", "type": 302 }
+      ],
       "headers": [
         {
           "source": "/_astro/**",

@@ -1,8 +1,8 @@
 ---
 title: "Watch an iOS Simulator"
 description: "Turn on the Simulator tab, mirror an iOS Simulator from the Firehose Mac, interact with your app, and share a screenshot with the agent."
-verified: "2026-12-09"
-evidence: ["pv-simulator-setting", "pv-simulator-requirements", "pv-simulator-mirror", "rv-simulator-visibility"]
+verified: "2026-12-29"
+evidence: ["pv-simulator-setting", "pv-simulator-requirements", "pv-simulator-mirror", "rv-simulator-visibility", "v163-tool-tabs"]
 ---
 
 See and use an iOS app that an agent is building, from any browser. The **Simulator** tab mirrors an iOS Simulator running on the Mac that hosts Firehose. You can tap, scroll, and type in it, run the session’s app, and send a screenshot to the agent.

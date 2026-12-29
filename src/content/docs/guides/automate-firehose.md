@@ -1,8 +1,8 @@
 ---
 title: "Let agents and scripts operate Firehose"
 description: "Install the Firehose Agent skill so agents can start and steer sessions, and start workflow runs from scripts."
-verified: "2026-12-18"
-evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers", "rv-automate-skill", "rv-automate-api", "embed-web", "embed-native", "v160-automate", "v160b-automate"]
+verified: "2026-12-29"
+evidence: ["auto-agent-skill-settings", "auto-agent-skill-package", "auto-api-access", "auto-workflows-api", "wf-triggers", "rv-automate-skill", "rv-automate-api", "embed-web", "embed-native", "v160-automate", "v160b-automate", "v163-automate"]
 ---
 
 Ask an agent to start another session, send it a follow-up, or run a Smart Review for you. Or start a workflow run from a script. Both use the same local API, or HTTP interface, that the Firehose dashboard uses. You don't need to know how Firehose is built to use either one.
@@ -226,7 +226,7 @@ Other GitHub events you can use in `"event"`:
 | `issue-labeled` | An issue gets the named `"label"`. |
 | `pr-opened` | A pull request is opened as ready, or marked ready for review. The run is told about the pull request but doesn't check out its branch. |
 | `pr-checks-failed` | A pull request's checks fail. |
-| `comment-command` | Someone who can push to the repository comments `/firehose run <workflow name or ID>` as the first line. |
+| `comment-command` | The repository's owner, a member of the organization that owns it, or an invited collaborator comments `/firehose run <workflow name or ID>` as the first line. Members and collaborators count even when they can only read the repository. |
 
 For a schedule, use `"kind": "schedule"` with a `config` such as `{ "schedule": { "kind": "weekdays", "time": "09:00" }, "timezone": "Europe/Warsaw" }`. To run every 15 minutes, use `{ "schedule": { "kind": "interval", "everyMinutes": 15 }, "timezone": "Europe/Warsaw" }`; intervals must be at least 15 minutes. A `daily` schedule takes a `time` like `weekdays` does, for example `{ "kind": "daily", "time": "18:30" }`. To turn a trigger off, send the same request to `.../disable` instead of `.../enable`.
 
@@ -242,7 +242,8 @@ For a schedule, use `"kind": "schedule"` with a `config` such as `{ "schedule": 
 | `400` with `"code": "not_a_work_tree"` | `CWD` isn't inside a Git checkout. Use the project's folder on the Firehose computer. |
 | `404` with `"code": "not_found"` | The workflow ID doesn't exist in that project. List the workflows again and copy the `id`. |
 | `409` with `"code": "duplicate_run"` or `"claimed_elsewhere"` | That workflow is already running on that issue, here or on a teammate's computer. Check the existing run instead of starting another. |
-| `409` with `"code": "agent_unavailable"` | A step names an agent or model this computer can't start. Read `agentProblems` in the response, then fix the workflow or install the agent. |
+| `409` with `"code": "driven_by_other_server"` | Another Firehose server on the same computer is running workflows for this repository. The `error` message names its process, and usually its port and folder, and says what to do. |
+| `409` with `"code": "agent_unavailable"` | A step names an agent or model this computer can't start, and has no backup agent that can. Read `agentProblems` in the response, then fix the workflow or install the agent. |
 
 ## Continue
 

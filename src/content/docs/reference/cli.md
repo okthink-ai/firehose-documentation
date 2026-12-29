@@ -1,13 +1,13 @@
 ---
 title: "Firehose command-line reference"
 description: "Look up every firehose command, its options, and what it changes on the computer that runs Firehose."
-verified: "2026-12-18"
-evidence: ["ops-cli", "ops-cli-access", "ops-cli-lifecycle", "rv-cli-restart-update-uninstall", "v160b-cli-update"]
+verified: "2026-12-29"
+evidence: ["ops-cli", "ops-cli-access", "ops-cli-lifecycle", "rv-cli-restart-update-uninstall", "v160b-cli-update", "v162-update-handoff", "v163-reference-cli"]
 ---
 
 Use this page to look up a `firehose` command before you run it: what it does, which options it takes, and what it changes on your computer. For the few commands most people need, see [Manage Firehose from the terminal](/getting-started/install/#manage-firehose-from-the-terminal).
 
-This page describes Firehose 1.5.0 and later. Changes in Firehose 1.6.0 are marked.
+This page describes Firehose 1.6.3. Changes made in Firehose 1.6.0 and 1.6.2 are marked.
 
 ## Before you begin
 
@@ -199,12 +199,12 @@ If `public on` stops, read its message. Common reasons:
 
 ### firehose update
 
-Downloads the newest Firehose release, checks its checksum and signature, and switches to it. When a server was running, it ends with `Now running` and the new version once the new server has answered for this install.
+Downloads the newest Firehose release, and checks its checksum and signature. From Firehose 1.6.2 on, it then hands over to the new release's installer, which switches to the release and ends with `Firehose`, the version, and `installed`. An update that starts from Firehose 1.6.0 switches by itself and ends with `Now running` and the new version.
 
 - **Linux login service (systemd):** in Firehose 1.6.0 and later, `update` refuses while the service is running, with `Upgrade deferred: the systemd user service is active.` and instructions. Let agent turns and child tasks finish, then run `firehose update --stop-service` from a login terminal outside Firehose. It stops the service after the download is verified and starts it again on the new release. If the new release doesn't start, Firehose selects the previous release again but does not restart the service.
 - **macOS login service (launchd):** `update` restarts the service on the new release and checks it. If the check fails, it switches back to the previous release and restarts the service.
 - **A server you started with `firehose serve`:** `update` starts the new version and keeps the old one ready, so a new version that fails to start does not leave you without a working server.
-- **No server running and no login service:** `update` only makes the new release the current one. It prints `Pointed current at` with the release folder and `Installed` with the version and install folder, then a reminder to check the ports. Nothing starts. Start it with `firehose serve` or [`firehose service install`](#firehose-service). (Firehose 1.5.0 prints `Now running` here even though nothing starts.)
+- **No server running and no login service:** `update` only makes the new release the current one. Nothing starts. Start it with `firehose serve` or [`firehose service install`](#firehose-service). (Firehose 1.5.0 prints `Now running` here even though nothing starts.)
 
 ```sh
 firehose update --check
@@ -215,6 +215,7 @@ firehose update --check
 | `firehose update` | Installs the latest release if it is newer than yours |
 | `firehose update --check` | Only reports whether a newer release exists. Changes nothing |
 | `firehose update --stop-service` | Added in Firehose 1.6.0. Stops this install's systemd login service before installing, then starts it again. Linux only; run it outside Firehose |
+| `firehose update --force` | Installs even if another `firehose` command comes first on your `PATH` |
 
 When you are up to date, Firehose 1.6.0 prints a line such as `[update] Firehose CLI 1.6.0 is up to date (latest 1.6.0)`. When a newer release exists, it prints `[update] Firehose 1.6.1 is available (selected 1.6.0)`, then the download and switch steps if you did not pass `--check`. Firehose 1.5.0 prints `is up to date` without `CLI`, and `running` instead of `selected`. The version numbers here are examples.
 

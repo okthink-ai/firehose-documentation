@@ -2,18 +2,23 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
 import readableOverflow from './scripts/rehype-accessibility.mjs';
+import { datedSitemap } from './integrations/sitemap.ts';
+
+const site = 'https://docs.okthink.ai';
 
 export default defineConfig({
-  site: 'https://firehose-docs.web.app',
+  site,
   output: 'static',
   server: { host: true, port: 48731 },
   vite: { server: { strictPort: true } },
   trailingSlash: 'always',
   markdown: { processor: unified({ rehypePlugins: [readableOverflow] }) },
   integrations: [
+    await datedSitemap(site),
     starlight({
       title: 'Firehose',
       disable404Route: true,
+      routeMiddleware: './src/route-data.ts',
       description: 'Practical guides to starting agents, following their work, and reviewing changes in Firehose.',
       favicon: '/favicon.png',
       logo: { src: './src/assets/okthink-wordmark.svg', alt: 'okthink' },
@@ -43,7 +48,7 @@ export default defineConfig({
       sidebar: [
         { label: 'Welcome', slug: 'index' },
         { label: 'Start', items: ['getting-started/install', 'getting-started/activate', 'getting-started/connect', 'getting-started/find-your-way', 'getting-started/first-session', 'getting-started/files-and-terminal', 'what-you-can-do'] },
-        { label: 'Work with agents', items: ['guides/workspaces', 'guides/create-project', 'guides/prepare-project', 'guides/project-workflow', 'tools/preview', 'tools/simulator', 'guides/parallel-sessions', 'guides/github-issues', 'tools/chat', 'tools/timeline', 'tools/context', 'tools/questions', 'tools/files', 'tools/voice', 'guides/explain-code', 'guides/make-a-change', 'guides/mobile', 'guides/return-to-work', 'tools/team-chat', 'tools/team-throughput'] },
+        { label: 'Work with agents', items: ['guides/workspaces', 'guides/create-project', 'guides/prepare-project', 'guides/project-workflow', 'tools/preview', 'tools/simulator', 'guides/parallel-sessions', 'guides/github-issues', 'tools/chat', 'tools/auto-prompt', 'tools/timeline', 'tools/context', 'tools/questions', 'tools/files', 'tools/voice', 'guides/explain-code', 'guides/make-a-change', 'guides/mobile', 'guides/return-to-work', 'tools/team-throughput'] },
         { label: 'Review results', items: ['tools/diff', 'tools/xray', 'tools/smart-review', 'guides/finish-a-task', 'guides/recover-changes'] },
         { label: 'Automate', items: ['guides/workflows', 'guides/generate-a-workflow', 'guides/automate-firehose', 'guides/embedded-chat', 'guides/embedded-chat-native'] },
         { label: 'Help articles', items: ['help', 'help/feature-workflow'] },

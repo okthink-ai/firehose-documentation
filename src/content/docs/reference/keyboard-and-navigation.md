@@ -1,13 +1,15 @@
 ---
-title: "Move around quickly"
+title: "Keyboard shortcuts and navigation"
+sidebar:
+  label: "Move around quickly"
 description: "Jump to sessions, projects, and files with Quick Open, pick slash commands, switch sessions on a phone, and use Firehose's keyboard shortcuts."
-verified: "2026-12-18"
-evidence: ["ops-quick-open", "ops-command-palette", "ops-mobile-switcher", "ops-shortcuts", "rv-keys-quickopen-review", "session-search-phone", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["ops-quick-open", "ops-command-palette", "ops-mobile-switcher", "ops-shortcuts", "rv-keys-quickopen-review", "session-search-phone", "v160-release-notes", "v163-reference-search-sheet", "v163-reference-shortcuts"]
 ---
 
 Find a session, project, or file without scrolling the sidebar, insert a slash command without typing its full name, and switch sessions on a phone in two taps. This page also lists Firehose's keyboard shortcuts in one table.
 
-This page describes Firehose 1.5.0 and later. Opening Quick Open directly from **Search sessions...** on a phone was added in Firehose 1.6.0.
+This page describes Firehose 1.6.3.
 
 ## Before you begin
 
@@ -15,13 +17,13 @@ The keyboard shortcuts work when you use Firehose in a web browser on a computer
 
 Some shortcuts, such as Control+P, are also browser shortcuts. Firehose uses them instead of the browser while its page has focus.
 
-On a phone with Firehose 1.6.0 or later, tap **Search sessions...** on the session list to open Quick Open with the keyboard ready. Tap **Back** to dismiss it and keep your place in the list.
+In Firehose 1.6.3 and later, Quick Open and the session switcher on a phone are one sheet, called **Search sessions**. See [Switch sessions on a phone](#switch-sessions-on-a-phone).
 
 ## Jump with Quick Open
 
 Quick Open is a search box for sessions, projects, and files.
 
-1. Press Control+P, or Command+P on a Mac. On a phone, open the **⋮** menu in the session header and select **Quick Open**.
+1. Press Control+P, or Command+P on a Mac. These steps are for a wide screen. On a phone, use the [**Search sessions** sheet](#switch-sessions-on-a-phone).
 2. A search box opens with the hint `Jump to file, session, or project...`. Before you type, it lists your sessions, most recently used first.
 3. Type part of a name, such as `checkout`. Results can include:
    - **Sessions** that are running. Selecting one opens it.
@@ -51,13 +53,17 @@ The list comes from the agent tool and the project of the selected session, so d
 
 ## Switch sessions on a phone
 
-On a narrow screen, use the session switcher instead of returning to the session list:
+On a phone, one sheet switches sessions and searches for everything else:
 
-1. In an open session, tap the session's name or icon in the header at the top of the screen. Its label for screen readers is **Switch sessions**.
-2. The **Switch session** sheet opens. Choose **Sessions** for a flat list or **Projects** to group sessions by project.
-3. Type in **Search sessions...** to filter, then tap the session you want.
+1. Open the sheet in any of these ways:
+   - In an open session, tap the session's name or icon in the header at the top of the screen. Its label for screen readers is **Switch sessions**.
+   - On the session list, tap the search icon.
+   - In an open session, open the **⋮** menu in the header and select **Quick Open**.
+2. The **Search sessions** sheet opens with the keyboard ready. Choose **Sessions** for a flat list or **Projects** to group sessions by project.
+3. To find something, type in **Search sessions...**. In the **Sessions** view, matching sessions come first, and idle sessions, projects, and files follow them.
+4. Tap the result you want.
 
-**Expected result:** the sheet closes and the session you tapped opens. If the sheet shows a warning that the list could not load, check your connection and select **Retry**.
+**Expected result:** the sheet closes and what you tapped opens. To close it without choosing, use its close button or drag its title down. On Android, Back hides the keyboard first and closes the sheet on the next press. If the sheet shows a warning that the list could not load, check your connection and select **Retry**.
 
 ## Keyboard shortcuts
 
@@ -120,7 +126,7 @@ For file viewer and annotation keys, see [Files](/tools/files/).
 
 ## If something goes wrong
 
-- **A shortcut does nothing on a phone or tablet.** These shortcuts need a hardware keyboard in a web browser. Use **Quick Open** in the session header's **⋮** menu, or the session switcher, instead.
+- **A shortcut does nothing on a phone or tablet.** These shortcuts need a hardware keyboard in a web browser. Use the [**Search sessions** sheet](#switch-sessions-on-a-phone) instead.
 - **Escape cleared the message box.** Escape clears the box while the slash-command list is open. Retype the text, or press Up arrow in the empty box to recover a message you already sent.
 
 ## Continue

@@ -1,8 +1,8 @@
 ---
 title: "Projects, agents, and settings"
 description: "Find each Settings section, from project directories and server connection to API keys, beta features, and debugging tools."
-verified: "2026-12-18"
-evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch", "rv-settings-connection-voice", "feedback-account", "throughput-beta", "v160-release-notes", "v160b-settings-network"]
+verified: "2026-12-29"
+evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch", "rv-settings-connection-voice", "feedback-account", "throughput-beta", "v160-release-notes", "v160b-settings-network", "v162-conversation-names", "v163-reference-settings-layout", "v163-reference-theme", "v163-reference-project-folders", "v163-reference-license", "v163-reference-connection", "v163-reference-embed-domains", "v163-reference-sounds", "v163-reference-new-session"]
 ---
 
 Use this page to find a setting, see what it changes, and decide whether you need it. Most everyday work doesn’t require changing anything here.
@@ -15,11 +15,11 @@ Settings opens as a full page in place of the session area. Your session and any
 
 To leave Settings, press Escape when you aren’t typing in a field. Firehose returns you to the session you were in.
 
-The sections, in order, are **General**, **Account**, **Connection**, **Agents**, **Voice & sounds**, **Beta features**, and **Debugging**.
+The sections, in order, are **General**, **Theme**, **Account**, **Connection**, **Agents**, **Voice & sounds**, **Beta features**, and **Debugging**.
 
-Some settings belong to this device only, such as the workspace layout and every beta switch. Others are stored on the Firehose server and apply to everyone who uses it, such as project directories, API keys, and Smart Review prompts.
+Some settings belong to this device only, such as the workspace layout and every beta switch. Others are stored on the Firehose server and apply to everyone who uses it, such as project directories, API keys, Smart Review prompts, and, in Firehose 1.6.3 and later, the theme and notification sounds.
 
-If you reach Firehose through the server’s public address rather than on the computer itself or over your tailnet, Settings shows only **Workspace layout**, **Account** (labeled **Team Chat** in Firehose 1.5.0), **License**, and **Server connection**. The other settings administer the computer running Firehose, so they’re available only from that computer or your tailnet.
+If you reach Firehose through the server’s public address rather than on the computer itself or over your tailnet, Settings shows only **Workspace layout**, **Theme**, **Account**, **License**, and **Server connection**. The other settings administer the computer running Firehose, so they’re available only from that computer or your tailnet.
 
 ## General
 
@@ -31,13 +31,17 @@ Choose **Manager** or **Chat**. This changes how Firehose arranges its workspace
 
 ### Project directories
 
-Firehose finds projects by scanning the directories listed here. Enter a comma-separated list, such as:
+Firehose finds projects in the folders listed here. The group says `Firehose lists the projects inside these folders.` The paths are on the computer running Firehose, not the device you’re holding. `~` (your home folder) is supported.
 
-```text
-~/dev, ~/projects
-```
+<figure class="product-capture">
+  <img src="/images/ui/project-directories.png" width="932" height="198" loading="lazy" alt="The Project directories group with two folders, /home/you/projects and /home/you/experiments, each with a remove button, and a field that reads Add a folder, such as ~/projects, with a plus button.">
+  <figcaption>Two project folders and the field that adds another. Sample folders.</figcaption>
+</figure>
 
-These paths refer to the computer running Firehose, not the device you’re holding. `~` (your home folder) is supported. Keep existing entries you still need, then select **Save** and look for **Saved**.
+- To add a folder, type its path, such as `~/projects`, and select the **+** button (**Add folder**). To add several at once, separate them with commas.
+- To remove a folder, select **×** on its row.
+
+In Firehose 1.6.3 and later, each change saves right away, so there is no **Save** button.
 
 If a project is missing, check its location on the server and the configured parent directory before trying [project troubleshooting](/troubleshooting/common-problems/#my-project-isnt-listed).
 
@@ -45,26 +49,37 @@ If a project is missing, check its location on the server and the configured par
 
 This group appears only in the Android app. It shows the **Running bundle** and, when the server has one, the **Server bundle**. Select **Check for updates** to ask the connected server for a compatible app update. When one is found, select **Download update** (or, in Firehose 1.6.0 and later when a newer native app is needed, **Download newer APK**). See [Keep Firehose up to date](/guides/update/#update-the-android-app) for the full procedure.
 
+## Theme
+
+How Firehose looks on this device. Each card shows a preview. Select a card to apply that theme; **Firehose Light** is the default, and **Firehose Dark** is the dark version. When the list includes accessible themes, filter buttons such as **Red-green friendly** and **Low vision** appear, with **All themes** to show everything again.
+
+In Firehose 1.6.3 and later, your choice is saved on the Firehose server, so your other devices that use that server get the same theme. If you see `The server did not confirm the theme change, so it may not be saved.`, check your connection and choose the theme again.
+
+<figure class="product-capture">
+  <a href="/images/ui/settings-theme.png"><img src="/images/ui/settings-theme.png" width="1440" height="900" loading="lazy" alt="The Theme section of Settings. Firehose Light is selected in a grid of theme cards with previews, under the filters All themes, Red-green friendly, Monochrome friendly, and Low vision. The Settings index is on the left."></a>
+  <figcaption><strong>Theme</strong> in Settings, with <strong>Firehose Light</strong> selected. Select the image to open it full size.</figcaption>
+</figure>
+
 ## Account
 
 Use this section to sign in to your Firehose account and check the server’s license.
 
 ### Account
 
-In Firehose 1.6.0 and later, this group accepts the email address you used to activate Firehose so any customer can [send feedback](/feedback/#send-feedback-about-firehose). (In Firehose 1.5.0, this group is labeled **Team Chat** and accepts only addresses with Team Chat access.)
+In Firehose 1.6.0 and later, this group accepts the email address you used to activate Firehose so any customer can [send feedback](/feedback/#send-feedback-about-firehose).
 
 1. Enter your Firehose email address in **Email address** and select **Send code**.
 2. Enter the six-digit code from your email in **Verification code** and select **Verify code**.
 3. Confirm your signed-in address under **Account**. To switch accounts, select **Sign out**.
 
-[Team Chat](/tools/team-chat/) requires separate access; if your account has it, Team Chat opens automatically once you sign in here.
-
 ### License
 
-This group shows the license state for the server, such as **Active** with the renewal date, **Renewal pending (offline grace)** with the date it works until, **Locked**, or **Not activated**.
+This group shows the license state for the server, such as **Active** with the renewal date, **Trial** with the last date of full access, **Renewal pending (offline grace)** with the date it works until, **Locked**, or **Not activated**.
 
 - **Manage subscription** opens your account page.
 - **Deactivate this machine** releases the license from this computer. Firehose asks you to confirm: **Deactivate** or **Keep it active**. After deactivating, you need a new emailed code to [activate](/getting-started/activate/) again.
+
+If you run Firehose from its source code, the group says `this build works without a license`. When that computer isn’t signed in, or its license ended, you can select **Sign in to this machine** and use an emailed code.
 
 If the group says **The agent daemon is from a previous version; restart it when your sessions are done.**, finish your current sessions, then restart Firehose.
 
@@ -93,7 +108,25 @@ If the group says **Restart Firehose to apply this.**, select **Restart now**. I
 
 ### Tailscale HTTPS
 
-This group shows the status of the HTTPS certificate used for remote access. Use it to investigate a missing, expired, or mismatched certificate. When the certificate needs attention, select **Set up HTTPS** or **Renew certificate**. Select **Check again** to refresh the status. If it says **Restart Firehose to start using this certificate.**, restart Firehose.
+This group serves this computer’s own Tailscale address over HTTPS. Most people should use **Open from your other devices** instead. While **Allow my other devices** is on, the group appears only if a certificate is already installed or the check failed.
+
+Use it to set up or investigate a certificate. Select **Set up HTTPS** or **Renew certificate** when the group offers it, and **Check again** to refresh the status. The certificate doesn’t renew itself. If it says **Restart Firehose to start using this certificate.**, restart Firehose.
+
+### Allow these domains to embed chat
+
+In Firehose 1.6.3 and later, this group lists the websites that may show the [embedded chat](/guides/embedded-chat/) with your conversations.
+
+**Warning:** when you open one of these websites on your own devices, it can read every conversation on this Firehose and send messages to your agents, which can run commands. Add only websites you trust.
+
+1. In **Domain to allow**, type a domain, such as `notes.example.com`, or paste the address of a page on that site.
+2. Select **Add domain**. It works right away.
+
+<figure class="product-capture">
+  <img src="/images/ui/settings-embed-domains.png" width="932" height="272" loading="lazy" alt="The Allow these domains to embed chat group listing https://notes.example.com and https://wiki.example.com, each with a Remove button, above a domain field and the Add domain button.">
+  <figcaption>Two websites that may show the chat. The domains are examples.</figcaption>
+</figure>
+
+To take a domain away, select **Remove** on its row. You can list up to 50. Addresses need HTTPS, except for `localhost`, and `*` doesn’t work. Only the owner of this Firehose can see and change the list, on its computer or from their own device over Tailscale.
 
 You don’t need to change any Connection settings to complete the everyday session guides on the Firehose computer itself.
 
@@ -103,7 +136,7 @@ How agent sessions are named and reviewed, and whether they can operate Firehose
 
 ### Conversation names
 
-Turn on **Automatically name conversations with Codex** to have Firehose give new conversations a short name. Naming uses the Codex CLI installed on the server, signed in to your ChatGPT account, and counts toward that plan’s allowance. Only the first one or two messages of a conversation are sent, and never a conversation you’ve renamed yourself. Turning it off leaves existing names alone.
+While **Automatically name conversations with Codex** is on, Firehose gives new conversations a short name, whichever agent they are with. It is on until you turn it off. Naming uses the Codex CLI installed on the server, signed in to your ChatGPT account, and counts toward that plan’s allowance. Only the first one or two messages of a conversation are sent, and never a conversation you’ve renamed yourself. Turning it off leaves existing names alone.
 
 ### Smart Review prompts
 
@@ -155,7 +188,13 @@ List words and phrases that voice transcription often gets wrong, such as projec
 
 ### Notification sounds
 
-Choose a sound for each agent provider, plus **Other**, and select the play button to preview it. Choose **None** to turn a provider’s sound off.
+**Tell me when an agent is waiting** is on by default. It shows a notice and plays a sound when an agent waits for your answer. It applies to this device and needs **Claude Code prompt detection** (under [Debugging](#debugging)) to be on. If you have already allowed notifications, Firehose also sends a system notification when it’s in the background.
+
+Turn on **Mute all sounds** to silence everything. Each provider keeps its own choice.
+
+Each agent provider, plus **Other**, has a row where you choose a sound. Select **Off** to turn that provider’s sound off. The play button previews the sound, and the speaker button turns it off or brings back the sound you had.
+
+In Firehose 1.6.3 and later, sounds and **Mute all sounds** are saved on the Firehose server and shared by your devices.
 
 ## Beta features
 
@@ -202,7 +241,7 @@ On a phone, the monitor opens as a sheet from the bottom of the screen.
 
 ## Agent and model
 
-Choosing the agent and model is part of starting a session, not a Settings page. The **Choose an agent** step, the last step after you select **New session** (the **+** at the top of the **Sessions** sidebar), lets you select the provider, model, and permissions for that session.
+Choosing the agent and model is part of starting a session, not a Settings page. The **Choose an agent** step, the last step after you select **New session** at the top of the sidebar, lets you select the provider, model, and permissions for that session.
 
 Use [provider and usage guidance](/reference/providers-and-usage/) to confirm account readiness and interpret usage indicators. The selected provider’s models may need time to load, and a model marked unavailable can prevent the session from starting. Read its explanation and select an available option.
 

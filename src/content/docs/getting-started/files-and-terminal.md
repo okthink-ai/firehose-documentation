@@ -1,8 +1,8 @@
 ---
 title: "Put files in the right workspace"
 description: "Save the practice file on your Firehose server and verify your terminal is in the intended project."
-verified: "2026-09-29"
-evidence: ["project-creation", "launch", "file-access", "example", "terminal", "attachments", "layout"]
+verified: "2026-12-29"
+evidence: ["project-creation", "launch", "file-access", "example", "terminal", "attachments", "layout", "v163-new-session"]
 ---
 
 Put `greeting.mjs` in the project your agent will use, then open a terminal in that same directory. Choose the route that matches where you are sitting.

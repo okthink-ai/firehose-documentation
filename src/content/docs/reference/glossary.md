@@ -1,8 +1,8 @@
 ---
 title: "Glossary"
 description: "Understand agents, models, sessions, context, and Git terms through a concrete task."
-verified: "2026-09-29"
-evidence: ["launch", "chat", "diff", "questions", "connection", "context-actions", "layout"]
+verified: "2026-12-29"
+evidence: ["launch", "chat", "diff", "questions", "connection", "context-actions", "layout", "v163-reference-glossary"]
 ---
 
 Look up an unfamiliar term, then return to the step where you encountered it.

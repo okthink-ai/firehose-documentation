@@ -1,8 +1,8 @@
 ---
 title: "Use your voice"
 description: "Dictate messages, hear agent replies read aloud, choose notification sounds, and talk to your agents with the beta voice companion."
-verified: "2026-12-09"
-evidence: ["vf-voice-settings", "vf-api-keys", "vf-dictation", "vf-read-aloud", "vf-notification-sounds", "vf-live-voice", "rv-voice-stt-check"]
+verified: "2026-12-29"
+evidence: ["vf-voice-settings", "vf-api-keys", "vf-dictation", "vf-read-aloud", "vf-notification-sounds", "vf-live-voice", "rv-voice-stt-check", "v163-voice-settings"]
 ---
 
 Use Firehose hands-free or eyes-free. You can dictate a message instead of typing it, have agent replies read aloud, pick a sound for each agent so you know who finished, and, as a beta feature, call a voice companion that reports on a session and passes requests to its agent.
@@ -115,13 +115,13 @@ Choosing a voice also turns read aloud on.
 
 ### Turn read aloud on or off
 
-On the prompt bar, select the **tts** button. Its menu has **on**, **off**, and speed buttons. When read aloud is on, the button shows your voice name instead of **tts**.
+On the prompt bar, select **tools**, then **Talk-back**. Choose **On** or **Off**, or a speed. While read aloud is on, the entry reads **Talk-back · on**.
 
 With read aloud on, Firehose speaks new agent replies in the session you are viewing once the agent finishes its turn. It does not read older messages, and it skips very short replies and replies that are mostly code.
 
 To hear one specific reply, use the **Speak message** button among that message’s controls. Select it again, or the waveform button labeled **Stop speaking** on the prompt bar, to stop.
 
-The **tts** button and read aloud are hidden while the voice companion is turned on, so the two don’t talk over each other.
+**Talk-back** and read aloud are hidden while the voice companion is turned on, so the two don’t talk over each other.
 
 ## Choose notification sounds
 
@@ -129,10 +129,16 @@ Firehose plays a short sound when an agent finishes a turn, with a different sou
 
 1. Open **Settings**, then **Voice & sounds**.
 2. In **Notification sounds**, find the agent, such as **Claude** or **Codex**. **Other** covers any agent without its own row.
-3. Choose a sound from its list, for example **FamilyMart Chime**, **Rising Arpeggio**, or **Ping**. Choose **None** to silence that agent.
+3. Choose a sound from its list, for example **FamilyMart Chime**, **Rising Arpeggio**, or **Ping**. Choose **Off**, or use the speaker button on the row, to silence that agent.
 4. Select ▶ to preview the sound.
 
-Your choices are saved on this device only. Notification sounds play in the web app; the Android app shows **Audio playback is not available in this app build** here.
+To silence every agent at once, turn on **Mute all sounds**. Each agent keeps its own choice for later.
+
+The **Tell me when an agent is waiting** switch controls the notice and sound for a Claude Code session that needs your answer. This switch applies to this device only.
+
+In Firehose 1.6.3 and later, your sound choices and **Mute all sounds** are saved on the Firehose server, so they apply to every device connected to it. If you see **The server did not confirm the sound change, so it may not be saved.**, check your connection and make the change again.
+
+Notification sounds play in the web app; the Android app shows **Audio playback is not available in this app build** here.
 
 ## Talk to the voice companion (beta)
 
@@ -189,7 +195,7 @@ With **ElevenLabs** as the provider, Firehose connects to a voice agent you crea
 - **A message under the box says “Whisper server is stopped. Start it from the footer power menu before dictating.”:** the speech server stopped after the page loaded. Start **Whisper (STT)** from **Local services**, then record again.
 - **The browser never asks for the microphone, or recording fails:** allow microphone access for the Firehose page in your browser’s site settings, then try again.
 - **No voices under Read aloud:** follow the setup steps shown in the group, or add an ElevenLabs key. If you started Kokoro by hand, close and reopen **Settings** so Firehose checks again.
-- **The tts button is missing:** turn off **Voice companion** in **Beta features**, or connect a voice provider.
+- **Talk-back is missing from tools:** turn off **Voice companion** in **Beta features**, or connect a voice provider.
 - **Key won’t save:** read the message under the key. Change keys on the Firehose computer, or remove a locked key from the server’s environment file first.
 - **No sound at all in a browser:** browsers often block audio until you click or tap the page once. Interact with Firehose, then try a preview.
 

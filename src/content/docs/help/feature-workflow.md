@@ -1,13 +1,13 @@
 ---
 title: "Take a feature from plan to merge"
 description: "Plan a feature in Firehose or start from a GitHub issue, clarify it, build it in a worktree, review it with Smart Review and X-Ray, test it, and open a pull request."
-verified: "2026-10-13"
-evidence: ["feature-workflow"]
+verified: "2026-12-29"
+evidence: ["feature-workflow", "v162-issue-plan", "v162-auto-prompt", "v163-session-screen", "v163-close-session", "v163-feature-pr"]
 ---
 
 Take one feature all the way through Firehose: plan it, build it in its own worktree, review it two ways, test it, and hand it off as a pull request. You can start from an idea and shape the plan inside Firehose, or start from a GitHub issue.
 
-This article describes Firehose 1.2.3. It links to the tool guides for detail; read [Find your way around Firehose](/getting-started/find-your-way/) first if the layout is new to you.
+This article describes Firehose 1.6.3. It links to the tool guides for detail; read [Find your way around Firehose](/getting-started/find-your-way/) first if the layout is new to you.
 
 ## The flow at a glance
 
@@ -36,7 +36,7 @@ Use this route when the feature is not written down yet, or when you want to agr
 
 ### 1. Start a session in its own worktree
 
-Select **New session** (the **+** at the top of the **Sessions** sidebar), pick the project, select **Next: Choose a workspace**, and choose **New worktree**. Name it after the feature, such as `greet-blank-names`, and start the session. A worktree keeps the feature's files and branch separate from everything else; see [Choose a workspace](/guides/workspaces/).
+Select **New session** at the top of the sidebar, pick the project, select **Next: Choose a workspace**, and choose **New worktree**. Name it after the feature, such as `greet-blank-names`, and start the session. A worktree keeps the feature's files and branch separate from everything else; see [Choose a workspace](/guides/workspaces/).
 
 Smart Review only runs on a branch other than `main` or `master`, so a new worktree also makes the later review steps available.
 
@@ -44,7 +44,7 @@ Smart Review only runs on a branch other than `main` or `master`, so a new workt
 
 Before asking for a plan, let the agent find the decisions you have not made yet.
 
-1. On the prompt bar above the message box, select **tools**, then **Ask me questions**.
+1. Above the message box, select **tools**, then **Ask me questions**.
 2. In **Ask me clarifying questions**, describe the feature, for example: `Greet blank names as guest: fallback text, trimming, tests`.
 3. Choose an **Interview depth**: **Quick** (3 questions), **Standard** (5), or **Thorough** (10). Use **Thorough** for a feature with many open decisions.
 4. Select **Ask questions**.
@@ -105,7 +105,7 @@ Claude Code can also present a plan in its own plan mode. When it does, a **Plan
 - To ask for changes instead, type them in **Tell Claude what to change...** and select **Submit**.
 - If the card says the plan can only be approved in the terminal, open the terminal it offers and answer there.
 
-Firehose does not have its own switch that puts Claude into plan mode. Antigravity has one: when you start an Antigravity session, its mode can be set to **Plan only**, which prevents edits.
+Firehose does not have its own switch that puts Claude into plan mode.
 
 ### 5. Build from the plan
 
@@ -118,11 +118,11 @@ Commit when the tests pass. Do not push.
 
 Follow the work in the conversation and answer what it asks:
 
-- Questions and choices appear in the conversation; answer them in the message box. See [Chat and follow-ups](/tools/chat/).
+- Questions and choices appear in the conversation; answer them in the message box. See [Chat with an agent and send follow-ups](/tools/chat/).
 - Approval requests appear as cards above the message box. See [Choose agent permissions](/reference/agent-permissions/).
-- To stop the agent, press Escape in the message box, or select the red **Stop (interrupt)** button above it.
+- To stop the agent, press Escape in the message box, or select the **Stop (interrupt)** button above it.
 
-For long work, **tools → Auto prompt** can re-send a prompt such as `/keep-going` on a schedule: you set **Interval minutes** (30 by default) and **Runs** (8 by default). It is available for Claude Code and Codex.
+For long work, [Auto prompt](/tools/auto-prompt/) can send a prompt again on a schedule, in Claude Code and Codex sessions.
 
 ## Start from a GitHub issue
 
@@ -133,8 +133,8 @@ Use this route when the feature is already a GitHub issue. Firehose creates the 
 Select the bug icon labeled **GitHub Issues** on the icon rail on the far left. Choose the project, then filter the list by title, number, label, or author, or type `#42` to jump to one issue. Firehose lists open issues. An issue that already has a session shows **Working**.
 
 <figure class="product-capture">
-  <img src="/images/help/issues-list.png" width="640" height="420" loading="lazy" alt="The GitHub Issues panel for hello-firehose with a Filter or #42 field, an All reporters menu, and two issues: #42 Greet blank names as guest with labels enhancement and good first issue, and #57 Add a --shout flag.">
-  <figcaption>The <strong>GitHub Issues</strong> panel, opened from the bug icon on the icon rail. Sample issues.</figcaption>
+  <img src="/images/help/issues-list.png" width="640" height="420" loading="lazy" alt="The Issues panel for hello-firehose with a Filter or #42 field, Open and All reporters menus, and two issues: #57 Add a --shout flag with the label enhancement, and #42 Greet blank names as guest with labels enhancement and good first issue.">
+  <figcaption>The <strong>Issues</strong> panel, opened from the bug icon on the icon rail. Sample issues.</figcaption>
 </figure>
 
 ### 2. Create a session to fix it
@@ -142,14 +142,14 @@ Select the bug icon labeled **GitHub Issues** on the icon rail on the far left. 
 Select the issue to open its details: labels, body, and **Open on GitHub**. Then select **Create session to fix**.
 
 <figure class="product-capture">
-  <img src="/images/help/issue-detail.png" width="1440" height="900" loading="lazy" alt="Issue #42 Greet blank names as guest open in Firehose, showing its author, Open status, labels, the issue text with steps to reproduce, an Open on GitHub button at the top right, and Create session to fix at the bottom.">
+  <img src="/images/help/issue-detail.png" width="1440" height="900" loading="lazy" alt="Issue #42 Greet blank names as guest open in Firehose, showing its author, Open status, labels, the issue text with steps to reproduce, an Open on GitHub button at the top right, and Improve issue, Create session to fix, and Close issue at the bottom.">
   <figcaption>An issue's details, with <strong>Create session to fix</strong>. Sample issue.</figcaption>
 </figure>
 
-In **Choose the agent for issue #42**, pick the provider, model, and permission settings, then select **Create session**. Firehose creates a new worktree on a branch that starts with the issue number, such as `42-greet-blank-names`, and starts the agent there.
+In **Create issue session**, pick the provider, model, and permission settings, then select **Create session**. Firehose creates a new worktree on a branch that starts with the issue number, such as `42-greet-blank-names`, and starts the agent there.
 
 <figure class="product-capture">
-  <img src="/images/help/issue-session-modal.png" width="704" height="584" loading="lazy" alt="The Create issue session dialog titled Choose the agent for issue #42, explaining that Firehose will create a new worktree and start the agent there, with provider choices, a Model row, the permission checkbox, and Cancel and Create session buttons.">
+  <img src="/images/help/issue-session-modal.png" width="704" height="476" loading="lazy" alt="The Create issue session dialog, explaining that Firehose will create a new worktree and start the agent there to fix issue #42, with seven provider choices including Kiro CLI, Model and Reasoning effort rows, the permission checkbox, and Cancel and Create session buttons.">
   <figcaption>Choosing the agent for an issue. Model choices depend on your provider and account.</figcaption>
 </figure>
 
@@ -157,7 +157,7 @@ In **Choose the agent for issue #42**, pick the provider, model, and permission 
 
 The agent starts at once, and what it is told depends on the provider:
 
-- **Claude Code** writes its own `issue-plan.md` in the worktree and follows it: it treats the issue as a hypothesis, reproduces the problem, makes the change, runs the checks, commits with the issue number, pushes, and opens a pull request that says `Fixes #42`. You do not get to review that plan before work starts.
+- **Claude Code** follows an `issue-plan.md` that Firehose writes in the worktree from the issue: it treats the issue as a hypothesis, reproduces the problem, makes the change, runs the checks, commits with the issue number, pushes, and opens a pull request that says `Fixes #42`. Work starts at once, before you can review that file.
 - **Other providers** investigate, make the change, run the checks, and stop for your review. They do not open a pull request.
 
 If the issue needs design decisions, stop the agent as soon as it starts (Escape in the message box), then continue with [Clarify the feature](#2-clarify-the-feature-with-ask-me-questions) and [the plan steps](#3-have-the-agent-write-the-plan-to-a-file) in the same session. The worktree and branch are already set up.
@@ -170,12 +170,12 @@ Smart Review asks a reviewing agent to read the whole change and report findings
 
 ### 1. Start a review
 
-1. On the prompt bar, select **tools**, then **Smart review**, then **run review**.
+1. Above the message box, select **tools**, then **Smart review**, then **run review**.
 2. In **Areas of Focus**, describe what to look at hardest, such as `tests, blank and whitespace-only names, error handling`, or leave it blank for a general review. **Save as prompt** keeps a focus you reuse; manage saved ones in **Settings → Smart Review prompts**.
 3. Select **Start Review**.
 
 <figure class="product-capture">
-  <img src="/images/help/focus-areas-modal.png" width="444" height="315" loading="lazy" alt="The Areas of Focus dialog asking what the reviewer should pay extra attention to, with saved prompt chips, the text tests, blank and whitespace-only names, error handling typed in, and Cancel and Start Review buttons.">
+  <img src="/images/help/focus-areas-modal.png" width="444" height="358" loading="lazy" alt="The Areas of Focus dialog asking what the reviewer should pay extra attention to, with saved prompt chips, the text tests, blank and whitespace-only names, error handling typed in, and Cancel and Start Review buttons.">
   <figcaption><strong>Areas of Focus</strong> before a Smart Review. Sample project hello-firehose.</figcaption>
 </figure>
 
@@ -243,7 +243,7 @@ Firehose has no single "test" button. Before you hand off, combine its tools int
 5. **Check what changed.** In the **Diff** tab, use **Diff filters** to compare **All changes** and **Working changes**, so nothing is left uncommitted or unexplained. See [Review changes with Diff](/tools/diff/).
 
 <figure class="product-capture">
-  <img src="/images/help/preview-modal.png" width="444" height="269" loading="lazy" alt="The Open Web Preview dialog with http://localhost:3000 typed in, a From this chat suggestion of the same address, and Cancel and Open buttons.">
+  <img src="/images/help/preview-modal.png" width="444" height="336" loading="lazy" alt="The Open Web Preview dialog with http://localhost:3000 typed in, a From this chat suggestion of the same address, and Cancel and Open buttons.">
   <figcaption><strong>Add URL</strong> opens <strong>Open Web Preview</strong>. The address is an example.</figcaption>
 </figure>
 
@@ -251,19 +251,19 @@ If a check fails, give the agent the exact input, expected result, and actual re
 
 ## Hand it off
 
-1. **Commit.** If anything is uncommitted, select **commit** on the prompt bar. It lists **Staged**, **Unstaged**, and **Untracked** files; selecting **Commit** asks the agent for one local commit. It does not push.
-2. **Open a pull request.** Select **make-pr** on the prompt bar. The agent commits anything outstanding, pushes the branch, and creates a pull request with a summary of the change. Sessions started from an issue with Claude Code may already have one.
-3. **Keep the pull request current.** Once it exists, a badge such as **#43** replaces **make-pr**. Its menu has **View PR**, **Commit and update the PR**, and **Just update PR description**. The badge in the sidebar shows the pull request's checks. If the branch falls behind its base, a rebase button appears on the prompt bar.
+1. **Commit.** If anything is uncommitted, select **commit** above the message box. It lists **Staged**, **Unstaged**, and **Untracked** files; selecting **Commit** asks the agent for one local commit. It does not push.
+2. **Open a pull request.** Above the message box, select **tools**, then **Make PR**. The agent commits anything outstanding, pushes the branch, and creates a pull request with a summary of the change. Sessions started from an issue with Claude Code may already have one.
+3. **Keep the pull request current.** Once it exists, a badge such as **#43** appears below the message box, between the project and the branch, and **Make PR** leaves the **tools** menu. The badge's menu has **View PR**. While the pull request is open, it also has **Commit and update the PR** and **Just update PR description**. The session's sidebar row shows the pull request's number and state. If the branch falls behind its base, **Rebase** appears in the **tools** menu.
 
    <figure class="product-capture">
-     <img src="/images/help/pr-menu.png" width="780" height="340" loading="lazy" alt="The prompt bar with a #43 pull request badge and its menu open, listing View PR, Commit and update the PR, and Just update PR description.">
-     <figcaption>The pull request badge menu on the prompt bar. Sample pull request.</figcaption>
+     <img src="/images/help/pr-menu.png" width="780" height="286" loading="lazy" alt="A #43 pull request badge below the message box with its menu open, listing View PR, Commit and update the PR, and Just update PR description.">
+     <figcaption>The menu of the pull request badge, below the message box. Sample pull request.</figcaption>
    </figure>
 
-4. **Close the session.** When the pull request is merged, select the session row's **⋮** (**Session options**) in the **Sessions** sidebar, then **Close**. To remove the worktree too, check **Also delete the worktree** and select **Close and delete**. Sessions whose pull request is merged close without asking.
+4. **Close the session.** When the pull request is merged, point at the session's row in the **Sessions** sidebar, select **⋮** (**Session options**), then **Close**. To remove the worktree too, check **Also delete the worktree** and select **Close and delete**. Firehose asks before it closes a worktree session, also after the merge.
 
 <figure class="product-capture">
-  <img src="/images/help/close-session-modal.png" width="464" height="308" loading="lazy" alt="The Close this session dialog for the 42-greet-blank-names worktree, showing PR #43 open, a checked Also delete the worktree box with the worktree path, and Cancel and Close and delete buttons.">
+  <img src="/images/help/close-session-modal.png" width="464" height="332" loading="lazy" alt="The Close this session dialog for the 42-greet-blank-names worktree, showing PR #43 open, a checked Also delete the worktree box with the worktree path, and Cancel and Close and delete buttons.">
   <figcaption><strong>Close this session?</strong> with <strong>Also delete the worktree</strong> checked. Sample session.</figcaption>
 </figure>
 
@@ -279,4 +279,4 @@ See [Finish and close a task](/guides/finish-a-task/) for what each choice keeps
 | **Refine Plan** is not in the **Writing** menu | Open a Markdown file, and use a provider that supports writing tools, such as Claude Code. |
 | Submitting answers started the work before you had a plan | Stop the agent with Escape, then ask for the plan in the message box. |
 
-For more, see [Get unstuck](/troubleshooting/common-problems/).
+For more, see [Troubleshooting](/troubleshooting/common-problems/).
