@@ -45,6 +45,9 @@ for (const [file, $] of html) {
   if (!$('title').text().trim() || !$('meta[name="description"]').attr('content')) {
     failures.push(`${from}: missing title or description`);
   }
+  const shareImage = $('meta[property="og:image"]').attr('content');
+  if (!shareImage) { if (!from.startsWith('/examples/')) failures.push(`${from}: missing share picture`); }
+  else await checkLink(new URL(shareImage).pathname, from, from);
   for (const element of $('[href], [src]').toArray()) {
     const href = $(element).attr('href') ?? $(element).attr('src');
     if (!href) continue;

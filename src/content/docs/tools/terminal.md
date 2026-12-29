@@ -11,6 +11,8 @@ Run a project command yourself and inspect its output in Firehose's **Terminal**
 
 Know the session's full server workspace path and the command you intend to run. Terminal access must be available on your installation. The terminal runs as the account running the server; an agent's approval settings do not limit commands you type into this shell.
 
+The **Terminal** tab isn't available when you reach Firehose through the server's public address. This keeps somebody who gets hold of your access key from opening a shell on your computer. Connect on the Firehose computer or over [your tailnet](/getting-started/connect/) instead.
+
 ## Open a shell in the right directory
 
 1. Select the session whose folder you want, then select the **Terminal** tab at the top of the session.

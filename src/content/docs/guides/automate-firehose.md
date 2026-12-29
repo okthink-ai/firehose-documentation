@@ -226,7 +226,7 @@ Other GitHub events you can use in `"event"`:
 | `issue-labeled` | An issue gets the named `"label"`. |
 | `pr-opened` | A pull request is opened as ready, or marked ready for review. The run is told about the pull request but doesn't check out its branch. |
 | `pr-checks-failed` | A pull request's checks fail. |
-| `comment-command` | Someone who can push to the repository comments `/firehose run <workflow name or ID>` as the first line. |
+| `comment-command` | The repository's owner, a member of the organization that owns it, or an invited collaborator comments `/firehose run <workflow name or ID>` as the first line. Members and collaborators count even when they can only read the repository. |
 
 For a schedule, use `"kind": "schedule"` with a `config` such as `{ "schedule": { "kind": "weekdays", "time": "09:00" }, "timezone": "Europe/Warsaw" }`. To run every 15 minutes, use `{ "schedule": { "kind": "interval", "everyMinutes": 15 }, "timezone": "Europe/Warsaw" }`; intervals must be at least 15 minutes. A `daily` schedule takes a `time` like `weekdays` does, for example `{ "kind": "daily", "time": "18:30" }`. To turn a trigger off, send the same request to `.../disable` instead of `.../enable`.
 

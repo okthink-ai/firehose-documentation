@@ -1,5 +1,7 @@
 ---
-title: "Coordinate several sessions"
+title: "Run several coding agents at the same time"
+sidebar:
+  label: "Coordinate several sessions"
 description: "Separate tasks, track which session needs attention, and review each result without mixing work."
 verified: "2026-12-16"
 evidence: ["launch", "chat", "session-signals", "questions", "project-setup", "layout", "team-chat-mobile"]

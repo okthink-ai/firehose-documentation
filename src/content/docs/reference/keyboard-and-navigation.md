@@ -1,5 +1,7 @@
 ---
-title: "Move around quickly"
+title: "Keyboard shortcuts and navigation"
+sidebar:
+  label: "Move around quickly"
 description: "Jump to sessions, projects, and files with Quick Open, pick slash commands, switch sessions on a phone, and use Firehose's keyboard shortcuts."
 verified: "2026-12-18"
 evidence: ["ops-quick-open", "ops-command-palette", "ops-mobile-switcher", "ops-shortcuts", "rv-keys-quickopen-review", "session-search-phone", "v160-release-notes"]

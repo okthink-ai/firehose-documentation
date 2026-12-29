@@ -11,6 +11,8 @@ export const collections = {
       extend: z.object({
         description: z.string().min(20),
         verified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+        /** The title for search results and shared links, when it differs from the heading. */
+        searchTitle: z.string().optional(),
         evidence: z.array(z.string()).min(1),
       }),
     }),

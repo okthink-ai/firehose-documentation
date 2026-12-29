@@ -86,7 +86,7 @@ If you stop an OpenCode turn while an approval card is waiting, Firehose decline
 
 ## Pi
 
-Pi (listed as **Pi Agent**) shows **Full Auto**. In Firehose 1.5.0, Pi starts the same way whether **Full Auto** is on or off, so don’t rely on this checkbox to limit what Pi can do. Pi’s own configuration on the server decides which actions it asks about. Ask the person who set up Pi how it’s configured before using it for a task that depends on approval boundaries.
+Pi (listed as **Pi Agent**) shows **Full Auto**. Pi starts the same way whether **Full Auto** is on or off, so don’t rely on this checkbox to limit what Pi can do. Pi’s own configuration on the server decides which actions it asks about. Ask the person who set up Pi how it’s configured before using it for a task that depends on approval boundaries.
 
 ## Respond to an approval request
 

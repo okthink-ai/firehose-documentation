@@ -11,6 +11,8 @@ Get an agent’s assessment of branch changes, choose how to handle each finding
 
 Select a session with branch changes you want reviewed. Confirm its project and branch. Review actions can request code changes or create a GitHub issue, so choose the session that should receive that work.
 
+The **Smart Review** tab isn't available when you reach Firehose through the server's public address. Connect on the Firehose computer or over [your tailnet](/getting-started/connect/) instead.
+
 **Starting state:** use a task branch with committed changes and an available review base. Smart Review instructs the agent to start from the committed branch diff and then read full changed files. Uncommitted work alone is not that branch diff; inspect it in the **Diff** tab with **Compare** set to **Working changes**.
 
 The default review base is `origin/main`, with `origin/master` used when it is found instead. Unlike Diff’s broader fallback behavior, a fresh practice repository with no remote references does not automatically get a usable Smart Review base. If neither exists, ask the project maintainer how reviews are configured. Do not add or publish a remote just to finish the greeting exercise.

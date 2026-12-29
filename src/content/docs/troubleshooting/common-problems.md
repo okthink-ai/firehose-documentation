@@ -1,5 +1,7 @@
 ---
-title: "Get unstuck"
+title: "Troubleshooting: sessions, messages and connection"
+sidebar:
+  label: "Get unstuck"
 description: "Follow concrete checks for activation, connection, project creation, startup, message delivery, disk space, and missing changes."
 verified: "2026-12-29"
 evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder", "guided-project", "model-audio", "v160-release-notes", "v162-restart"]

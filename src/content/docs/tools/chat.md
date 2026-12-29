@@ -1,5 +1,7 @@
 ---
-title: "Chat and follow-ups"
+title: "Chat with an agent and send follow-ups"
+sidebar:
+  label: "Chat and follow-ups"
 description: "Send useful requests, follow an agent\u2019s work, and decide when to send another message."
 verified: "2026-12-29"
 evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity", "codex-cards", "mobile-status", "v160-release-notes", "v160b-chat", "v162-queue-enter", "v162-goals", "v162-held-send"]

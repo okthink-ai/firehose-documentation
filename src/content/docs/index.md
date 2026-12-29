@@ -1,5 +1,6 @@
 ---
 title: "Put your agents to work."
+searchTitle: "Firehose documentation: run Claude Code and Codex agents"
 description: "Start an agent, follow its work, and review the result with practical Firehose guides."
 verified: "2026-12-18"
 evidence: ["launch", "chat", "diff", "questions", "connection", "install", "wf-panel", "wf-generate", "gh-issues-panel", "guided-project", "embed-web", "throughput-beta", "v160-release-notes"]

@@ -118,7 +118,7 @@ Commit when the tests pass. Do not push.
 
 Follow the work in the conversation and answer what it asks:
 
-- Questions and choices appear in the conversation; answer them in the message box. See [Chat and follow-ups](/tools/chat/).
+- Questions and choices appear in the conversation; answer them in the message box. See [Chat with an agent and send follow-ups](/tools/chat/).
 - Approval requests appear as cards above the message box. See [Choose agent permissions](/reference/agent-permissions/).
 - To stop the agent, press Escape in the message box, or select the red **Stop (interrupt)** button above it.
 
@@ -260,7 +260,7 @@ If a check fails, give the agent the exact input, expected result, and actual re
      <figcaption>The pull request badge menu on the prompt bar. Sample pull request.</figcaption>
    </figure>
 
-4. **Close the session.** When the pull request is merged, select the session row's **⋮** (**Session options**) in the **Sessions** sidebar, then **Close**. To remove the worktree too, check **Also delete the worktree** and select **Close and delete**. Sessions whose pull request is merged close without asking.
+4. **Close the session.** When the pull request is merged, select the session row's **⋮** (**Session options**) in the **Sessions** sidebar, then **Close**. To remove the worktree too, check **Also delete the worktree** and select **Close and delete**. Firehose asks before it closes a worktree session, also after the merge.
 
 <figure class="product-capture">
   <img src="/images/help/close-session-modal.png" width="464" height="308" loading="lazy" alt="The Close this session dialog for the 42-greet-blank-names worktree, showing PR #43 open, a checked Also delete the worktree box with the worktree path, and Cancel and Close and delete buttons.">
@@ -279,4 +279,4 @@ See [Finish and close a task](/guides/finish-a-task/) for what each choice keeps
 | **Refine Plan** is not in the **Writing** menu | Open a Markdown file, and use a provider that supports writing tools, such as Claude Code. |
 | Submitting answers started the work before you had a plan | Stop the agent with Escape, then ask for the plan in the message box. |
 
-For more, see [Get unstuck](/troubleshooting/common-problems/).
+For more, see [Troubleshooting](/troubleshooting/common-problems/).
