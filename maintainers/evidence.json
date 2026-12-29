@@ -2880,6 +2880,16 @@
         "bin/cm.ts",
         "server/cli/main.ts"
       ]
+    },
+    "v163-reference-pi-permissions": {
+      "scope": "The launch controls for Pi Agent show the note 'Pi acts without asking, unless you set up Pi itself to ask.' and no Full Auto checkbox (firehose #1689, merged 2026-12-29). Source inspection of Firehose 1.6.3 (main); not a live walkthrough.",
+      "revision": "5ac743be3a9c3578150f8d4d915dc41f49715412",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/lib/providerUiConfig.ts",
+        "apps/expo/src/components/ProviderSettings/ManagedProviderSettings.tsx",
+        "apps/expo/src/components/ProviderSettings/shared.tsx"
+      ]
     }
   },
   "runtimeObservations": [

@@ -2,7 +2,7 @@
 title: "Choose a provider and check usage"
 description: "Get a provider ready on the server, understand each provider’s launch controls, and distinguish usage indicators from billing."
 verified: "2026-12-29"
-evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout", "rv-providers-pi-error", "model-audio", "v160-providers", "v163-reference-providers", "v163-reference-claude-update", "v163-reference-antigravity-usage"]
+evidence: ["cfg-provider-launch", "cfg-provider-setup", "cfg-provider-usage", "cfg-api-keys", "layout", "rv-providers-pi-error", "model-audio", "v160-providers", "v163-reference-providers", "v163-reference-claude-update", "v163-reference-antigravity-usage", "v163-reference-pi-permissions"]
 ---
 
 Choose an agent provider that can do your task, get it ready on the server, and find where to check availability and usage.
@@ -64,7 +64,7 @@ The saved key applies to the next Grok session. If the key’s status reads **Se
 | **Grok Build** | Models your Grok installation and account report | **Full Auto** |
 | **Kiro CLI** | **Auto** by default, which lets Kiro choose, followed by specific models | **Trust all tools** and **Reasoning effort**, shown above the model list |
 | **OpenCode** | **OpenCode default**, plus models OpenCode lists for this project | None; OpenCode asks before tool actions |
-| **Pi Agent** | **Gemma 4 E2B** or **Gemma 4B** | **Full Auto** |
+| **Pi Agent** | **Gemma 4 E2B** or **Gemma 4B** | None; Pi acts without asking, unless you set up Pi itself to ask |
 
 During a session with Claude Code (tmux sessions), Codex, Antigravity, or Grok Build (when Grok reports models), you can change the model and reasoning effort from the model button below the message box (it shows the current model and effort, or **Model and effort**). Kiro’s model and effort apply only when the session starts.
 

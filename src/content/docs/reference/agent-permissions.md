@@ -2,7 +2,7 @@
 title: "Choose agent permissions"
 description: "Understand the permission controls for Claude, Codex, Antigravity, Grok, Kiro, OpenCode, and Pi before starting a session."
 verified: "2026-12-29"
-evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default", "v162-codex-permissions", "v163-reference-permission-card", "v163-reference-new-session"]
+evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default", "v162-codex-permissions", "v163-reference-permission-card", "v163-reference-new-session", "v163-reference-pi-permissions"]
 ---
 
 Decide what a new agent session may do before you start it. Permissions affect file changes and commands; they are separate from which model you choose. See [data and access](/reference/data-and-access/) for where task material is used and what cleanup actions affect.
@@ -86,7 +86,7 @@ If you stop an OpenCode turn while an approval card is waiting, Firehose decline
 
 ## Pi
 
-**Pi acts without asking**, unless you set up Pi itself to ask, for example with a Pi extension. Firehose doesn’t change that. If you see a **Full Auto** checkbox for **Pi Agent**, it has no effect, whether it’s checked or not. Before you use Pi for a task that depends on approvals, ask the person who set up Pi how it’s configured.
+**Pi acts without asking**, unless you set up Pi itself to ask, for example with a Pi extension. Firehose doesn’t change that. In Firehose 1.6.3 and later, the launch controls say so. Earlier versions show a **Full Auto** checkbox for **Pi Agent**, which has no effect, whether it’s checked or not. Before you use Pi for a task that depends on approvals, ask the person who set up Pi how it’s configured.
 
 ## Respond to an approval request
 
