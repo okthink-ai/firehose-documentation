@@ -36,3 +36,11 @@ Agent permissions control the provider's allowed actions. The in-app terminal is
 | Add attachment staging to `.gitignore` | Changes Git's ignore rules; it neither deletes the files nor makes them inaccessible to the agent |
 
 For a deletion or retention requirement, ask the operator and provider account owner to identify the relevant server storage, provider records, and backups. Use their verified procedure. A disappearing panel or empty chat is not evidence of complete data erasure.
+
+## This documentation website
+
+This section is about the website you’re reading, not about Firehose.
+
+docs.okthink.ai uses Google Analytics to count visits: which guides people read, how they arrive, and roughly where they are. It sets two cookies, `_ga` and one that starts with `_ga_`, which last up to two years. Google receives your IP address, the page you’re on, the page that sent you here, and your browser and device type.
+
+To opt out, block cookies for this site, use a content blocker, or install [Google’s opt-out add-on](https://tools.google.com/dlpage/gaoptout). The guides work the same without it. For how long the data is kept and how to reach okthink about it, see the [okthink privacy notice](https://okthink.ai/privacy/).

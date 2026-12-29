@@ -165,3 +165,29 @@ test('home offers clear starting routes without an article contents column', asy
   await expect(page).toHaveURL('/guides/finish-a-task/');
   await expect(page.locator('main')).toContainText('Also delete the worktree');
 });
+
+test('visits are counted on the public address only', async ({ page }) => {
+  const asked: string[] = [];
+  // Nothing in this test may reach Google or the published site.
+  await page.route(/google/, (route) => {
+    asked.push(route.request().url());
+    return route.fulfill({ contentType: 'text/javascript', body: '' });
+  });
+  await page.route('https://docs.okthink.ai/**', async (route) => {
+    const { pathname } = new URL(route.request().url());
+    await route.fulfill({ response: await route.fetch({ url: `http://127.0.0.1:4322${pathname}` }) });
+  });
+
+  await page.goto('/reference/data-and-access/');
+  await page.waitForLoadState('networkidle');
+  expect(asked).toEqual([]);
+
+  await page.goto('https://docs.okthink.ai/reference/data-and-access/');
+  await expect.poll(() => asked).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-ZZHY4GL3BB']);
+  const commands = await page.evaluate(() => (window as unknown as { dataLayer: IArguments[] }).dataLayer.map((command) => [Object.prototype.toString.call(command), command[0]]));
+  expect(commands).toEqual([['[object Arguments]', 'js'], ['[object Arguments]', 'config']]);
+
+  await page.getByRole('link', { name: 'Privacy', exact: true }).click();
+  await expect(page).toHaveURL(/data-and-access\/#this-documentation-website$/);
+  await expect(page.getByRole('heading', { name: 'This documentation website' })).toBeInViewport();
+});
