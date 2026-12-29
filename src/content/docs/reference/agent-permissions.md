@@ -23,8 +23,8 @@ Do not assume turning it off makes every operation require approval. The provide
 
 <figure class="product-capture">
   <picture>
-    <source media="(max-width: 40rem)" srcset="/images/codex-launch-mobile.png" width="324" height="359">
-    <img src="/images/codex-launch-desktop.png" width="646" height="238" loading="lazy" alt="Codex selected in the launch panel. Model and reasoning effort choices appear above the checked Full Auto checkbox.">
+    <source media="(max-width: 40rem)" srcset="/images/codex-launch-mobile.png" width="332" height="474">
+    <img src="/images/codex-launch-desktop.png" width="646" height="338" loading="lazy" alt="Codex selected in the launch panel. Model and reasoning effort choices appear above the checked Full Auto checkbox.">
   </picture>
   <figcaption>Check Full Auto at the bottom of the provider controls before starting. This capture shows it enabled. Model choices vary by installation.</figcaption>
 </figure>

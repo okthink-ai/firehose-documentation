@@ -61,7 +61,7 @@ With Tailscale running on the Firehose computer, use one of these:
 When it is on, Firehose shows the address to use. It looks like `https://your-computer.your-tailnet.ts.net:4801`, where `your-computer.your-tailnet.ts.net` is a placeholder for your computer's full Tailscale name. Under **Open from your other devices** in **Settings**, select **Copy** to copy it.
 
 <figure class="product-capture">
-  <img src="/images/ui/settings-tailnet.png" width="420" height="300" loading="lazy" alt="The Open from your other devices section of Settings. Allow my other devices is switched on, followed by the address https://your-computer.your-tailnet.ts.net:4801, a Copy button, and the note Or open agents.okthink.ai and enter this computer's name.">
+  <img src="/images/ui/settings-tailnet.png" width="538" height="232" loading="lazy" alt="The Open from your other devices section of Settings. Allow my other devices is switched on, followed by the address https://your-computer.your-tailnet.ts.net:4801, a Copy button, and the note Or open agents.okthink.ai and enter this computer's name.">
   <figcaption><strong>Open from your other devices</strong> in Settings, turned on. The address is a placeholder; yours uses your computer's Tailscale name.</figcaption>
 </figure>
 
@@ -89,7 +89,7 @@ To turn tailnet access off, run `firehose tailnet off` or turn off **Allow my ot
 Select **New session** at the top of the **Sessions** sidebar. In the **New agent session** dialog, confirm that your project appears at **Pick a project**, choose its workspace, and select the provider you installed. Its model choices should load. After you choose an available model and check permissions, **Start session** should open a session in that workspace.
 
 <figure class="product-capture">
-  <img src="/images/ui/new-session-agent.png" width="704" height="584" loading="lazy" alt="The Choose an agent step of the New agent session dialog for hello-firehose. It shows the workspace path, provider choices Claude Code (selected), Codex, Antigravity, Grok Build, Pi Agent, and OpenCode, a Model row with Default (recommended) selected, a checked --dangerously-skip-permissions box, and the Start session button.">
+  <img src="/images/ui/new-session-agent.png" width="704" height="584" loading="lazy" alt="The Choose an agent step of the New agent session dialog for hello-firehose. It shows the main branch under the project name, provider choices Claude Code (selected), Codex, Antigravity, Grok Build, Pi Agent, OpenCode, and Kiro CLI, a Model row with Default (recommended) selected, a Reasoning effort row set to Default, a checked --dangerously-skip-permissions box, and the Start session button.">
   <figcaption><strong>Choose an agent</strong>. Model choices depend on your provider and account. Sample project.</figcaption>
 </figure>
 

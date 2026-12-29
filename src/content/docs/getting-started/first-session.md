@@ -27,7 +27,7 @@ In Firehose:
 4. Select **Create**.
 
 <figure class="product-capture">
-  <img src="/images/ui/new-session-project.png" width="704" height="584" loading="lazy" alt="The New agent session dialog at Pick a project with no projects listed yet (No matching projects). The name field below the list contains hello-firehose, beside the Create button, with the hint git init in /home/you/projects/hello-firehose.">
+  <img src="/images/ui/new-session-project.png" width="704" height="584" loading="lazy" alt="The New agent session dialog at Pick a project. Below a Create new project from a description button and a Search projects box, it says: No git repos found in your project directories. Change them in Settings → General → Project directories. The name field contains hello-firehose, beside the Create button, with the hint git init in /home/you/projects/hello-firehose.">
   <figcaption>Creating the practice project. The folder in the hint is an example; Firehose uses your project directory.</figcaption>
 </figure>
 
@@ -46,7 +46,7 @@ If the name already exists, choose that project or use another name. If creation
 5. Check the permission controls described below, then select **Start session**.
 
 <figure class="product-capture">
-  <img src="/images/ui/new-session-agent.png" width="704" height="584" loading="lazy" alt="The Choose an agent step of the New agent session dialog for hello-firehose. It shows the workspace path, provider choices Claude Code (selected), Codex, Antigravity, Grok Build, Pi Agent, and OpenCode, a Model row with Default (recommended) selected, a checked --dangerously-skip-permissions box, and the Start session button.">
+  <img src="/images/ui/new-session-agent.png" width="704" height="584" loading="lazy" alt="The Choose an agent step of the New agent session dialog for hello-firehose. It shows the main branch under the project name, provider choices Claude Code (selected), Codex, Antigravity, Grok Build, Pi Agent, OpenCode, and Kiro CLI, a Model row with Default (recommended) selected, a Reasoning effort row set to Default, a checked --dangerously-skip-permissions box, and the Start session button.">
   <figcaption><strong>Choose an agent</strong>. Model choices depend on your provider and account. Sample project.</figcaption>
 </figure>
 
@@ -81,7 +81,7 @@ Skip this step if you are using your own repository.
 1. Select the **Terminal** tab at the top of the session. The first time, read **Live shell access** and select **I understand**. The shell opens in the project folder.
 
    <figure class="product-capture">
-     <img src="/images/ui/terminal-first-use.png" width="1120" height="520" loading="lazy" alt="The Terminal tab selected in a session, showing the Live shell access notice: Opening a terminal gives anyone who can reach this page full shell access as the user running the server. Only proceed if you trust this machine and its network. Below it is the I understand button.">
+     <img src="/images/ui/terminal-first-use.png" width="1120" height="560" loading="lazy" alt="The Terminal tab selected in a session, showing the Live shell access notice: Opening a terminal gives anyone who can reach this page full shell access as the user running the server. Only proceed if you trust this machine and its network. Below it is the I understand button.">
      <figcaption>The <strong>Terminal</strong> tab the first time you open it. Sample session.</figcaption>
    </figure>
 

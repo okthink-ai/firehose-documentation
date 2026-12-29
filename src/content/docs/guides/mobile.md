@@ -23,6 +23,11 @@ Read the latest response and visible activity. The workspace tabs can scroll on 
 
 In Firehose 1.6.3 and later, tap **Search sessions** (the search icon) on the session list, or tap the project and branch in a session header. The **Search sessions** sheet opens with the keyboard ready. Type part of a session or project name, and use the **Sessions** and **Projects** tabs to change what you see. Tap a result to open it, or close the sheet or drag it down to stay where you were. When several worktree entries share a project icon, check the branch name before sending.
 
+<figure class="product-capture">
+  <img src="/images/ui/mobile-search-sessions.png" width="390" height="844" loading="lazy" alt="The Search sessions sheet on a phone, with a search field, Sessions and Projects tabs, and two sessions, main and greeting-blank-names, in the hello-firehose project.">
+  <figcaption>The <strong>Search sessions</strong> sheet. Sample sessions.</figcaption>
+</figure>
+
 ## Find a control on a narrow screen
 
 - Swipe horizontally along the workspace tab row to reach **Ask me** or **Diff**.

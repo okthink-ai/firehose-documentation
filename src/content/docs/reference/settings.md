@@ -33,6 +33,11 @@ Choose **Manager** or **Chat**. This changes how Firehose arranges its workspace
 
 Firehose finds projects in the folders listed here. The group says `Firehose lists the projects inside these folders.` The paths are on the computer running Firehose, not the device you’re holding. `~` (your home folder) is supported.
 
+<figure class="product-capture">
+  <img src="/images/ui/project-directories.png" width="932" height="198" loading="lazy" alt="The Project directories group with two folders, /home/you/projects and /home/you/experiments, each with a remove button, and a field that reads Add a folder, such as ~/projects, with a plus button.">
+  <figcaption>Two project folders and the field that adds another. Sample folders.</figcaption>
+</figure>
+
 - To add a folder, type its path, such as `~/projects`, and select the **+** button (**Add folder**). To add several at once, separate them with commas.
 - To remove a folder, select **×** on its row.
 
@@ -49,6 +54,11 @@ This group appears only in the Android app. It shows the **Running bundle** and,
 How Firehose looks on this device. Each card shows a preview. Select a card to apply that theme; **Firehose Light** is the default, and **Firehose Dark** is the dark version. When the list includes accessible themes, filter buttons such as **Red-green friendly** and **Low vision** appear, with **All themes** to show everything again.
 
 In Firehose 1.6.3 and later, your choice is saved on the Firehose server, so your other devices that use that server get the same theme. If you see `The server did not confirm the theme change, so it may not be saved.`, check your connection and choose the theme again.
+
+<figure class="product-capture">
+  <a href="/images/ui/settings-theme.png"><img src="/images/ui/settings-theme.png" width="1440" height="900" loading="lazy" alt="The Theme section of Settings. Firehose Light is selected in a grid of theme cards with previews, under the filters All themes, Red-green friendly, Monochrome friendly, and Low vision. The Settings index is on the left."></a>
+  <figcaption><strong>Theme</strong> in Settings, with <strong>Firehose Light</strong> selected. Select the image to open it full size.</figcaption>
+</figure>
 
 ## Account
 
@@ -110,6 +120,11 @@ In Firehose 1.6.3 and later, this group lists the websites that may show the [em
 
 1. In **Domain to allow**, type a domain, such as `notes.example.com`, or paste the address of a page on that site.
 2. Select **Add domain**. It works right away.
+
+<figure class="product-capture">
+  <img src="/images/ui/settings-embed-domains.png" width="932" height="272" loading="lazy" alt="The Allow these domains to embed chat group listing https://notes.example.com and https://wiki.example.com, each with a Remove button, above a domain field and the Add domain button.">
+  <figcaption>Two websites that may show the chat. The domains are examples.</figcaption>
+</figure>
 
 To take a domain away, select **Remove** on its row. You can list up to 50. Addresses need HTTPS, except for `localhost`, and `*` doesn’t work. Only the owner of this Firehose can see and change the list, on its computer or from their own device over Tailscale.
 

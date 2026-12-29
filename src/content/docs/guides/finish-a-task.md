@@ -78,7 +78,7 @@ If a test failed or could not run, replace “4 tests passed” with that failur
 When you are ready to end the session: In the **Sessions** sidebar, point at the session’s row, select **⋮** (**Session options**), then **Close**. On a phone or touch screen, the **⋮** is always showing. The **Close this session?** dialog shows the branch, pull-request information, and worktree path. If it says that Firehose could not check whether your commits were pushed, check that yourself before you close the session.
 
 <figure class="product-capture">
-  <img src="/images/ui/session-options.png" width="720" height="520" loading="lazy" alt="The Sessions sidebar with the session options menu open beside the main session row. The menu lists Pin to top, Hide, Start agent session, Name conversation, and Close.">
+  <img src="/images/ui/session-options.png" width="720" height="520" loading="lazy" alt="The Sessions sidebar with the session options menu open beside the main session row. The menu lists Pin to top, Hide, Start agent session, Name conversation, Investigate…, Auto Prompt, and Close.">
   <figcaption>A session row's <strong>⋮</strong> menu, with <strong>Close</strong> at the bottom. Sample project and messages.</figcaption>
 </figure>
 

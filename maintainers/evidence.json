@@ -3358,6 +3358,392 @@
           "deviceScaleFactor": 2
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "serverVersion": "38c31cbda28f (production web export of origin/main, taken as 1.6.3)",
+      "scope": "All interface captures, retaken for Firehose 1.6.3. The real web UI was driven by Playwright against the e2e mock API with invented data only: the hello-firehose project, example.com addresses, a fictional activation code, and a placeholder tailnet address. No real server, project, account, or provider was involved. Internal tools are off and the theme is Firehose Light, which a new installation gets. The Sessions sidebar is folded or cropped where it would show Global Chat, which these guides do not cover. The license agreement capture uses shortened placeholder text. Nothing was retouched. These replace all earlier captures.",
+      "method": "Playwright scripts that the maintainers keep outside this repository.",
+      "captures": [
+        {
+          "path": "public/images/codex-launch-desktop.png",
+          "sha256": "6a30d1a52a694196968cca9588717949975f1b8febf3171edec5732864ccda86",
+          "pixels": {
+            "width": 1292,
+            "height": 676
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/codex-launch-mobile.png",
+          "sha256": "943ed6d1d6f39617e497e472548519564b7bd90734efa2f8c589025f07de4a65",
+          "pixels": {
+            "width": 664,
+            "height": 948
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/ask-me-tab.png",
+          "sha256": "91f772b784ec23e130e95cf4fd0bde5430f235ac11f3b9cd2b530dca50a2b000",
+          "pixels": {
+            "width": 2880,
+            "height": 1800
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/ask-questions-modal.png",
+          "sha256": "f11b1b91aad50481c13225d1bb72a91e0308709fc79c5a9d9f5dd3b3a4df6d6c",
+          "pixels": {
+            "width": 1328,
+            "height": 956
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/close-session-modal.png",
+          "sha256": "582a986f7969f6454068c46612ba368f1b904b8cab604d655e1e6a18448869fd",
+          "pixels": {
+            "width": 928,
+            "height": 664
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/focus-areas-modal.png",
+          "sha256": "5f859ab0f0b8dbc093a3d72141f25bf284b22ae49c571cd56903468be466602c",
+          "pixels": {
+            "width": 888,
+            "height": 716
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/issue-detail.png",
+          "sha256": "998a5ad26fe1567d80543df5d45b237cff39a90e8ec285e54dc841400cc411fd",
+          "pixels": {
+            "width": 2880,
+            "height": 1800
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/issue-session-modal.png",
+          "sha256": "03e34cc0518604f1c88e32f51dc4f73e0be5c682c20ef7a8ee1df26eb42d7fb0",
+          "pixels": {
+            "width": 1408,
+            "height": 952
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/issues-list.png",
+          "sha256": "4c97ff20e5997f1660d0e66856ce8bdfeaea29834530d44e54723d6429760d4c",
+          "pixels": {
+            "width": 1280,
+            "height": 840
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/plan-review-card.png",
+          "sha256": "34a5e43683324bb97f0bad8378158dca8c11ef30757a5603d4262b36a4cd1616",
+          "pixels": {
+            "width": 1560,
+            "height": 1480
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/pr-menu.png",
+          "sha256": "ac589f5bcea37b6a7ddac863185105c15beff63f0fe09be86ba0fe0652c181a9",
+          "pixels": {
+            "width": 1560,
+            "height": 572
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/preview-modal.png",
+          "sha256": "b1472c7f35f5da257a9d5878b1fa7408d89a0f012feca4db491df66cb4e1f064",
+          "pixels": {
+            "width": 888,
+            "height": 672
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/refine-plan-menu.png",
+          "sha256": "fd2e59301771f15c58c7ef83761e85083c8c901391b6f113e1f53cd382855af6",
+          "pixels": {
+            "width": 2880,
+            "height": 1800
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/smart-review-act.png",
+          "sha256": "479a1192fd7a12349e6f32b1c25ddf15651494ca7cfe1e4cefa4328d07bb4111",
+          "pixels": {
+            "width": 1540,
+            "height": 1800
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/smart-review-tab.png",
+          "sha256": "a9d265111c6120ab93e956a012abc822afdf81c55d0713c28f2530a290c68677",
+          "pixels": {
+            "width": 2880,
+            "height": 1800
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/help/xray-tab.png",
+          "sha256": "bfc2a6636f5e0e1deccb60576371ec72eebb370568bf45d645d2a9544fd80056",
+          "pixels": {
+            "width": 2880,
+            "height": 1800
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/account.png",
+          "sha256": "da1c57f324cc845d6e063b975fecb33156e39c8e9d8fc0cfa07a7a6d7021f325",
+          "pixels": {
+            "width": 1080,
+            "height": 996
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/activate-checkout-complete.png",
+          "sha256": "192d1cfce99eea5d342c59230f6abd56a8d2d2e3f410fc33dfb1dc0f56a84ee1",
+          "pixels": {
+            "width": 1080,
+            "height": 566
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/activation-billing.png",
+          "sha256": "2e834e347cbafb1bf850620aee9607e0a28a486578943ddb5660c7a762c56074",
+          "pixels": {
+            "width": 1080,
+            "height": 1358
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/activation-code.png",
+          "sha256": "e8b3ba0580d431a6667be4d1c29aa1db8ab9927e34a4ea67b12ed64b09a55ae6",
+          "pixels": {
+            "width": 1080,
+            "height": 1042
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/activation-locked.png",
+          "sha256": "ff8b77155fde77b12f6dbfe33b21076c9a911c529ac2f898270dc6004e53a2da",
+          "pixels": {
+            "width": 1080,
+            "height": 890
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/activation-payment.png",
+          "sha256": "6c3c95a564a410dc4e4b1f6b5b4f5b15adfb3c1a99cf15a538b46325cf1c18a7",
+          "pixels": {
+            "width": 1080,
+            "height": 774
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/activation-start.png",
+          "sha256": "f7ef2ff95c737c2bba72ef471fecf8637e44471f119641e077f3ce0a426f1e21",
+          "pixels": {
+            "width": 1080,
+            "height": 890
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/activation-subscribe.png",
+          "sha256": "71643c5933852ed250d52fda45a9089ec9ccb63609b306e9c4fdcbf04a87e1c2",
+          "pixels": {
+            "width": 1080,
+            "height": 1126
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/auto-prompt.png",
+          "sha256": "4ca2245ab765329ec0f67d55a815370b8cb487326f9f8188024480631d000e0e",
+          "pixels": {
+            "width": 1168,
+            "height": 1314
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/diff-changes.png",
+          "sha256": "8aea5178fe4710eed763a94c7393383baaa58a3848923459f3d88e27346d5f8c",
+          "pixels": {
+            "width": 1520,
+            "height": 520
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/layout-desktop.png",
+          "sha256": "a4a5d384087ac62680353a42ca535c338fef3cab208e4127a46ea273a53803b6",
+          "pixels": {
+            "width": 2880,
+            "height": 1800
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/license-agreement.png",
+          "sha256": "d3c9e1b91ed27adcdbf36cfef886911adbbda92cb5fdd2ee00d1cc11123b16e1",
+          "pixels": {
+            "width": 1080,
+            "height": 932
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/mobile-search-sessions.png",
+          "sha256": "f498ef852aabc12033573989f3c07de6adc69036ce249e66b8a77c02b6e71556",
+          "pixels": {
+            "width": 780,
+            "height": 1688
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/mobile-session.png",
+          "sha256": "c3b2511dcbde01f89c429546a2731fd44c06396a10c398c66dd1147c06a25e63",
+          "pixels": {
+            "width": 780,
+            "height": 1688
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/new-session-agent.png",
+          "sha256": "1cc7505b17db4082b1f46ade88ed62e715d74b882323d961a99d4e9f18a5f6db",
+          "pixels": {
+            "width": 1408,
+            "height": 1168
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/new-session-project.png",
+          "sha256": "6367977562c28e1f84241fbeb5c146534b1eb194ce98fb46f10cc7b3d298542e",
+          "pixels": {
+            "width": 1408,
+            "height": 1168
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/new-session-workspace.png",
+          "sha256": "85f945508864379b895d144370fea3c93a5c59389c9d433ed5de693a658b946e",
+          "pixels": {
+            "width": 1408,
+            "height": 1168
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/project-directories.png",
+          "sha256": "1b1626dbea24474ee6dc834ae9bdf51546188a2a7db3bc3f9fe2cf41502d8da0",
+          "pixels": {
+            "width": 1864,
+            "height": 396
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/session-composer.png",
+          "sha256": "e1b8030d89b929ed252b4fe80dc6a000b84c9c4cf3812c2dd7015ad882720bc8",
+          "pixels": {
+            "width": 1520,
+            "height": 440
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/session-options.png",
+          "sha256": "7c622068cd74492f5fbe4acce1c9a0593c37dbb0764b67c6d8c1c13a46c851ca",
+          "pixels": {
+            "width": 1440,
+            "height": 1040
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/settings-embed-domains.png",
+          "sha256": "b99176f154780ec818cf8fc69f5a28c2b568f89e221805ed1f47cfa57e6b59ec",
+          "pixels": {
+            "width": 1864,
+            "height": 544
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/settings-tailnet.png",
+          "sha256": "65cc60b4370fee66ab026d8c82a9d979cf75ad274a0fd9555e4b22398f96b96c",
+          "pixels": {
+            "width": 1076,
+            "height": 464
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/settings-theme.png",
+          "sha256": "3ba5e4b251765cb237e624a094688c763966240e88948d1a728723cf9ac40804",
+          "pixels": {
+            "width": 2880,
+            "height": 1800
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/sidebar-new-session.png",
+          "sha256": "b1103df9e71e7c127f8e1aa2a557803cd8125af3ef9e50e2d6c2fc615274fcc6",
+          "pixels": {
+            "width": 640,
+            "height": 280
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/terminal-first-use.png",
+          "sha256": "b3b18eeee97912484787fb7c7040c7c9d8189b390b8a38fdd174bcc16eb8e782",
+          "pixels": {
+            "width": 2240,
+            "height": 1120
+          },
+          "deviceScaleFactor": 2
+        },
+        {
+          "path": "public/images/ui/tools-menu.png",
+          "sha256": "02b16d9935bedab2a26a4bbc9793a1370d8165f74754c839e16fedd8f46900ae",
+          "pixels": {
+            "width": 1520,
+            "height": 1098
+          },
+          "deviceScaleFactor": 2
+        }
+      ]
     }
   ],
   "sourceTestObservations": [

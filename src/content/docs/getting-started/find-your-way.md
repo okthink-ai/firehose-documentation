@@ -23,8 +23,8 @@ The Firehose window has four areas, from left to right and top to bottom:
 A status bar runs along the very bottom of the window. On the right, it shows how busy the Firehose computer is: **CPU** and **RAM** as a percentage used, and **Disk** as a percentage free.
 
 <figure class="product-capture">
-  <a href="/images/ui/layout-desktop.png"><img src="/images/ui/layout-desktop.png" width="1440" height="900" loading="lazy" alt="Firehose on a computer. The icon rail on the far left has a gear icon at the bottom. The Sessions sidebar lists the hello-firehose project with a plus button in its header. The selected session shows workspace tabs across the top, the conversation in the middle, and the prompt bar with tools above the message box at the bottom."></a>
-  <figcaption>The Firehose window: icon rail, <strong>Sessions</strong> sidebar with the <strong>+</strong> button, workspace tabs, and the prompt bar and message box. Select the image to open it full size. Sample project and messages.</figcaption>
+  <a href="/images/ui/layout-desktop.png"><img src="/images/ui/layout-desktop.png" width="1440" height="900" loading="lazy" alt="Firehose on a computer with the Sessions sidebar folded away. The icon rail is on the far left, with Welcome, Changelog, and Settings icons at the bottom. Workspace tabs run across the top, with Chat at the right end. The conversation is in the middle, with tools and the message box at the bottom, and the project and branch below them."></a>
+  <figcaption>The Firehose window: icon rail, workspace tabs, conversation, and message box. The <strong>Sessions</strong> sidebar is folded away here; select the speech-bubble icon to fold or open it. Select the image to open it full size. Sample project and messages.</figcaption>
 </figure>
 
 ## The Welcome window
@@ -35,7 +35,12 @@ To see it again, select **Welcome**, the waving-hand icon near the bottom of the
 
 ## What the sidebar shows
 
-At the top of the sidebar are **New session**, **Fix my problem**, and **Submit Firehose Feedback** (see [Send feedback about Firehose](/feedback/#send-feedback-about-firehose)). Below them:
+At the top of the sidebar are **New session**, **Fix my problem**, and **Submit Firehose Feedback** (see [Send feedback about Firehose](/feedback/#send-feedback-about-firehose)). Farther down:
+
+<figure class="product-capture">
+  <img src="/images/ui/sidebar-new-session.png" width="320" height="140" loading="lazy" alt="The top of the Sessions sidebar, headed Firehose, with New session, Fix my problem, and Submit Firehose Feedback below each other.">
+  <figcaption>The top of the <strong>Sessions</strong> sidebar on a computer.</figcaption>
+</figure>
 
 - **Search sessions**, the search icon, grows into a search field.
 - **Group by project** and **Sort by activity** change the order of the list.
@@ -72,11 +77,11 @@ Select a session in the **Sessions** sidebar to open it.
 - **Use tools.** Select **tools** on the prompt bar for actions such as **Ask me questions**, and on a feature branch **Smart review** and **Make PR**. The **commit** button appears beside it when there are uncommitted changes.
 - **Attach a file.** Select the **+** at the left of the message box's lower row.
 - **Check context use.** The **NN% context** button below the message box shows how much of the agent's context window is used, with **Compact** and **Clear**.
-- **Stop the agent.** While it works, press Escape in the message box, or select the red **stop** button (**Stop (interrupt)**) beside the activity indicator above the message box.
+- **Stop the agent.** While it works, press Escape in the message box, or select the **Stop (interrupt)** button beside the activity indicator above the message box.
 - **Close the session.** In the **Sessions** sidebar, select the session row's **⋮** (**Session options**), then **Close**.
 
 <figure class="product-capture">
-  <img src="/images/ui/session-composer.png" width="760" height="210" loading="lazy" alt="The bottom of a session. The prompt bar shows the branch main on the left and tools on the right. Below it, the message box shows a plus button, the placeholder Type / for commands..., and a round arrow send button. Under the box are the model name and 9% context.">
+  <img src="/images/ui/session-composer.png" width="760" height="220" loading="lazy" alt="The bottom of a session. The tools button is above the message box on the right. The message box shows the placeholder Type / for commands..., with a plus button at the bottom left and an arrow send button at the bottom right. Below the box are the project icon and the branch main on the left, and the model name and 9% context on the right.">
   <figcaption>The prompt bar, message box, and <strong>NN% context</strong> button. Sample session.</figcaption>
 </figure>
 
@@ -92,7 +97,7 @@ On a phone, Firehose shows one screen at a time:
 - **The session header's ⋮ menu** has **Interrupt** and **Session details**.
 
 <figure class="product-capture">
-  <img src="/images/ui/mobile-session.png" width="390" height="844" loading="lazy" alt="Firehose on a phone showing one session. The header has a back arrow, the project and branch, and a three-dot menu. Tabs below it start with Chat. The message box is at the bottom.">
+  <img src="/images/ui/mobile-session.png" width="390" height="844" loading="lazy" alt="Firehose on a phone showing one session. The header has a back arrow, the project and branch, and a three-dot menu. Tabs below it start with Chat. The message box is at the bottom, with the branch and model below it.">
   <figcaption>A session on a phone: back arrow and <strong>⋮</strong> menu in the header, tabs starting with <strong>Chat</strong>. Sample project and messages.</figcaption>
 </figure>
 

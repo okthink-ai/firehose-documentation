@@ -34,6 +34,11 @@ Every run uses tokens, and the agent works while you may not be looking. To stop
 
 If the agent is still busy when a run is due, the prompt waits for its turn. If Firehose wasn't running at the time, it sends one prompt when it's back. The other runs that it missed aren't made up, but they still count.
 
+<figure class="product-capture">
+  <img src="/images/ui/auto-prompt.png" width="584" height="657" loading="lazy" alt="The Auto Prompt window for hello-firehose. The prompt reads: Run the tests. If any fail, fix them and run them again. Interval minutes is 30, Runs is 8, Start immediately is checked, and a schedule lists the time of each run above the Cancel and Create buttons.">
+  <figcaption>The <strong>Auto Prompt</strong> window, with the time of every run. Sample prompt.</figcaption>
+</figure>
+
 ## Stop it
 
 1. In the **auto prompt** row, select the stop button (**Stop Auto Prompt**). The session row's **⋮** has the same choice.

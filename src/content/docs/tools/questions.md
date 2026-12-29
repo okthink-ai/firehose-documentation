@@ -40,8 +40,8 @@ Open the intended session and confirm its project and branch. Use a session wher
 5. Select **Ask questions**.
 
 <figure class="product-capture">
-  <img src="/images/ui/tools-menu.png" width="760" height="210" loading="lazy" alt="The tools menu open above the prompt bar, listing Smart review with an arrow for more options and Ask me questions. The prompt bar shows the branch greeting-blank-names and the tools button, with the message box below.">
-  <figcaption>The <strong>tools</strong> menu on the prompt bar. <strong>Smart review</strong> appears only on a branch other than <code>main</code> or <code>master</code>. Sample project.</figcaption>
+  <img src="/images/ui/tools-menu.png" width="760" height="549" loading="lazy" alt="The tools menu open above the message box. It lists Auto prompt, Smart review with an arrow for more options, Review branch, Make PR, Ask me questions, Investigate…, and Talk-back, each with a short explanation. The branch greeting-blank-names is below the message box.">
+  <figcaption>The <strong>tools</strong> menu. What it lists depends on the session. <strong>Smart review</strong> appears only on a branch other than <code>main</code> or <code>master</code>. Sample project.</figcaption>
 </figure>
 
 ```text

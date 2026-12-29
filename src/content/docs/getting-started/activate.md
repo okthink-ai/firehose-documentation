@@ -39,7 +39,7 @@ Firehose sends an email from `Firehose <noreply@okthink.ai>` with the subject **
 2. Select **Verify**.
 
 <figure class="product-capture">
-  <img src="/images/ui/activation-code.png" width="540" height="519" loading="lazy" alt="The Activate Firehose screen reading: We sent a code to you@example.com. It expires in 10 minutes. The Code field holds 482915, followed by the Verify button and the Resend code and Use a different email links.">
+  <img src="/images/ui/activation-code.png" width="540" height="521" loading="lazy" alt="The Activate Firehose screen reading: We sent a code to you@example.com. It expires in 10 minutes. The Code field holds 482915, followed by the Verify button and the Resend code and Use a different email links.">
   <figcaption>Entering the emailed code. The email address and code are examples; yours will differ.</figcaption>
 </figure>
 
@@ -61,7 +61,7 @@ The dashboard says your address **is verified** and that activating Firehose nee
 2. Select **Subscribe**.
 
 <figure class="product-capture">
-  <img src="/images/ui/activation-subscribe.png" width="540" height="559" loading="lazy" alt="The Activate Firehose screen reading: you@example.com is verified. Activating Firehose needs a subscription; your card is charged today. Two plan choices, Individual, billed monthly (selected) and Individual, billed yearly, appear above the Subscribe button and a Use a different email link.">
+  <img src="/images/ui/activation-subscribe.png" width="540" height="563" loading="lazy" alt="The Activate Firehose screen reading: you@example.com is verified. Activating Firehose needs a subscription; your card is charged today. Two plan choices, Individual, billed monthly (selected) and Individual, billed yearly, appear above the Subscribe button and a Use a different email link.">
   <figcaption>Choosing a plan. The email address is an example.</figcaption>
 </figure>
 
@@ -70,7 +70,7 @@ A checkout page opens in a new browser tab. The dashboard says **Waiting for pay
 If you have a promotion code, enter it in the checkout page's promotion code field before you pay. A code can lower the price, even to nothing for the period it covers, but checkout still asks for a card.
 
 <figure class="product-capture">
-  <img src="/images/ui/activation-payment.png" width="540" height="385" loading="lazy" alt="The Activate Firehose screen reading: Checkout is open in your browser for you@example.com. Waiting for payment. Finish paying there; Firehose unlocks as soon as it goes through. Below are the Open checkout again and Choose a different plan links.">
+  <img src="/images/ui/activation-payment.png" width="540" height="387" loading="lazy" alt="The Activate Firehose screen reading: Checkout is open in your browser for you@example.com. Waiting for payment. Finish paying there; Firehose unlocks as soon as it goes through. Below are the Open checkout again and Choose a different plan links.">
   <figcaption>The dashboard while you pay. The email address is an example.</figcaption>
 </figure>
 
@@ -79,7 +79,7 @@ If you closed the checkout tab, select **Open checkout again**. To change plans,
 When the payment goes through, the checkout tab shows **Payment received**. You can close it and go back to the dashboard.
 
 <figure class="product-capture">
-  <img src="/images/ui/activate-checkout-complete.png" width="540" height="282" loading="lazy" alt="A page titled Payment received that reads: Go back to Firehose; it unlocks in a few seconds. You can close this page.">
+  <img src="/images/ui/activate-checkout-complete.png" width="540" height="283" loading="lazy" alt="A page titled Payment received that reads: Go back to Firehose; it unlocks in a few seconds. You can close this page.">
   <figcaption>The page you see after paying.</figcaption>
 </figure>
 
@@ -88,7 +88,7 @@ When the payment goes through, the checkout tab shows **Payment received**. You 
 If your address already has a subscription with a problem, usually a payment that did not go through, selecting **Subscribe** shows a message saying so. Select **Manage billing**, fix the payment, then select **Subscribe** again.
 
 <figure class="product-capture">
-  <img src="/images/ui/activation-billing.png" width="540" height="673" loading="lazy" alt="The plan screen with a red message: This account already has a subscription that needs attention, usually a payment that did not go through. Fix it in billing, then try again. Below it are a Manage billing link and the Subscribe button.">
+  <img src="/images/ui/activation-billing.png" width="540" height="679" loading="lazy" alt="The plan screen with a red message: This account already has a subscription that needs attention, usually a payment that did not go through. Fix it in billing, then try again. Below it are a Manage billing link and the Subscribe button.">
   <figcaption>A subscription with a failed payment. The email address is an example.</figcaption>
 </figure>
 
