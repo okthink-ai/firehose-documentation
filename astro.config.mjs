@@ -18,11 +18,12 @@ export default defineConfig({
       favicon: '/favicon.png',
       logo: { src: './src/assets/okthink-wordmark.svg', alt: 'okthink' },
       head: [
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/space-grotesk/SpaceGrotesk-latin-var.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
-        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/spectral/Spectral-Italic-600-latin.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/rubik/Rubik-latin-var.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
+        { tag: 'link', attrs: { rel: 'preload', href: '/fonts/fredoka/Fredoka-latin-var.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
       ],
       customCss: ['./src/styles/fonts.css', './src/styles/custom.css'],
       expressiveCode: {
+        styleOverrides: { borderRadius: '12px', borderColor: 'var(--color-border-subtle)' },
         plugins: [{
           name: 'Keyboard-accessible code examples',
           hooks: {
@@ -35,6 +36,7 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
         MarkdownContent: './src/components/MarkdownContent.astro',
         ThemeSelect: './src/components/ThemeToggle.astro',
+        MobileMenuFooter: './src/components/MobileMenuFooter.astro',
       },
       sidebar: [
         { label: 'Welcome', slug: 'index' },

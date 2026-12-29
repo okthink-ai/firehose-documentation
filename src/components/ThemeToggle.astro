@@ -1,69 +1,83 @@
 ---
-import { Icon } from '@astrojs/starlight/components';
+/*
+ * One button instead of Starlight's Light/Dark/Auto select, from okthink.ai. Its sun
+ * has seven rays in the seven stripe colors; they pull in one after the other and the
+ * sun becomes a moon. Hidden without JavaScript, where it could not work.
+ */
+import { LANES } from '../lib/stripes';
 ---
-{/* One button instead of Starlight's Light/Dark/Auto select. It follows the
-   system setting until the reader picks a theme, and stores the pick under
-   Starlight's own key so its head script still prevents a flash on load.
-   Hidden without JavaScript, where it could not work. */}
-<button type="button" class="theme-toggle" data-theme-toggle hidden>
-  <Icon name="moon" class="to-dark" />
-  <Icon name="sun" class="to-light" />
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode" hidden>
+  <svg viewBox="-20 -20 40 40" width="40" height="40" aria-hidden="true">
+    <defs>
+      <mask id="theme-toggle-moon">
+        <rect x="-20" y="-20" width="40" height="40" fill="#fff"></rect>
+        <circle class="bite" r="8.6" fill="#000"></circle>
+      </mask>
+    </defs>
+    {LANES.map((lane, i) => (
+      <g transform={`rotate(${(360 / LANES.length) * i})`}>
+        <rect class="ray" style={`--ray: ${i}`} x="-1.6" y="-15.5" width="3.2" height="5.4" rx="1.6" fill={lane.color} />
+      </g>
+    ))}
+    <g mask="url(#theme-toggle-moon)"><circle class="sun" r="7.4"></circle></g>
+  </svg>
 </button>
 
 <script is:inline>
-  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-    const dark = document.documentElement.dataset.theme === 'dark';
-    button.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    button.hidden = false;
-  });
+  document.querySelector('[data-theme-toggle]').hidden = false;
 </script>
 
 <script>
-  const storageKey = 'starlight-theme';
+  import { followDevice, isDark, onModeChange, switchMode } from '../lib/theme-switch';
 
-  function stored(): string | null {
-    try { return localStorage.getItem(storageKey); } catch { return null; }
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  if (button) {
+    const show = () => button.setAttribute('aria-pressed', String(isDark()));
+    show();
+    onModeChange(show);
+    followDevice();
+    button.addEventListener('click', () => switchMode());
   }
-
-  function apply(theme: 'light' | 'dark'): void {
-    document.documentElement.dataset.theme = theme;
-    const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-    document.querySelectorAll('[data-theme-toggle]').forEach((button) => button.setAttribute('aria-label', label));
-  }
-
-  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      apply(next);
-      try { localStorage.setItem(storageKey, next); } catch { /* the choice lasts for this page only */ }
-    });
-  });
-
-  // Until the reader picks a theme, keep following the system setting.
-  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
-    const choice = stored();
-    if (choice !== 'light' && choice !== 'dark') apply(event.matches ? 'light' : 'dark');
-  });
 </script>
 
 <style>
   .theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: 999px;
-    background: var(--sl-color-gray-6);
-    color: var(--sl-color-white);
+    color: var(--color-heading);
+    background: none;
+    border: 0;
+    border-radius: 50%;
     cursor: pointer;
-    transition: border-color 120ms ease, color 120ms ease;
   }
   .theme-toggle[hidden] { display: none; }
-  .theme-toggle:hover { border-color: var(--sl-color-accent); color: var(--sl-color-text-accent); }
-  .theme-toggle :global(svg) { width: 1.1rem; height: 1.1rem; }
-  :global(:root[data-theme='dark']) .theme-toggle :global(.to-dark),
-  :global(:root[data-theme='light']) .theme-toggle :global(.to-light) { display: none; }
+  .theme-toggle:hover { background: var(--color-wash); }
+  .theme-toggle:active svg { transform: scale(0.86); }
+  svg { transition: transform 0.2s; }
+  .sun {
+    fill: currentColor;
+    transform: scale(0.86);
+    transition: transform 0.7s cubic-bezier(0.34, 1.6, 0.5, 1);
+  }
+  /* Slides in along the stripes' own angle. */
+  .bite {
+    transform: translate(24px, -5px);
+    transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+  .ray {
+    transform-origin: 0 -7px;
+    transition: transform 0.45s cubic-bezier(0.34, 1.6, 0.5, 1);
+    transition-delay: calc(var(--ray) * 50ms);
+  }
+  :global(:root[data-theme='dark']) .sun { transform: scale(1.35); }
+  :global(:root[data-theme='dark']) .bite { transform: translate(5px, -3.4px); }
+  :global(:root[data-theme='dark']) .ray { transform: scale(0); }
+  @media (prefers-reduced-motion: reduce) {
+    svg, .sun, .bite, .ray { transition: none; }
+  }
 </style>

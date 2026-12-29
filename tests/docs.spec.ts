@@ -63,6 +63,43 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
+test('the theme button changes the page and is remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/guides/explain-code/');
+  const html = page.locator('html');
+  const button = page.getByRole('button', { name: 'Dark mode', exact: true });
+  const heading = await page.locator('h1').innerHTML();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+  await button.click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  // The sweep takes the page apart to move it, and has to put it back.
+  await expect(html).not.toHaveAttribute('data-sweeping');
+  await expect(page.locator('[data-sweep], [data-word], [style*="view-transition"]')).toHaveCount(0);
+  expect(await page.locator('h1').innerHTML()).toBe(heading);
+  await page.goto('/');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await button.click();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await expect(html).not.toHaveAttribute('data-sweeping');
+});
+
+test('the page follows the device until a theme is chosen', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const html = page.locator('html');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+});
+
 test('keyboard skip link reaches content', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');
