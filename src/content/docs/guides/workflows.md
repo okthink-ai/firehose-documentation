@@ -1,8 +1,8 @@
 ---
 title: "Automate work with Workflows"
 description: "Chain agent steps such as review, fix, check, and commit into one run that Firehose drives for you, and follow or control each run."
-verified: "2026-12-18"
-evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run", "merged-workflow", "v160-workflows", "v160b-workflows"]
+verified: "2026-12-29"
+evidence: ["wf-panel", "wf-steps", "wf-run", "wf-run-controls", "wf-triggers", "rv-workflows-editor", "rv-workflows-run", "merged-workflow", "v160-workflows", "v160b-workflows", "v162-workflow-permissions"]
 ---
 
 Use a workflow when you repeat the same sequence of agent work on every change. Examples: "review the branch, fix the findings, run the tests, commit", or "investigate this issue, implement a fix, open a pull request". A workflow is an ordered list of steps. When you run it, Firehose sends each step to an agent, waits for that step to finish, and moves on. You follow the run and step in only when it needs you.
@@ -50,7 +50,7 @@ You have two choices. In **Definitions**, select **Create a new workflow**, then
 For steps that do agent work, **Agent** chooses who does it:
 
 - **The run's session, as it is**: the step uses whichever session the run already has.
-- **Claude Code** or **Codex**, with a model, an effort level, and **No permission prompts**: Firehose starts that agent in the same checkout before the step, unless the session already matches.
+- **Claude Code** or **Codex**, with a model, an effort level, and **No permission prompts**: Firehose starts that agent in the same checkout before the step, unless the session already matches. **No permission prompts** is checked from the start, so the agent runs commands without asking. Uncheck it if the agent should ask first.
 
 ### Let Firehose pick the newest Sol model
 

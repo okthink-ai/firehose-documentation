@@ -1,8 +1,8 @@
 ---
 title: "Chat and follow-ups"
 description: "Send useful requests, follow an agent\u2019s work, and decide when to send another message."
-verified: "2026-12-18"
-evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity", "codex-cards", "mobile-status", "v160-release-notes", "v160b-chat"]
+verified: "2026-12-29"
+evidence: ["chat", "session-signals", "layout", "fix-chat-stop", "fix-chat-history", "rv-chat-load-earlier", "embed-web", "conversation-activity", "codex-cards", "mobile-status", "v160-release-notes", "v160b-chat", "v162-queue-enter", "v162-goals", "v162-held-send"]
 ---
 
 Give your agent a clear task, follow its response, and keep the conversation moving when more information is needed.
@@ -12,7 +12,7 @@ Give your agent a clear task, follow its response, and keep the conversation mov
 1. Select the intended session in the **Sessions** sidebar.
 2. Check its project and branch on the prompt bar above the message box.
 3. Type your request in the message box at the bottom of the session, which shows `Type / for commands...` when empty.
-4. Press Enter, or select the round arrow button at the right of the message box.
+4. On a computer, press Enter. On a phone, Enter starts a new line, so tap the round arrow button at the right of the message box. The button works on a computer, too.
 5. Follow the response and activity in the conversation. On a phone, it is in the **Chat** tab.
 
 A useful request names the result, relevant files, constraints, and how the agent should check its work. For example:
@@ -80,7 +80,19 @@ Explain why the spaces-only check passes.
 Point to the line that chooses the fallback name.
 ```
 
-During an active turn, **Queue after current turn**, the list icon to the left of the send button, lets you hold a follow-up until that turn ends. Use it for work that should come afterward. Read any delivery notice before retrying a message.
+In Codex and Antigravity sessions, you can also line up a follow-up while the agent works. **Queue after current turn**, the list icon to the left of the send button, holds your message until that turn ends. Use it for work that should come afterward. Read any delivery notice before retrying a message.
+
+### Give Codex a goal
+
+A goal tells Codex what it's working toward over several turns. In a Codex session, send `/goal` followed by the goal, such as:
+
+```text
+/goal Make every greeting test pass without changing the tests
+```
+
+**Expected result:** a row above the message box shows the goal, its status, and the time spent on it. Its buttons are **Pause goal** (or **Resume goal**), **Edit goal**, and **Clear goal**. When you edit, press Enter to save or Escape to cancel. A goal can have up to 4,000 characters.
+
+Clearing a goal doesn't undo work that is already done.
 
 ## Change direction
 
@@ -95,5 +107,11 @@ Interruption does not undo file changes or commands that already ran. Use [targe
 To provide concrete evidence, [attach a screenshot or file](/tools/attachments/) and explain what it shows. For an independent command check, use [a separate terminal shell](/tools/terminal/).
 
 Answer ordinary questions in chat. For a structured clarification request, use the [**Ask me** tab](/tools/questions/).
+
+### A message that is waiting to send
+
+Sometimes Firehose can't deliver a message to Claude Code right away, for example because Claude is asking a question in its terminal. A **waiting to send** row above the message box then gives the reason. Your message is saved and goes out by itself once the way is clear, so don't type it again.
+
+If Firehose can't read the terminal's screen, or finds text there that you haven't sent, the row offers **Send anyway** after about 30 seconds. Before you select it, open the **Claude Code** tab and look at the input box. Your message could be sent twice, or together with the text that is already there.
 
 If a send fails, read the delivery notice and check whether the message already appears in the conversation before sending it again. See [message troubleshooting](/troubleshooting/common-problems/#my-message-didnt-reach-the-agent).

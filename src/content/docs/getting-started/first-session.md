@@ -66,7 +66,7 @@ If a repository is missing, it may already be cloned (it then appears among your
 
 ### Check what the agent can do
 
-The wizard starts with autonomy enabled. For Claude, the checkbox is **--dangerously-skip-permissions**. For Codex, **Full Auto** enables actions without approval requests and removes the workspace sandbox restrictions.
+The wizard starts with autonomy enabled. For Claude, the checkbox is `--dangerously-skip-permissions`. For Codex, **Full Auto** enables actions without approval requests and removes the workspace sandbox restrictions.
 
 Turning Codex’s **Full Auto** off uses workspace restrictions and the provider’s on-request approval policy. It does not mean every command asks for approval. Claude and other providers have different controls; read [agent permissions](/reference/agent-permissions/) for the exact distinctions.
 
@@ -88,7 +88,7 @@ Skip this step if you are using your own repository.
 2. Run these commands to download `greeting.mjs`, commit it, and check it:
 
    ```sh
-   curl -fsSL https://firehose-docs.web.app/examples/hello-firehose/greeting.mjs -o greeting.mjs
+   curl -fsSL https://docs.okthink.ai/examples/hello-firehose/greeting.mjs -o greeting.mjs
    git add greeting.mjs
    git commit -m "Add greeting example"
    node --input-type=module -e "import { greet } from './greeting.mjs'; console.log(greet(' Ada '));"

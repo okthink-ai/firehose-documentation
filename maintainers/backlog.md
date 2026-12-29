@@ -32,7 +32,7 @@ maintainer can assign people when scheduling the work.
 
 The [gap analysis](gap-analysis.md) compares the guides with Firehose 1.5.0. It lists the published pages that need fixes and the new pages to write, in priority order.
 
-Pages for every gap in that analysis were drafted on December 8, 2026 from source inspection of revision `399463fbe` (1.5.0). The Team Chat page describes only verified behavior while the machine-sharing decision is open. No page has had a live walkthrough yet.
+Pages for every gap in that analysis were drafted on December 8, 2026 from source inspection of revision `399463fbe` (1.5.0). The Team Chat page was removed on December 29, 2026: the owner decided not to document that channel for now. No page has had a live walkthrough yet.
 
 | Priority | Work | Owner role | Done when |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ Pages for every gap in that analysis were drafted on December 8, 2026 from sourc
 
 ## Finish the October walkthroughs
 
-The 1.5.0 guides now cover [Workflows](../src/content/docs/guides/workflows.md), [automation](../src/content/docs/guides/automate-firehose.md), [file annotations](../src/content/docs/tools/files.md) and [Team Chat](../src/content/docs/tools/team-chat.md). Use the current labels when completing these tasks from the 1.3.0 plan.
+The 1.5.0 guides now cover [Workflows](../src/content/docs/guides/workflows.md), [automation](../src/content/docs/guides/automate-firehose.md) and [file annotations](../src/content/docs/tools/files.md). Use the current labels when completing these tasks from the 1.3.0 plan.
 
 | Walkthrough | Acceptance check |
 | --- | --- |

@@ -2203,6 +2203,146 @@
         "server/lib/service-unit-file.ts",
         "server/cli/service.ts"
       ]
+    },
+    "v162-conversation-names": {
+      "scope": "Automatic conversation naming is on unless the setting is stored as disabled, runs for accepted messages of every provider, and sends the first two messages to the server's Codex CLI. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/lib/conversation-title-service.ts",
+        "server/lib/codex-conversation-namer.ts",
+        "apps/expo/src/components/SettingsPanel/ConversationNamingSettingsSection.tsx"
+      ]
+    },
+    "v162-voice-data": {
+      "scope": "Live voice connects to OpenAI or ElevenLabs with a brief made from recent session details; ElevenLabs read aloud receives reply text. Not every transmitted field was traced. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/routes/live-voice.ts",
+        "server/lib/live-voice-context.ts",
+        "server/routes/tts.ts"
+      ]
+    },
+    "v162-workflow-permissions": {
+      "scope": "A workflow step that gets its own agent starts with No permission prompts checked, for Claude Code and Codex. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/features/workflows/workflowDraft.ts"
+      ]
+    },
+    "v162-installer": {
+      "scope": "The installer refuses musl-based systems such as Alpine. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "install.sh"
+      ]
+    },
+    "v162-account-page": {
+      "scope": "The account page signs in with Google or a six-digit emailed code; the code route opens billing directly. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/Activate/AccountPage.tsx"
+      ]
+    },
+    "v162-update-handoff": {
+      "scope": "From 1.6.2, firehose update downloads and verifies the release, then runs the installer inside it. Refuses beforehand if another firehose command is on PATH, unless --force. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/cli/update.ts",
+        "install.sh"
+      ]
+    },
+    "v162-timeline-window": {
+      "scope": "Timeline is built from the messages loaded in Chat; the first load covers the latest 80 transcript entries. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/TimelinePanel/index.tsx",
+        "lib/history-window.ts"
+      ]
+    },
+    "v162-queue-enter": {
+      "scope": "Queued follow-ups are supported by Codex and Antigravity only. Enter inserts a new line without a desktop keyboard. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/lib/provider-capabilities.ts",
+        "apps/expo/src/components/ChatInput/keyRouting.ts"
+      ]
+    },
+    "v162-goals": {
+      "scope": "Codex goal row, its actions and the 4,000-character limit; /goal sets the goal. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ChatInput/GoalRow.tsx",
+        "server/lib/codex-commands.ts"
+      ]
+    },
+    "v162-held-send": {
+      "scope": "Waiting-to-send row, its reasons, and Send anyway after 30 seconds for an unreadable screen or an unsent terminal draft. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ChatInput/HeldSendRow.tsx",
+        "apps/expo/src/store/selectors/claudeInteractionSelectors.ts"
+      ]
+    },
+    "v162-codex-permissions": {
+      "scope": "Enable Full Auto and Require Approvals on a running Codex session apply to the next turn. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SessionActions/SessionActionsButton.tsx",
+        "apps/expo/src/components/SessionItem/sessionActions.tsx",
+        "apps/expo/src/store/sessionsSlice.ts"
+      ]
+    },
+    "v162-issue-plan": {
+      "scope": "Firehose writes issue-plan.md before Claude Code starts on an issue. The app offers no Antigravity Plan only choice. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "server/lib/issue-solver.ts"
+      ]
+    },
+    "v162-update-all": {
+      "scope": "Update all in the project menu: confirmation above two worktrees, pull, stash, and prompts to the Claude Code session in the worktree; the main checkout is excluded. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/ProjectMenu.tsx",
+        "apps/expo/src/components/ProjectHeader/index.tsx",
+        "server/lib/worktree-pull.ts"
+      ]
+    },
+    "v162-restart": {
+      "scope": "Restart Fresh and Restart with Continue, their phone labels, and the refusal while a send is in progress. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/SessionActions/SessionActionsButton.tsx",
+        "apps/expo/src/components/ChatView/MobileSessionHeader.tsx",
+        "server/lib/agent-manager.ts",
+        "server/lib/claude-tmux-session-manager.ts"
+      ]
+    },
+    "v162-auto-prompt": {
+      "scope": "Auto Prompt form, defaults, limits, eligibility, missed runs, failure and stop behavior. Source inspection of Firehose 1.6.2; not a live walkthrough.",
+      "revision": "769bb9fdcd523453c1767c4cca32ed3b4497a041",
+      "verified": "2026-12-29",
+      "paths": [
+        "apps/expo/src/components/RecurringPromptModal/index.tsx",
+        "apps/expo/src/components/RecurringPromptModal/useRecurringPromptForm.ts",
+        "apps/expo/src/components/ChatInput/AutoPromptRow.tsx",
+        "server/lib/session-cronjob-service.ts",
+        "server/lib/auto-prompt-eligibility.ts"
+      ]
     }
   },
   "runtimeObservations": [

@@ -54,7 +54,7 @@ The saved key applies to the next Grok session. If the key’s status reads **Se
 
 | Provider | Model choices | Other launch controls |
 | --- | --- | --- |
-| **Claude Code** | Models from your installation | **Reasoning effort** when the model offers it; **--dangerously-skip-permissions** |
+| **Claude Code** | Models from your installation | **Reasoning effort** when the model offers it; `--dangerously-skip-permissions` |
 | **Codex** | Models from your installation | **Reasoning effort**; **Full Auto** |
 | **Antigravity** | Models from your installation, grouped | **Full Auto** |
 | **Grok Build** | Models your Grok installation and account report | **Full Auto** |

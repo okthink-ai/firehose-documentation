@@ -1,8 +1,8 @@
 ---
 title: "Understand data and access"
 description: "Know where task material is used and what closing, clearing, and forgetting actually affect."
-verified: "2026-09-29"
-evidence: ["connection", "attachments", "context-actions", "closing", "persistence", "terminal", "provider-usage", "layout"]
+verified: "2026-12-29"
+evidence: ["connection", "attachments", "context-actions", "closing", "persistence", "terminal", "provider-usage", "layout", "v162-conversation-names", "v162-voice-data"]
 ---
 
 Decide what material to give an agent by understanding the browser, server workspace, and provider involved in your task.
@@ -15,6 +15,8 @@ Decide what material to give an agent by understanding the browser, server works
 | Project files and command results | Read or produced in the server workspace; relevant contents can become input to the selected provider |
 | Attachments | Copied into `.agent-manager-attachments` in the workspace; delivered as native input or a file reference depending on the provider |
 | Conversation history | Firehose restoration uses saved session information, history, and provider transcript sources; storage details vary by provider |
+| Conversation names | While **Automatically name conversations with Codex** is on, the first one or two messages of a new conversation go to OpenAI through the server’s Codex account, also when the conversation is with another agent. It is on until you turn it off in [Settings](/reference/settings/#conversation-names) |
+| Live voice | The voice companion sends your speech, and details from your recent session, to OpenAI or ElevenLabs. Read aloud with ElevenLabs sends it the reply text. Dictation and the Kokoro voice stay on the server. See [Use your voice](/tools/voice/) |
 | Browser workspace state | Includes saved interface state such as drafts and open files, scoped to the connected server |
 
 The server location of your repository does not establish that its contents stay only on that machine. Confirm the selected provider's data handling and your organization's rules with the account owner before supplying restricted material. This page describes Firehose's source-verified data paths; it does not certify provider retention terms or a complete inventory of logs and backups.

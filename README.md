@@ -5,7 +5,7 @@ starting agents, following conversations, answering questions, choosing workspac
 and reviewing changes. Markdown is the source of truth for both the website and
 its plain-text exports.
 
-The site is published at <https://firehose-docs.web.app> on Firebase Hosting.
+The site is published at <https://docs.okthink.ai>. Firebase Hosting serves it, and also answers at <https://firehose-docs.web.app>.
 Public repository visibility and licensing are still pending.
 
 ## Preview locally

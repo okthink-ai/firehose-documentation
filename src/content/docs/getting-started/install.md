@@ -1,8 +1,8 @@
 ---
 title: "Install Firehose"
 description: "Install Firehose on your Mac or Linux computer with the one-line installer and open the dashboard."
-verified: "2026-12-18"
-evidence: ["install", "tailscale-setup", "layout", "ops-cli", "v160b-install-apk"]
+verified: "2026-12-29"
+evidence: ["install", "tailscale-setup", "layout", "ops-cli", "v160b-install-apk", "v162-installer"]
 ---
 
 Install Firehose on the computer where your repositories live. When you finish, Firehose is running on that computer and its dashboard is open in your browser, ready to [activate](/getting-started/activate/).
@@ -33,7 +33,7 @@ Open a terminal on the computer and run:
 curl -fsSL https://okthink.ai/install.sh | bash
 ```
 
-This address points to the installer published with the latest Firehose release on GitHub. On a system without bash, such as Alpine Linux, replace `bash` with `sh`.
+This address points to the installer published with the latest Firehose release on GitHub.
 
 The installer downloads the latest release for your computer, checks its checksum, and unpacks it into `~/.firehose`. The release includes its own Node.js runtime, so nothing is built on your computer.
 

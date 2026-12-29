@@ -1,17 +1,19 @@
 ---
 title: "Look back through a conversation with Timeline"
 description: "Scan every message you sent in a session, see how the agent began each reply, and jump back to that point in Chat."
-verified: "2026-12-09"
-evidence: ["ins-timeline-tab", "ins-tab-visibility", "rv-timeline-preview"]
+verified: "2026-12-29"
+evidence: ["ins-timeline-tab", "ins-tab-visibility", "rv-timeline-preview", "v162-timeline-window"]
 ---
 
-Find an earlier request in a long session without scrolling through every agent reply. The **Timeline** tab lists each message you sent, with the start of the agent's answer, so you can jump back to the moment you gave an instruction.
+Find an earlier request in a long session without scrolling through every agent reply. The **Timeline** tab lists the messages you sent that are loaded in Chat, with the start of the agent's answer, so you can jump back to the moment you gave an instruction.
 
 Use it when you return to a long session and want to recall what you asked for, or when you need to check whether you already gave the agent a constraint.
 
 ## Before you begin
 
 Select the session you want to review. Timeline is available in every Firehose client, including a phone's browser. It is hidden while a session is paused, when only **Chat** and its terminal tabs are offered.
+
+Timeline starts with the newest part of the conversation. In a long session, open **Chat** and select **Load earlier messages** first. If an old message isn’t in the list, that doesn’t mean you never sent it.
 
 Timeline only lists messages; it does not show the agent's tool use, file changes, or token use. For changes, use [X-Ray](/tools/xray/) or [Diff](/tools/diff/). For context use, see [Context](/tools/context/).
 
@@ -40,7 +42,7 @@ Select an entry. Firehose switches to **Chat**. In a web browser, it also scroll
 
 **Starting state:** you have spent an hour on the greeting example. You remember telling the agent that names are always strings, but the latest reply suggests handling numbers.
 
-1. Open **Timeline**.
+1. In **Chat**, select **Load earlier messages** until you reach the start of the work, then open **Timeline**.
 2. Scan the first lines for your instruction. You find an entry that starts "The input contract is strings only...", sent at 10:42.
 3. Its second line shows the agent began with "Understood. I'll keep the function limited to strings...".
 4. Select the entry. Chat scrolls to that message, and you read the full reply.
@@ -58,6 +60,7 @@ If the agent's context was cleared or compacted since that message, it may no lo
 
 - **No messages yet** while the conversation has messages: check that you selected the intended session in the **Sessions** sidebar.
 - **Selecting an entry opens Chat but does not scroll to the message:** outside a web browser, scroll to it yourself. In a browser, try again after the conversation finishes loading, or use **Search messages** (Ctrl+F) in Chat to find text from it.
+- **An older message is missing:** select **Load earlier messages** in Chat, then open **Timeline** again.
 - **The Timeline tab is missing:** the session may be paused. Reconnect it from its terminal tab or start it again.
 
 ## Continue

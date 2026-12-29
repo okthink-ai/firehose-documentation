@@ -1,8 +1,8 @@
 ---
 title: "Take a feature from plan to merge"
 description: "Plan a feature in Firehose or start from a GitHub issue, clarify it, build it in a worktree, review it with Smart Review and X-Ray, test it, and open a pull request."
-verified: "2026-10-13"
-evidence: ["feature-workflow"]
+verified: "2026-12-29"
+evidence: ["feature-workflow", "v162-issue-plan", "v162-auto-prompt"]
 ---
 
 Take one feature all the way through Firehose: plan it, build it in its own worktree, review it two ways, test it, and hand it off as a pull request. You can start from an idea and shape the plan inside Firehose, or start from a GitHub issue.
@@ -105,7 +105,7 @@ Claude Code can also present a plan in its own plan mode. When it does, a **Plan
 - To ask for changes instead, type them in **Tell Claude what to change...** and select **Submit**.
 - If the card says the plan can only be approved in the terminal, open the terminal it offers and answer there.
 
-Firehose does not have its own switch that puts Claude into plan mode. Antigravity has one: when you start an Antigravity session, its mode can be set to **Plan only**, which prevents edits.
+Firehose does not have its own switch that puts Claude into plan mode.
 
 ### 5. Build from the plan
 
@@ -122,7 +122,7 @@ Follow the work in the conversation and answer what it asks:
 - Approval requests appear as cards above the message box. See [Choose agent permissions](/reference/agent-permissions/).
 - To stop the agent, press Escape in the message box, or select the red **Stop (interrupt)** button above it.
 
-For long work, **tools → Auto prompt** can re-send a prompt such as `/keep-going` on a schedule: you set **Interval minutes** (30 by default) and **Runs** (8 by default). It is available for Claude Code and Codex.
+For long work, [Auto prompt](/tools/auto-prompt/) can send a prompt again on a schedule, in Claude Code and Codex sessions.
 
 ## Start from a GitHub issue
 
@@ -157,7 +157,7 @@ In **Choose the agent for issue #42**, pick the provider, model, and permission 
 
 The agent starts at once, and what it is told depends on the provider:
 
-- **Claude Code** writes its own `issue-plan.md` in the worktree and follows it: it treats the issue as a hypothesis, reproduces the problem, makes the change, runs the checks, commits with the issue number, pushes, and opens a pull request that says `Fixes #42`. You do not get to review that plan before work starts.
+- **Claude Code** follows an `issue-plan.md` that Firehose writes in the worktree from the issue: it treats the issue as a hypothesis, reproduces the problem, makes the change, runs the checks, commits with the issue number, pushes, and opens a pull request that says `Fixes #42`. Work starts at once, before you can review that file.
 - **Other providers** investigate, make the change, run the checks, and stop for your review. They do not open a pull request.
 
 If the issue needs design decisions, stop the agent as soon as it starts (Escape in the message box), then continue with [Clarify the feature](#2-clarify-the-feature-with-ask-me-questions) and [the plan steps](#3-have-the-agent-write-the-plan-to-a-file) in the same session. The worktree and branch are already set up.

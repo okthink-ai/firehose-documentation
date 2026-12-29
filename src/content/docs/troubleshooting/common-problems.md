@@ -1,8 +1,8 @@
 ---
 title: "Get unstuck"
 description: "Follow concrete checks for activation, connection, project creation, startup, message delivery, disk space, and missing changes."
-verified: "2026-12-18"
-evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder", "guided-project", "model-audio", "v160-release-notes"]
+verified: "2026-12-29"
+evidence: ["fix-session-folder", "fix-claude-discovery", "fix-host-monitor", "activation", "tailnet-access", "hosted-connection", "connection", "settings", "launch", "chat", "diff", "questions", "project-creation", "diff-comparisons", "session-signals", "diagnostics", "git-refresh", "question-details", "layout", "rv-problems-https-folder", "guided-project", "model-audio", "v160-release-notes", "v162-restart"]
 ---
 
 Find the symptom you recognize and work through its checks in order. Keep the exact error text so you can report what failed.
@@ -96,6 +96,21 @@ Reinstalling the provider does not help. Check whether the path still exists on 
 In Firehose 1.3.1 and earlier, reconnecting to a Claude Code session after the computer restarted or crashed could fail with `Claude process was not discovered after startup`. Firehose 1.3.2 fixed this. [Check your server version](/guides/update/#confirm-the-version-you-are-running), and run `firehose update` on the Firehose computer if it is older than 1.3.2.
 
 If you see the message on 1.3.2 or later, Firehose started Claude Code but could not find it running afterward. Open a terminal on the Firehose computer and check that `claude` starts and is signed in, then select **Start session** again. If it still fails, report the provider, model, and the exact message.
+
+## The agent is stuck
+
+If the agent doesn't react, try the smallest step first:
+
+1. Read the end of the conversation. The agent may be waiting for an answer or an approval.
+2. Stop the turn with Escape in the message box, then send a short message.
+3. If that doesn't help, restart the agent. Open **More actions** (the **⋮** at the right end of the workspace tabs) and choose one:
+
+   - **Restart with Continue** (**Restart Continue** on a phone) starts the agent again in the same conversation. Try this one first.
+   - **Restart Fresh** starts a new conversation. The agent no longer knows what you discussed, so tell it again what the task is.
+
+Both end the running agent, including a command it's in the middle of. Files that it already changed stay as they are. If Firehose says **Wait for the current send to finish before restarting.**, wait a moment and try again.
+
+**Expected result:** the session comes back in the same folder and accepts a message. Check the files with [Diff](/tools/diff/) before you ask the agent to go on.
 
 ## My message didn’t reach the agent
 

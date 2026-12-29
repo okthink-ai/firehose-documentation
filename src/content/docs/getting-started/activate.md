@@ -1,8 +1,8 @@
 ---
 title: "Activate Firehose"
 description: "Activate a new Firehose installation with a code emailed to you, and subscribe if you need to, so you can start sessions."
-verified: "2026-12-08"
-evidence: ["activation", "layout", "fix-promo-codes"]
+verified: "2026-12-29"
+evidence: ["activation", "layout", "fix-promo-codes", "v162-account-page"]
 ---
 
 Activate Firehose on your computer so it can start agent sessions. Until you do, the dashboard shows an activation screen and nothing else works.
@@ -100,7 +100,12 @@ Next, [connect to Firehose](/getting-started/connect/) and check that your agent
 
 ## Manage your subscription
 
-Open `agents.okthink.ai/account` and sign in with the email address you used to activate Firehose. You can select **Continue with Google** or have a sign-in link emailed to you. Select **Manage billing** to change your card, see invoices, switch plans, or cancel.
+Open `agents.okthink.ai/account` and sign in with the email address you used to activate Firehose. Choose one way:
+
+- **Continue with Google**, then select **Manage billing**.
+- **Email me a code**. Enter the 6-digit code from the email, then select **Open billing**.
+
+Both open the billing page, where you can change your card, see invoices, switch plans, or cancel.
 
 <figure class="product-capture">
   <img src="/images/ui/account.png" width="540" height="498" loading="lazy" alt="The account page titled Your Firehose account, showing Signed in as you@example.com, a note about the billing portal, a Manage billing button, and a Sign out link.">

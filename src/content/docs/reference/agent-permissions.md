@@ -1,8 +1,8 @@
 ---
 title: "Choose agent permissions"
 description: "Understand the permission controls for Claude, Codex, Antigravity, Grok, Kiro, OpenCode, and Pi before starting a session."
-verified: "2026-12-09"
-evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default"]
+verified: "2026-12-29"
+evidence: ["cfg-provider-launch", "cfg-provider-permissions", "approval-flow", "layout", "rv-permissions-default", "v162-codex-permissions"]
 ---
 
 Decide what a new agent session may do before you start it. Permissions affect file changes and commands; they are separate from which model you choose. See [data and access](/reference/data-and-access/) for where task material is used and what cleanup actions affect.
@@ -15,7 +15,7 @@ Your provider must already be usable on the server. Seeing its name in Firehose 
 
 ## Claude
 
-**--dangerously-skip-permissions** passes Claude’s permission-bypass option when enabled. Turning it off launches without that option and leaves approval behavior to Claude’s normal configuration.
+`--dangerously-skip-permissions` passes Claude’s permission-bypass option when enabled. Turning it off launches without that option and leaves approval behavior to Claude’s normal configuration.
 
 Do not assume turning it off makes every operation require approval. The provider’s configuration also matters.
 
@@ -35,6 +35,15 @@ Do not assume turning it off makes every operation require approval. The provide
 | Disabled | The provider limits file writes to its allowed workspace area. Its **on-request** policy lets it ask for permission when needed; this is not a prompt before every command. Firehose also requests network access to be disabled for the turn. |
 
 The **workspace sandbox** is the provider’s set of restrictions on where commands can write and what they can access. Network restrictions can matter for tasks such as downloading dependencies; read the actual provider message rather than assuming every failure is a permission problem.
+
+### Change it during a session
+
+You can change a Codex session without starting a new one:
+
+1. Open **More actions** (the **⋮** at the right end of the workspace tabs), or the session row's **⋮** in the **Sessions** sidebar.
+2. Select **Enable Full Auto** or **Require Approvals**. The menu shows the one that isn't active.
+
+**Expected result:** a notice such as **Approval mode enabled for future turns.** The change starts with the next turn, so it doesn't stop what Codex is doing now. If Codex is waiting for an approval, answer that first.
 
 These controls change the provider’s permissions, not the operating system permissions of the account running it. A prompt asking for a read-only explanation does not itself switch the sandbox or approval policy.
 

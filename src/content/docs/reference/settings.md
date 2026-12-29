@@ -1,8 +1,8 @@
 ---
 title: "Projects, agents, and settings"
 description: "Find each Settings section, from project directories and server connection to API keys, beta features, and debugging tools."
-verified: "2026-12-18"
-evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch", "rv-settings-connection-voice", "feedback-account", "throughput-beta", "v160-release-notes", "v160b-settings-network"]
+verified: "2026-12-29"
+evidence: ["cfg-settings-workspace", "cfg-settings-general", "cfg-settings-account", "cfg-settings-connection", "cfg-settings-agents", "cfg-settings-voice", "cfg-api-keys", "cfg-settings-beta", "cfg-settings-debugging", "cfg-provider-launch", "rv-settings-connection-voice", "feedback-account", "throughput-beta", "v160-release-notes", "v160b-settings-network", "v162-conversation-names"]
 ---
 
 Use this page to find a setting, see what it changes, and decide whether you need it. Most everyday work doesn’t require changing anything here.
@@ -19,7 +19,7 @@ The sections, in order, are **General**, **Account**, **Connection**, **Agents**
 
 Some settings belong to this device only, such as the workspace layout and every beta switch. Others are stored on the Firehose server and apply to everyone who uses it, such as project directories, API keys, and Smart Review prompts.
 
-If you reach Firehose through the server’s public address rather than on the computer itself or over your tailnet, Settings shows only **Workspace layout**, **Account** (labeled **Team Chat** in Firehose 1.5.0), **License**, and **Server connection**. The other settings administer the computer running Firehose, so they’re available only from that computer or your tailnet.
+If you reach Firehose through the server’s public address rather than on the computer itself or over your tailnet, Settings shows only **Workspace layout**, **Account**, **License**, and **Server connection**. The other settings administer the computer running Firehose, so they’re available only from that computer or your tailnet.
 
 ## General
 
@@ -51,13 +51,11 @@ Use this section to sign in to your Firehose account and check the server’s li
 
 ### Account
 
-In Firehose 1.6.0 and later, this group accepts the email address you used to activate Firehose so any customer can [send feedback](/feedback/#send-feedback-about-firehose). (In Firehose 1.5.0, this group is labeled **Team Chat** and accepts only addresses with Team Chat access.)
+In Firehose 1.6.0 and later, this group accepts the email address you used to activate Firehose so any customer can [send feedback](/feedback/#send-feedback-about-firehose).
 
 1. Enter your Firehose email address in **Email address** and select **Send code**.
 2. Enter the six-digit code from your email in **Verification code** and select **Verify code**.
 3. Confirm your signed-in address under **Account**. To switch accounts, select **Sign out**.
-
-[Team Chat](/tools/team-chat/) requires separate access; if your account has it, Team Chat opens automatically once you sign in here.
 
 ### License
 
@@ -103,7 +101,7 @@ How agent sessions are named and reviewed, and whether they can operate Firehose
 
 ### Conversation names
 
-Turn on **Automatically name conversations with Codex** to have Firehose give new conversations a short name. Naming uses the Codex CLI installed on the server, signed in to your ChatGPT account, and counts toward that plan’s allowance. Only the first one or two messages of a conversation are sent, and never a conversation you’ve renamed yourself. Turning it off leaves existing names alone.
+While **Automatically name conversations with Codex** is on, Firehose gives new conversations a short name, whichever agent they are with. It is on until you turn it off. Naming uses the Codex CLI installed on the server, signed in to your ChatGPT account, and counts toward that plan’s allowance. Only the first one or two messages of a conversation are sent, and never a conversation you’ve renamed yourself. Turning it off leaves existing names alone.
 
 ### Smart Review prompts
 

@@ -1,8 +1,8 @@
 ---
 title: "Choose a workspace"
 description: "Decide whether an agent should use the current checkout, a new worktree, or an existing branch."
-verified: "2026-09-29"
-evidence: ["launch", "layout"]
+verified: "2026-12-29"
+evidence: ["launch", "layout", "v162-update-all"]
 ---
 
 Put each session in the directory and branch intended for its task. Firehose offers three workspace choices during session creation.
@@ -38,6 +38,17 @@ The task name chooses the workspace; send the actual instructions in chat after 
 In **New session**, pick the project, select **Next: Choose a workspace**, then select the **Existing branch** card. Search in **Search local and remote branches**. The filters are **Checked out**, **Local or remote**, and **All**.
 
 Each result says what it will do: **Open existing checkout · &lt;path&gt;** reuses a directory where the branch is already checked out, and **Create worktree from &lt;ref&gt;** makes a new one. Read it before selecting the result, then choose the agent and start the session.
+
+## Update every worktree of a project
+
+When the main branch has moved on, you can update all of a project's worktrees together. This changes files and branches, so first check that no agent is in the middle of something.
+
+1. In the **Sessions** sidebar, select the **⋮** beside the project's name.
+2. Select **Update all**. With more than two worktrees, Firehose warns that this uses tokens in each of them. Select **Update all** again to continue.
+
+For each worktree, Firehose pulls the branch. If the branch is behind the main branch, or the pull has conflicts, Firehose asks the Claude Code session in that worktree to rebase or to resolve them. The main checkout isn't updated.
+
+**Expected result:** a list with one line for each worktree. **up to date** and **fast-forwarded** mean that the branch now matches its remote branch. They don't tell you whether it's behind the main branch, because Firehose only asks for a rebase when a Claude Code session is open there. **stashed & pulled** means that Firehose put uncommitted changes aside, pulled, and brought them back. **rebasing...** and **asking Claude...** mean that an agent is now working on it, and **queued for Claude** that it will start later. Open that session to follow it. For an error, read the message beside the branch and check that worktree with `git status`.
 
 ## Keep parallel work understandable
 
