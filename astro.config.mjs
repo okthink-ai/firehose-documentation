@@ -18,6 +18,7 @@ export default defineConfig({
       favicon: '/favicon.png',
       logo: { src: './src/assets/okthink-wordmark.svg', alt: 'okthink' },
       head: [
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/rubik/Rubik-latin-var.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
         { tag: 'link', attrs: { rel: 'preload', href: '/fonts/fredoka/Fredoka-latin-var.woff2', as: 'font', type: 'font/woff2', crossorigin: '' } },
       ],
